@@ -16,6 +16,9 @@ const FOOD_COLUMNS = [
   'confidence',
   'needs_review',
   'is_common',
+  'base_name',
+  'preparation',
+  'is_default',
 ];
 
 const escapeLike = (text) => text.replace(/[\\%_]/g, '\\$&');
@@ -27,6 +30,20 @@ function toFood(row) {
     kcal_per_100: Number(row.kcal_per_100),
     serving_size: row.serving_size === null ? null : Number(row.serving_size),
   };
+}
+
+// A base that has no default preparation yet gets this row as its default. The unique index
+// (one default per base) makes a concurrent winner fine: the loser simply stays non-default.
+async function ensureDefault(trx, baseName, id) {
+  const existing = await trx('foods').where({ base_name: baseName, is_default: true }).first('id');
+  if (existing) return;
+  try {
+    await trx.transaction(async (savepoint) => {
+      await savepoint('foods').where({ id }).update({ is_default: true });
+    });
+  } catch (err) {
+    if (err.code !== '23505') throw err;
+  }
 }
 
 export function createFoodRepository(db) {
@@ -47,6 +64,40 @@ export function createFoodRepository(db) {
         .where({ name_normalized: normalized })
         .first();
       return food ? toFood(food) : null;
+    },
+
+    // Every name and alias (normalized), for the in-memory dictionary of the meal parser.
+    async listSearchDocs() {
+      const { rows } = await db.raw(`
+        select f.name_normalized,
+               coalesce(array_agg(a.alias_normalized) filter (where a.alias_normalized is not null), '{}') as aliases
+        from foods f
+        left join food_aliases a on a.food_id = f.id
+        group by f.id
+      `);
+      return rows;
+    },
+
+    // All preparations of a base food, default first.
+    async findByBase(baseName) {
+      const rows = await db('foods')
+        .select(FOOD_COLUMNS)
+        .where({ base_name: baseName })
+        .orderBy([{ column: 'is_default', order: 'desc' }, { column: 'name' }]);
+      return rows.map(toFood);
+    },
+
+    async findByBaseAndPreparation(baseName, preparation) {
+      const row = await db('foods')
+        .select(FOOD_COLUMNS)
+        .where({ base_name: baseName, preparation })
+        .first();
+      return row ? toFood(row) : null;
+    },
+
+    async listBaseNames() {
+      const rows = await db('foods').distinct('base_name').whereNotNull('base_name');
+      return rows.map((r) => r.base_name);
     },
 
     // Ranked search over names AND aliases (all already normalized: no accents/punctuation):
@@ -115,31 +166,53 @@ export function createFoodRepository(db) {
     // Aliases that equal the NAME of another food are dropped to keep search unambiguous.
     async createFromAi({ food, sourceRef, aliases }) {
       return db.transaction(async (trx) => {
-        const [inserted] = await trx('foods')
-          .insert({
-            name: food.name,
-            name_normalized: food.name_normalized,
-            food_type: food.food_type,
-            food_group: food.food_group,
-            kcal_per_100: food.kcal_per_100,
-            base_unit: food.base_unit,
-            serving_label: food.serving_label,
-            serving_size: food.serving_size,
-            source: 'ai',
-            source_ref: sourceRef,
-            confidence: food.confidence,
-            needs_review: true,
-            is_common: false,
-          })
-          .onConflict('name_normalized')
-          .ignore()
-          .returning('id');
+        // The model may have named it differently, but if this base already has this
+        // preparation, that existing row is the answer (no duplicates, no new row).
+        let id = null;
+        let created = false;
+        if (food.preparation) {
+          const same = await trx('foods')
+            .select('id')
+            .where({ base_name: food.base_name, preparation: food.preparation })
+            .first();
+          id = same?.id ?? null;
+        }
 
-        const created = Boolean(inserted);
-        const id =
-          inserted?.id ??
-          (await trx('foods').select('id').where({ name_normalized: food.name_normalized }).first())
-            .id;
+        if (!id) {
+          const [inserted] = await trx('foods')
+            .insert({
+              name: food.name,
+              name_normalized: food.name_normalized,
+              food_type: food.food_type,
+              food_group: food.food_group,
+              kcal_per_100: food.kcal_per_100,
+              base_unit: food.base_unit,
+              serving_label: food.serving_label,
+              serving_size: food.serving_size,
+              source: 'ai',
+              source_ref: sourceRef,
+              confidence: food.confidence,
+              needs_review: true,
+              is_common: false,
+              base_name: food.base_name,
+              preparation: food.preparation,
+              is_default: false,
+            })
+            .onConflict('name_normalized')
+            .ignore()
+            .returning('id');
+
+          created = Boolean(inserted);
+          id =
+            inserted?.id ??
+            (
+              await trx('foods')
+                .select('id')
+                .where({ name_normalized: food.name_normalized })
+                .first()
+            ).id;
+          if (created) await ensureDefault(trx, food.base_name, id);
+        }
 
         const candidates = new Map();
         for (const alias of aliases) {

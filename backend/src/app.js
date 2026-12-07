@@ -5,11 +5,15 @@ import { createHealthRouter } from './routes/health.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createUsersRouter } from './routes/users.js';
 import { createFoodsRouter } from './routes/foods.js';
+import { createMealsRouter } from './routes/meals.js';
 import { createUserRepository } from './repositories/userRepository.js';
 import { createFoodRepository } from './repositories/foodRepository.js';
 import { createFoodService } from './services/foodService.js';
 import { createAiFoodService } from './services/aiFoodService.js';
+import { createFoodDictionary } from './services/foodDictionary.js';
 import { createFoodController } from './controllers/foodController.js';
+import { createMealController } from './controllers/mealController.js';
+import { createMealParserService } from './services/mealParserService.js';
 import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
 import { createUserController } from './controllers/userController.js';
@@ -59,15 +63,27 @@ export function createApp({
   );
 
   const foodRepository = createFoodRepository(db);
+  const foodDictionary = createFoodDictionary({ foodRepository });
   const aiFoodService = createAiFoodService({
     gemini,
     foodRepository,
+    foodDictionary,
     perUserPerMinute: aiLookupsPerMinute,
   });
-  const foodService = createFoodService({ foodRepository, aiFoodService });
+  const foodService = createFoodService({ foodRepository, aiFoodService, foodDictionary });
   app.use(
     '/foods',
     createFoodsRouter({ controller: createFoodController(foodService), requireAuth }),
+  );
+
+  const mealParserService = createMealParserService({
+    foodRepository,
+    foodDictionary,
+    aiFoodService,
+  });
+  app.use(
+    '/meals',
+    createMealsRouter({ controller: createMealController(mealParserService), requireAuth }),
   );
 
   app.use(notFoundHandler);

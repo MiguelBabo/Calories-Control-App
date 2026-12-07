@@ -3,7 +3,9 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { FOOD_GROUPS } from '../../src/domain/foodGroups.js';
 import { normalizeText } from '../../src/utils/normalize.js';
+import { deriveBaseAndPreparation, PREPARATIONS } from '../../src/utils/preparation.js';
 import { ESTIMATE_NOTE, FOODS } from '../data/foods.js';
+import { assignDefaults, deriveFromPlainName } from './bases.js';
 import { classifyTaco, energyCheck } from './tacoMapping.js';
 
 const tacoPath = fileURLToPath(new URL('../data/taco-4ed.json', import.meta.url));
@@ -22,6 +24,9 @@ const rowSchema = z.object({
   confidence: z.enum(['high', 'medium', 'low']),
   needs_review: z.boolean(),
   is_common: z.boolean(),
+  base_name: z.string().min(1).max(150),
+  preparation: z.enum(PREPARATIONS).nullable(),
+  is_default: z.boolean(),
 });
 
 const tacoRef = (t) => `TACO 4ª ed. (NEPA/UNICAMP, 2011), nº ${t.id}: ${t.name}`;
@@ -70,6 +75,7 @@ export function buildFoodRows() {
   for (const item of FOODS) {
     let kcal;
     let sourceRef;
+    let derived;
     let check = { flagged: false };
     if (item.origin === 'taco') {
       const ref = tacoById.get(item.tacoId);
@@ -79,9 +85,11 @@ export function buildFoodRows() {
       curatedTacoIds.add(ref.id);
       kcal = ref.kcal;
       check = checked(ref, kcal);
+      derived = deriveBaseAndPreparation(ref.name);
       sourceRef = `${tacoRef(ref)}${suffixFor(check, kcal)}`;
     } else {
       kcal = item.kcal;
+      derived = deriveFromPlainName(item.name);
       sourceRef = ESTIMATE_NOTE;
     }
 
@@ -101,6 +109,9 @@ export function buildFoodRows() {
       // Estimates were reviewed and approved (see ESTIMATE_NOTE); flagged TACO rows are not.
       needs_review: Boolean(check.flagged),
       is_common: true,
+      base_name: derived.base,
+      preparation: derived.preparation,
+      is_default: false, // decided per base by assignDefaults()
     });
 
     claim(row.name_normalized, row.name_normalized, 'food name');
@@ -151,6 +162,10 @@ export function buildFoodRows() {
       confidence: check.flagged ? 'medium' : 'high',
       needs_review: check.flagged,
       is_common: false,
+      ...(({ base, preparation }) => ({ base_name: base, preparation }))(
+        deriveBaseAndPreparation(t.name),
+      ),
+      is_default: false,
     });
 
     claim(row.name_normalized, row.name_normalized, 'food name');
@@ -158,6 +173,7 @@ export function buildFoodRows() {
     report.autoClassified.push({ id: t.id, name: t.name, group, type, unit });
   }
 
+  assignDefaults(foods);
   return { foods, aliases, report };
 }
 
@@ -206,15 +222,18 @@ export async function seedFoods(knex) {
           'source_ref',
           'source',
           'reviewed_at',
+          'base_name',
         )
       ).map((r) => [r.name_normalized, r]),
     );
     let metadataUpdated = 0;
     const commonToFlag = [];
+    const needsBase = [];
     for (const f of foods) {
       const row = existing.get(f.name_normalized);
       if (!row) continue;
       if (f.is_common && !row.is_common) commonToFlag.push(f.name_normalized);
+      if (row.base_name === null && ['taco', 'estimate'].includes(row.source)) needsBase.push(f);
 
       const untouchedByAdmin =
         ['taco', 'estimate'].includes(row.source) && row.reviewed_at === null;
@@ -236,6 +255,22 @@ export async function seedFoods(knex) {
       await trx('foods').whereIn('name_normalized', commonToFlag).update({ is_common: true });
       metadataUpdated += commonToFlag.length;
     }
+
+    // Rows seeded before base/preparation existed get them now (never touching rows that already
+    // have a base, e.g. created by the AI or edited by an admin). One statement per 300 rows.
+    for (let i = 0; i < needsBase.length; i += 300) {
+      const chunk = needsBase.slice(i, i + 300);
+      await trx.raw(
+        `update foods as f
+            set base_name = v.base_name, preparation = v.preparation, is_default = v.is_default,
+                updated_at = now()
+           from (values ${chunk.map(() => '(?::text, ?::text, ?::text, ?::boolean)').join(', ')})
+                as v(name_normalized, base_name, preparation, is_default)
+          where f.name_normalized = v.name_normalized and f.base_name is null`,
+        chunk.flatMap((f) => [f.name_normalized, f.base_name, f.preparation, f.is_default]),
+      );
+    }
+    metadataUpdated += needsBase.length;
 
     return {
       foodsInserted: insertedFoods.length,

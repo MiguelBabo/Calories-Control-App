@@ -3,12 +3,14 @@ import { normalizeText } from '../utils/normalize.js';
 import { cleanLabel, hasLetters, looksSuspicious } from '../utils/sanitize.js';
 import { GeminiError } from './gemini/geminiError.js';
 import { parseAiFood } from './aiFoodValidator.js';
+import { splitKnownCombination } from './mealSegmenter.js';
 
 const WINDOW_MS = 60_000;
+const NEARBY_BASES = 6;
 
 // Turns a Gemini failure into an API error the front end can act on: it says WHY the AI is
 // unavailable and HOW LONG to wait, so the UI can offer "wait" or "type the calories yourself".
-function toAppError(err, now) {
+export function toAppError(err, now = () => new Date()) {
   if (err instanceof AppError) return err;
 
   if (!(err instanceof GeminiError)) {
@@ -52,10 +54,11 @@ function toAppError(err, now) {
 export function createAiFoodService({
   gemini,
   foodRepository,
+  foodDictionary,
   now = () => new Date(),
   perUserPerMinute = 6,
 }) {
-  const inFlight = new Map(); // normalized query -> Promise (share one call between identical requests)
+  const inFlight = new Map(); // request key -> Promise (share one call between identical requests)
   const callsByUser = new Map(); // user id -> timestamps (sliding window)
 
   // The Gemini key is shared by the whole family: one person cannot burn the quota alone.
@@ -75,15 +78,48 @@ export function createAiFoodService({
     callsByUser.set(userId, recent);
   }
 
-  async function resolveUncached(label, normalized) {
+  // Base foods that already exist and resemble the query: the model is told to reuse their exact
+  // name, so "Peito de frango" does not become a second base next to "Frango, peito, sem pele".
+  async function nearbyBases(normalized) {
+    const ranked = await foodRepository.searchRanked(normalized, 12);
+    return [...new Set(ranked.map((r) => r.food.base_name).filter(Boolean))].slice(0, NEARBY_BASES);
+  }
+
+  // Keeps ONE spelling per base: if the model's base matches an existing one (ignoring accents
+  // and case), the existing spelling wins.
+  async function canonicalBase(baseName) {
+    const known = await foodRepository.listBaseNames();
+    const wanted = normalizeText(baseName);
+    return known.find((b) => normalizeText(b) === wanted) ?? baseName;
+  }
+
+  async function resolveUncached(label, normalized, { preparation, baseName }) {
+    const context = { preparation, baseName, nearbyBases: await nearbyBases(normalized) };
+
     let answer;
     try {
-      answer = await gemini.lookupFood(label);
+      answer = await gemini.lookupFood(label, context);
     } catch (err) {
       throw toAppError(err, now);
     }
 
-    const food = parseAiFood(answer.data);
+    const parsed = parseAiFood(answer.data);
+    if (parsed.kind === 'combination') return { combination: parsed.components };
+
+    // Backstop: the model called it a food, but its NAME is just known foods typed together
+    // ("Arroz com frango"). Never store those. (Skipped when generating a preparation of an
+    // existing base: the name is then built around that base.)
+    if (!baseName) {
+      await foodDictionary.ensureLoaded();
+      const parts = splitKnownCombination(parsed.name, (t) => foodDictionary.isKnown(t));
+      if (parts) return { combination: parts };
+    }
+
+    const food = {
+      ...parsed,
+      base_name: baseName ?? (await canonicalBase(parsed.base_name)),
+      preparation: preparation ?? parsed.preparation,
+    };
     const day = now().toISOString().slice(0, 10);
     const sourceRef = `Gemini (${answer.model}) em ${day}; consulta: "${label}"`.slice(0, 255);
 
@@ -94,16 +130,19 @@ export function createAiFoodService({
       sourceRef,
       aliases: [...queryAlias, ...food.aliases],
     });
+    foodDictionary.invalidate();
 
     const { aliases: _aliases, ...saved } = await foodRepository.findById(id);
-    return saved;
+    return { food: saved };
   }
 
   return {
     isConfigured: Boolean(gemini),
 
-    // Asks the AI about `query`, validates and STORES the answer, then returns the saved food.
-    async resolve(query, userId) {
+    // Asks the AI about ONE food. Returns { food } (validated and STORED) or, when the model (or
+    // the backstop) decides it was really several foods, { combination: [names] } and stores
+    // nothing. Optional: { preparation, baseName } = "generate this preparation of this base".
+    async resolve(query, userId, { preparation = null, baseName = null } = {}) {
       if (!gemini) {
         throw new AppError(
           'A busca com IA não está configurada neste servidor.',
@@ -118,12 +157,15 @@ export function createAiFoodService({
       }
       const normalized = normalizeText(label);
 
-      const pending = inFlight.get(normalized);
+      const key = `${normalized}|${preparation ?? ''}|${baseName ?? ''}`;
+      const pending = inFlight.get(key);
       if (pending) return pending;
 
       enforceUserLimit(userId);
-      const promise = resolveUncached(label, normalized).finally(() => inFlight.delete(normalized));
-      inFlight.set(normalized, promise);
+      const promise = resolveUncached(label, normalized, { preparation, baseName }).finally(() =>
+        inFlight.delete(key),
+      );
+      inFlight.set(key, promise);
       return promise;
     },
   };

@@ -467,6 +467,7 @@ export const FOODS = [
     'thigh',
   ]),
   taco(410, 'Peito de frango grelhado (sem pele)', 'aves', 'g', 'filé', 120, [
+    'frango', // the bare word means the usual way of eating it
     'frango grelhado',
     'peito de frango',
     'bife de frango',

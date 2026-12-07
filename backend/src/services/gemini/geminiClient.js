@@ -92,13 +92,13 @@ export function createGeminiClient({
 }) {
   if (!apiKey) throw new Error('createGeminiClient requires an apiKey');
 
-  async function callOnce(foodName) {
+  async function callOnce(foodName, context) {
     // `store: false`: do not keep the interaction on Google's side (the API stores by default).
     // No temperature/top_p/top_k: Gemini 3.6+ ignores them and will reject them in the future.
     const body = {
       model,
       system_instruction: SYSTEM_INSTRUCTION,
-      input: buildInput(foodName),
+      input: buildInput(foodName, context),
       store: false,
       response_format: { type: 'text', mime_type: 'application/json', schema: RESPONSE_SCHEMA },
       generation_config: { thinking_level: thinkingLevel, max_output_tokens: 2048 },
@@ -181,11 +181,11 @@ export function createGeminiClient({
   return {
     model,
     // Retries only what is transient: 5xx/timeouts and per-minute limits that clear in <= 5 s.
-    async lookupFood(foodName) {
+    async lookupFood(foodName, context = {}) {
       let attempt = 0;
       for (;;) {
         try {
-          return await callOnce(foodName);
+          return await callOnce(foodName, context);
         } catch (err) {
           const retryable =
             err instanceof GeminiError &&

@@ -350,6 +350,6 @@ Ajustes feitos na revisão de 2026-12-07 (os demais itens foram confirmados sem 
 
 ## 3. Cobertura
 
-- Alimentos: **200** | Nomes alternativos (busca): **372**
+- Alimentos: **200** | Nomes alternativos (busca): **373**
 - Compostos: **35** | Simples: **165**
 

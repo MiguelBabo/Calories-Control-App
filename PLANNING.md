@@ -82,6 +82,7 @@ CaloriesControlApp/
 - `source`: `taco` | `estimate` | `ai` | `manual` | `admin`, mais `source_ref` (ex.: "TACO 4ª ed., nº 3")
 - `confidence` (`high`/`medium`/`low`), `needs_review` (fila do admin), `reviewed_by`, `reviewed_at`, timestamps
 - Constraints no banco: valores de `food_type`/`base_unit`/`source`/`confidence`, `0 ≤ kcal ≤ 950`, `serving_size > 0`
+- **Base + preparo (Fase 4):** `base_name` ("Frango, peito, sem pele"), `preparation` (`cru`, `cozido`, `grelhado`, `assado`, `frito`, `refogado`, `à milanesa` ou nulo) e `is_default` (o preparo que vale quando a pessoa digita só "frango"). O banco garante **no máximo um padrão por base** e **nenhum preparo repetido na mesma base**.
 
 **food_aliases**: id, food_id → foods, `alias_normalized` (unique). Cobre "rice", "arroz", "arroz branco" etc.
 
@@ -131,6 +132,20 @@ Sanity check: rejeitar `is_food = false` e kcal fora de uma faixa plausível (ex
 ```
 
 Objetivo: minimizar chamadas ao Gemini, para respeitar o limite do free tier.
+
+#### 6.2.1 Estado implementado (Fase 4, 2026-12-07)
+
+**Regra de negócio:** o banco guarda **alimentos isolados** (e seus preparos) e **preparações inseparáveis** (pizza, hot-dog, coxinha, bolo, moqueca: o usuário não as separa no prato). **Combinações de alimentos independentes nunca são gravadas** (arroz com frango, pão com ovo, café com leite): são sempre separadas.
+
+`POST /meals/parse {text}` (não salva refeição; só analisa):
+1. **Preparo do texto:** minúsculas, sem acento, números por extenso viram dígitos ("duas", "meia", "1 e meia", "1/2"), separadores fortes (`, ; . + & /` quebra de linha ` - `) viram divisão, vírgula decimal é preservada ("0,5 kg").
+2. **Separação:** "e", "com", "mais" são separadores *fracos*. Testa todas as formas de cortar e escolhe a que cobre mais palavras de alimentos conhecidos (dicionário em memória de nomes e apelidos, sem SQL). Por isso "manteiga com sal" e "frango com pele" ficam inteiros e "arroz com frango" se divide. Se **nada** é reconhecido, a frase fica **inteira** e a IA decide se é um prato ou uma combinação.
+3. **Quantidade por item:** `200g`, `0,5 kg`, `2 colheres de sopa`, `2 fatias`, `2 ovos`, `meia banana`... resolvida com a **porção do alimento** quando a unidade bate; medidas genéricas (colher, copo) são **aproximadas e sinalizadas**; sem quantidade vale 1 porção típica (sinalizado); sem porção e sem gramas, o item pede a quantidade (`needs_quantity`) em vez de chutar.
+4. **Resolução:** nome/apelido exato > base única (ou única base com item curado) > ambíguo (a pessoa escolhe) > provável erro de digitação (a pessoa confirma) > desconhecido. O preparo pedido ("frango frito") escolhe a linha da base; sem preparo vale o padrão da base.
+5. **IA só para o que falta, e só para um alimento por vez:** (a) alimento primário desconhecido; (b) **preparo que falta numa base existente** (gera só aquele preparo, forçando `base_name` e `preparation`). A IA classifica em `primary`, `inseparable` ou `combination`; `combination` devolve os componentes, que voltam ao passo 4, e **nada é gravado**. Trava determinística: se o nome gerado se separa em ≥ 2 alimentos conhecidos, é combinação. O modelo recebe os nomes de bases parecidas para reutilizar a grafia exata.
+6. **Falha parcial:** se a IA cair, só aquele item fica `ai_unavailable` (com tempo de espera); o resto da refeição é calculado e o total indica `complete: false`.
+
+`POST /foods/lookup` (um alimento só) agora recusa combinações com `422 LOOKS_LIKE_A_MEAL` e indica `/meals/parse`.
 
 ### 6.3 Fallback quando o Gemini falha ou estoura a cota
 

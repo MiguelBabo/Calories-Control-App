@@ -575,7 +575,113 @@ Os números `1` e `2` que a planilha colocou no fim de "Cana, aguardente" e "Cer
 
 </details>
 
-## 5. Como os dados foram conferidos (e o que NÃO foi)
+## 5. Base do alimento e preparo (derivados do nome)
+
+Cada alimento foi organizado como **base** + **preparo**, lendo a última parte do nome da TACO (cru, cozido, grelhado, frito, assado, refogado, à milanesa). Resultado: **502** bases, **362** linhas com preparo e **252** sem preparo no nome. Cada base tem exatamente um preparo **padrão** (o que vale quando a pessoa digita só "frango"): os alimentos curados vencem; sem curado, vale a ordem usual (carnes: grelhado, assado, cozido...; frutas: cru; demais: cozido, refogado...).
+
+<details><summary><strong>Bases com mais de um preparo (97)</strong>: o asterisco marca o padrão</summary>
+
+- Arroz, tipo 1: *cozido, cru
+- Arroz, integral: *cozido, cru
+- Pão, de queijo: *assado, cru
+- Pastel, de carne: *frito, cru
+- Pastel, de queijo: *frito, cru
+- Quibe: *frito, assado, cru
+- Feijão, carioca: *cozido, cru
+- Feijão, preto: *cozido, cru
+- Feijão, fradinho: *cozido, cru
+- Lentilha: *cozido, cru
+- Couve, manteiga: *refogado, cru
+- Cenoura: cru, *cozido
+- Beterraba: *cozido, cru
+- Brócolis: *cozido, cru
+- Couve-flor: *cozido, cru
+- Chuchu: *cozido, cru
+- Abobrinha, italiana: *cozido, cru, refogado
+- Abóbora, cabotian: *cozido, cru
+- Berinjela: *cozido, cru
+- Batata, inglesa: *cozido, frito, cru
+- Batata, doce: *cozido, cru
+- Mandioca: *cozido, cru, frito
+- Ovo, de galinha, inteiro: *cozido, frito, cru
+- Carne, bovina, acém, moído: *cozido, cru
+- Carne, bovina, acém, sem gordura: *cozido, cru
+- Carne, bovina, contra-filé, sem gordura: *grelhado, cru
+- Carne, bovina, contra-filé, com gordura: *grelhado, cru
+- Carne, bovina, costela: *assado, cru
+- Carne, bovina, coxão duro, sem gordura: *cozido, cru
+- Carne, bovina, coxão mole, sem gordura: *cozido, cru
+- Carne, bovina, cupim: *assado, cru
+- Carne, bovina, fígado: *grelhado, cru
+- Carne, bovina, filé mingnon, sem gordura: *grelhado, cru
+- Carne, bovina, fraldinha, com gordura: *cozido, cru
+- Carne, bovina, maminha: *grelhado, cru
+- Carne, bovina, miolo de alcatra, sem gordura: *grelhado, cru
+- Carne, bovina, patinho, sem gordura: *grelhado, cru
+- Carne, bovina, picanha, com gordura: *grelhado, cru
+- Carne, bovina, picanha, sem gordura: *grelhado, cru
+- Carne, bovina, seca: *cozido, cru
+- Carne, bovina, almôndegas: *frito, cru
+- Hambúrguer, bovino: *grelhado, cru, frito
+- Frango, coxa, com pele: *assado, cru
+- Frango, coxa, sem pele: *cozido, cru
+- Frango, sobrecoxa, sem pele: *assado, cru
+- Frango, peito, sem pele: *grelhado, cozido, cru
+- Frango, inteiro, sem pele: *assado, cozido, cru
+- Frango, coração: *grelhado, cru
+- Peru, congelado: *assado, cru
+- Porco, bisteca: *grelhado, cru, frito
+- Porco, costela: *assado, cru
+- Porco, lombo: *assado, cru
+- Porco, pernil: *assado, cru
+- Toucinho: *frito, cru
+- Lingüiça, frango: *frito, cru, grelhado
+- Lingüiça, porco: frito, *grelhado, cru
+- Salmão, sem pele, fresco: *grelhado, cru
+- Merluza, filé: *frito, assado, cru
+- Pescada, filé: *frito, cru
+- Pintado: *grelhado, assado, cru
+- Abadejo, filé, congelado: *grelhado, assado, cozido, cru
+- Bacalhau, salgado: *refogado, cru
+- Sardinha: *frito, assado
+- Camarão, Rio Grande, grande: *cozido, cru
+- Arroz, tipo 2: *cozido, cru
+- Lasanha, massa fresca: *cozido, cru
+- Pastel, massa: cru, *frito
+- Abóbora, moranga: cru, *refogado
+- Almeirão: cru, *refogado
+- Batata, baroa: *cozido, cru
+- Cará: *cozido, cru
+- Catalonha: cru, *refogado
+- Espinafre, Nova Zelândia: cru, *refogado
+- Repolho, roxo: cru, *refogado
+- Cação, posta: *cozido, cru
+- Corimbatá: *assado, cozido
+- Corvina grande: *assado, cozido
+- Lambari, congelado: cru, *frito
+- Pescada, branca: cru, *frito
+- Carne, bovina, bucho: *cozido, cru
+- Carne, bovina, capa de contra-filé, com gordura: cru, *grelhado
+- Carne, bovina, capa de contra-filé, sem gordura: cru, *grelhado
+- Carne, bovina, charque: *cozido, cru
+- Carne, bovina, contra-filé de costela: cru, *grelhado
+- Carne, bovina, flanco, sem gordura: *cozido, cru
+- Carne, bovina, lagarto: *cozido, cru
+- Carne, bovina, língua: *cozido, cru
+- Carne, bovina, músculo, sem gordura: *cozido, cru
+- Carne, bovina, paleta, sem gordura: *cozido, cru
+- Carne, bovina, peito, sem gordura: *cozido, cru
+- Croquete, de carne: cru, *frito
+- Frango, peito, com pele: *assado, cru
+- Frango, sobrecoxa, com pele: *assado, cru
+- Feijão, jalo: *cozido, cru
+- Feijão, rajado: *cozido, cru
+- Feijão, rosinha: *cozido, cru
+- Feijão, roxo: *cozido, cru
+
+</details>
+
+## 6. Como os dados foram conferidos (e o que NÃO foi)
 
 - **Fonte:** planilha oficial da TACO 4ª ed. baixada do site do NEPA/UNICAMP e lida direto do arquivo.
 - **Conferido:** energia de todos os itens numéricos contra uma cópia de terceiros no GitHub: **0 divergências**. Conferências pontuais no PDF oficial bateram para arroz tipo 1 (128), arroz integral (124), banana prata (98), feijoada (117) e azeite de oliva (884); os demais itens não foram conferidos no PDF.

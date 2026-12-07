@@ -72,7 +72,7 @@ describe('database first', () => {
 
   it.each([
     ['bolo de cenoura', 'Bolo de cenoura'], // shares "bolo"/"cenoura" with other foods
-    ['arroz com frango', 'Arroz com frango'], // composite meal: not a typo of "Frango, com açafrão"
+    ['moqueca de peixe', 'Moqueca de peixe'], // an inseparable dish
     ['sopa de legumes', 'Sopa de legumes'],
     ['torta de limao', 'Torta de limão'],
   ])('sends "%s" to the AI: similar-looking foods are NOT the same food', async (query, name) => {
@@ -479,6 +479,8 @@ describe('foodRepository.createFromAi under concurrency', () => {
       name_normalized: 'prato de teste',
       food_type: 'simple',
       food_group: 'pratos_preparados',
+      base_name: 'Prato de teste',
+      preparation: null,
       kcal_per_100: 100,
       base_unit: 'g',
       serving_label: 'porção',

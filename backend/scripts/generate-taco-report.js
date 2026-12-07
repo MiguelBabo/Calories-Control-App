@@ -121,8 +121,28 @@ for (const [group, items] of [...byGroup.entries()].sort()) {
   out('', '</details>', '');
 }
 
-// ── 5. Method ─────────────────────────────────────────────────────────────
-out('## 5. Como os dados foram conferidos (e o que NÃO foi)', '');
+// ── 5. Base food + preparation ───────────────────────────────────────────
+out('## 5. Base do alimento e preparo (derivados do nome)', '');
+const bases = new Map();
+for (const f of foods) bases.set(f.base_name, [...(bases.get(f.base_name) ?? []), f]);
+const multi = [...bases.entries()].filter(([, members]) => members.length > 1);
+out(
+  `Cada alimento foi organizado como **base** + **preparo**, lendo a última parte do nome da TACO (cru, cozido, grelhado, frito, assado, refogado, à milanesa). Resultado: **${bases.size}** bases, **${foods.filter((f) => f.preparation).length}** linhas com preparo e **${foods.filter((f) => !f.preparation).length}** sem preparo no nome. Cada base tem exatamente um preparo **padrão** (o que vale quando a pessoa digita só "frango"): os alimentos curados vencem; sem curado, vale a ordem usual (carnes: grelhado, assado, cozido...; frutas: cru; demais: cozido, refogado...).`,
+  '',
+);
+out(
+  `<details><summary><strong>Bases com mais de um preparo (${multi.length})</strong>: o asterisco marca o padrão</summary>`,
+  '',
+);
+for (const [name, members] of multi) {
+  out(
+    `- ${name}: ${members.map((m) => `${m.is_default ? '*' : ''}${m.preparation ?? 'sem preparo'}`).join(', ')}`,
+  );
+}
+out('', '</details>', '');
+
+// ── 6. Method ─────────────────────────────────────────────────────────────
+out('## 6. Como os dados foram conferidos (e o que NÃO foi)', '');
 out(
   '- **Fonte:** planilha oficial da TACO 4ª ed. baixada do site do NEPA/UNICAMP e lida direto do arquivo.',
   '- **Conferido:** energia de todos os itens numéricos contra uma cópia de terceiros no GitHub: **0 divergências**. Conferências pontuais no PDF oficial bateram para arroz tipo 1 (128), arroz integral (124), banana prata (98), feijoada (117) e azeite de oliva (884); os demais itens não foram conferidos no PDF.',

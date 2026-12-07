@@ -5,6 +5,27 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Phase 4: meal parser, base food + preparation, and "combinations are never stored"
+**Data:** 2026-12-07 02:31
+
+**Motivo (regra de negócio levantada pelo usuário):** guardar refeições montadas ("arroz com frango") faria o banco inchar com combinações e poluiria a busca de alimentos simples. Decisões do usuário: manter as **preparações inseparáveis** (pizza, hot-dog...), criar **`base_name` + `preparation`** e encaixar **quantidade** no mesmo parser. Erro meu reconhecido: o `lookup` da Fase 3 aceitava refeições e eu relatei o teste com "arroz com frango" como sucesso.
+
+- **`POST /meals/parse {text}`**: separa a frase em itens, resolve cada um no banco, calcula quantidade e calorias, soma o total. Não salva a refeição (isso é da Fase 5).
+- **Separador** (`mealSegmenter`): separadores fortes sempre dividem (`, ; . + & /`, quebra de linha, ` - `); "e/com/mais" são fracos e só dividem se o trecho inteiro não é um alimento conhecido (testa todas as formas de cortar e pontua pelo **número de palavras cobertas**, o que mantém "manteiga com sal" e "frango com pele" inteiros). Se nada é reconhecido a frase fica inteira para a IA decidir. Dicionário em memória de nomes e apelidos (sem SQL por trecho).
+- **Quantidades** (`utils/quantity.js`): gramas, kg, ml, litro, colher de sopa/chá, xícara, copo, fatia, unidade, `2 ovos`, `meia banana`, `1 e meia`, `1/2`, `0,5 kg`, `arroz 200g`, plurais. Usa a porção do alimento quando a unidade bate; medidas genéricas são **aproximadas e sinalizadas**; sem quantidade vale 1 porção (sinalizado); sem porção, pede a quantidade em vez de chutar.
+- **Migration `add_base_and_preparation_to_foods`**: `base_name`, `preparation`, `is_default`, com índice único (um padrão por base) e índice único (base, preparo). Derivadas dos nomes da TACO: **502 bases**, 362 linhas com preparo. Padrão por base: alimentos curados vencem; depois a ordem usual (carnes grelhado/assado/cozido, frutas cru, demais cozido/refogado). O seed faz **backfill** das linhas já existentes no Supabase sem tocar em linhas que já têm base (IA ou admin).
+- **Contrato da IA**: `kind` = `primary` | `inseparable` | `combination` (+ `base_name`, `preparation`, `components`). `combination` devolve os componentes e **nada é gravado**. **Trava determinística**: se o nome gerado se separa em ≥ 2 alimentos conhecidos, é combinação. A IA recebe nomes de bases parecidas para reutilizar a grafia; um preparo que falta é gerado **dentro da base existente** (base e preparo forçados). Mesma base+preparo já existente reaproveita a linha.
+- **`POST /foods/lookup`** recusa combinações com `422 LOOKS_LIKE_A_MEAL` (sem chamar a IA) e valida links/marcação antes da checagem de refeição.
+- **Falha parcial**: se a IA cair, só aquele item vira `ai_unavailable` (com tempo de espera) e o resto é calculado.
+- **Regra "erro de digitação"** refinada: uma palavra que **estende** uma palavra do nome por 2+ letras ("goiabada" = goiaba + "da") não é erro de digitação e vai para a IA. Achado no teste real.
+- **Verificação real com o Gemini** (4 chamadas, banco de teste local): "arroz com frango" e "pão com ovo e café com leite" usaram **0 chamadas**; "romeu e julieta" foi classificado pela IA como **combinação** (queijo + goiabada) e nada foi gravado; "frango frito" gerou só o preparo que faltava na base "Frango, peito, sem pele" e a repetição já veio do banco; "quinoa" virou alimento primário com base própria. Limitação observada: "arroz com quinoa e frango frito" fez uma chamada a mais, porque o trecho "quinoa e frango frito" ficou junto e a IA o separou.
+- Correções feitas pelos testes: "ovos" casava com "Macarrão, trigo, cru, com ovos" (agora as formas singular e plural competem e vence a de melhor casamento); componentes devolvidos pela IA passam pela mesma normalização do texto digitado.
+- `docs/TACO_ANOMALIES.md` ganhou a seção de base e preparo; `CLAUDE.md` ganhou a regra 12.
+- Testes: **351 passando** (quantidade, preparo, separador com todas as formas de digitar, dicionário, parser com Gemini falso, integridade de base/preparo/padrão, restrições e backfill do banco).
+- **A migration e o backfill ainda NÃO foram aplicados no Supabase**, aguardando ordem do usuário.
+
+---
+
 ## Phase 3: Gemini integration (lookup, validation, storage, failure handling)
 **Data:** 2026-12-07 01:48
 
