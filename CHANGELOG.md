@@ -5,6 +5,23 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Phase 1: authentication (JWT + bcrypt, admin role, closed registration)
+**Data:** 2026-12-07 00:10
+
+Autenticação completa no backend:
+- Migration `users` (uuid, name, email único, `password_hash`, `role` com CHECK `user|admin`, timestamps).
+- `POST /auth/login` (rate limit de 10 tentativas/15 min por IP), `GET /auth/me`, `PATCH /auth/password`.
+- `POST /users` e `GET /users` somente para `admin`. **Não existe cadastro público.**
+- Senhas com bcrypt (`BCRYPT_ROUNDS`, padrão 12); limite de 72 bytes validado, pois o bcrypt trunca acima disso. Login compara com um hash falso quando o e-mail não existe, para não vazar a existência da conta pelo tempo de resposta.
+- JWT HS256 com `sub` = id do usuário. O middleware recarrega o usuário do banco a cada requisição, então usuário removido ou rebaixado perde acesso imediatamente, sem esperar o token expirar. `alg: none` e segredo errado são rejeitados.
+- Novas variáveis obrigatórias: `JWT_SECRET` (mín. 32 caracteres), `JWT_EXPIRES_IN`, `BCRYPT_ROUNDS`. **O `.env` local precisa de `JWT_SECRET`** (comando para gerar no `.env.example`).
+- Script `npm run create-admin -w backend` para criar o primeiro admin (senha digitada oculta; modo não interativo via variáveis `ADMIN_*`).
+- Estrutura em camadas: repository, service, controller, routes, schemas Zod, middlewares `validate`, `requireAuth` e `requireRole`.
+- Testes: 28 passando (login, tokens inválidos/expirados, permissões, troca de senha, rate limit, criação de usuários). `globalSetup` aplica as migrations no Postgres do Docker antes da suíte.
+- Adicionado `.gitattributes` para normalizar quebras de linha (LF).
+
+---
+
 ## Phase 0: monorepo, Express base, Knex and test infrastructure
 **Data:** 2026-12-06 23:59
 

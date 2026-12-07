@@ -1,10 +1,8 @@
 import request from 'supertest';
 import { afterAll, describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
-import { db } from '../src/db.js';
-import { env } from '../src/config/env.js';
+import { buildTestApp, db } from './helpers/testApp.js';
 
-const app = createApp({ db, corsOrigin: env.CORS_ORIGIN });
+const app = buildTestApp();
 
 afterAll(async () => {
   await db.destroy();

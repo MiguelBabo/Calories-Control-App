@@ -2,17 +2,54 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { createHealthRouter } from './routes/health.js';
+import { createAuthRouter } from './routes/auth.js';
+import { createUsersRouter } from './routes/users.js';
+import { createUserRepository } from './repositories/userRepository.js';
+import { createAuthService } from './services/authService.js';
+import { createAuthController } from './controllers/authController.js';
+import { createUserController } from './controllers/userController.js';
+import { createRequireAuth } from './middlewares/auth.js';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 
+const DEFAULT_LOGIN_RATE_LIMIT = { windowMs: 15 * 60 * 1000, limit: 10 };
+
 // The app is built from injected dependencies so tests can swap them (database, Gemini...).
-export function createApp({ db, corsOrigin }) {
+export function createApp({
+  db,
+  corsOrigin,
+  auth,
+  loginRateLimit = DEFAULT_LOGIN_RATE_LIMIT,
+  trustProxy = false,
+}) {
   const app = express();
+
+  // Behind Render/Railway the client IP comes in X-Forwarded-For (needed by the rate limiter).
+  if (trustProxy) app.set('trust proxy', 1);
 
   app.use(helmet());
   app.use(cors({ origin: corsOrigin }));
   app.use(express.json({ limit: '50kb' }));
 
+  const userRepository = createUserRepository(db);
+  const authService = createAuthService({ userRepository, ...auth });
+  const requireAuth = createRequireAuth(authService);
+
   app.use('/health', createHealthRouter(db));
+  app.use(
+    '/auth',
+    createAuthRouter({
+      controller: createAuthController(authService),
+      requireAuth,
+      loginRateLimit,
+    }),
+  );
+  app.use(
+    '/users',
+    createUsersRouter({
+      controller: createUserController({ authService, userRepository }),
+      requireAuth,
+    }),
+  );
 
   app.use(notFoundHandler);
   app.use(errorHandler);

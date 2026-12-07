@@ -1,0 +1,200 @@
+import jwt from 'jsonwebtoken';
+import request from 'supertest';
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { buildTestApp, db, env, insertUser, loginAs, resetDatabase } from './helpers/testApp.js';
+
+const app = buildTestApp();
+
+beforeEach(resetDatabase);
+afterAll(async () => {
+  await resetDatabase();
+  await db.destroy();
+});
+
+describe('POST /auth/login', () => {
+  it('returns a token and the public user on valid credentials', async () => {
+    const user = await insertUser({ email: 'ana@example.com', name: 'Ana' });
+
+    const res = await request(app)
+      .post('/auth/login')
+      .send({ email: 'ana@example.com', password: user.password });
+
+    expect(res.status).toBe(200);
+    expect(res.body.token).toEqual(expect.any(String));
+    expect(res.body.user).toMatchObject({ id: user.id, name: 'Ana', email: 'ana@example.com' });
+    expect(res.body.user).not.toHaveProperty('password_hash');
+  });
+
+  it('is case-insensitive and trims the e-mail', async () => {
+    const user = await insertUser({ email: 'ana@example.com' });
+
+    const res = await request(app)
+      .post('/auth/login')
+      .send({ email: '  ANA@Example.com ', password: user.password });
+
+    expect(res.status).toBe(200);
+  });
+
+  it('rejects a wrong password and an unknown e-mail with the same response', async () => {
+    await insertUser({ email: 'ana@example.com' });
+
+    const wrongPassword = await request(app)
+      .post('/auth/login')
+      .send({ email: 'ana@example.com', password: 'wrong-password' });
+    const unknownEmail = await request(app)
+      .post('/auth/login')
+      .send({ email: 'ghost@example.com', password: 'whatever123' });
+
+    expect(wrongPassword.status).toBe(401);
+    expect(unknownEmail.status).toBe(401);
+    expect(wrongPassword.body).toEqual(unknownEmail.body);
+    expect(wrongPassword.body.error.code).toBe('INVALID_CREDENTIALS');
+  });
+
+  it('validates the body', async () => {
+    const res = await request(app).post('/auth/login').send({ email: 'not-an-email' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  it('blocks brute force after the attempt limit', async () => {
+    const limited = buildTestApp({ loginRateLimit: { windowMs: 60_000, limit: 3 } });
+    const attempt = () =>
+      request(limited).post('/auth/login').send({ email: 'ana@example.com', password: 'nope' });
+
+    for (let i = 0; i < 3; i += 1) expect((await attempt()).status).toBe(401);
+
+    const blocked = await attempt();
+    expect(blocked.status).toBe(429);
+    expect(blocked.body.error.code).toBe('TOO_MANY_ATTEMPTS');
+  });
+});
+
+describe('GET /auth/me', () => {
+  it('returns the logged user', async () => {
+    const user = await insertUser({ role: 'admin' });
+    const token = await loginAs(app, user);
+
+    const res = await request(app).get('/auth/me').set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.user).toMatchObject({ id: user.id, role: 'admin' });
+    expect(res.body.user).not.toHaveProperty('password_hash');
+  });
+
+  it('requires a token', async () => {
+    const res = await request(app).get('/auth/me');
+
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('UNAUTHENTICATED');
+  });
+
+  it('rejects a malformed token', async () => {
+    const res = await request(app).get('/auth/me').set('Authorization', 'Bearer garbage');
+
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('INVALID_TOKEN');
+  });
+
+  it('rejects an expired token', async () => {
+    const user = await insertUser();
+    const token = jwt.sign({ role: user.role }, env.JWT_SECRET, {
+      subject: user.id,
+      expiresIn: -10,
+    });
+
+    const res = await request(app).get('/auth/me').set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(401);
+  });
+
+  it('rejects a token signed with another secret', async () => {
+    const user = await insertUser();
+    const token = jwt.sign({ role: 'admin' }, 'another-secret-with-more-than-32-characters', {
+      subject: user.id,
+    });
+
+    const res = await request(app).get('/auth/me').set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(401);
+  });
+
+  it('rejects an unsigned token (alg none)', async () => {
+    const user = await insertUser();
+    const token = jwt.sign({ role: 'admin' }, '', { algorithm: 'none', subject: user.id });
+
+    const res = await request(app).get('/auth/me').set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(401);
+  });
+
+  it('stops working when the user is removed', async () => {
+    const user = await insertUser();
+    const token = await loginAs(app, user);
+    await db('users').where({ id: user.id }).del();
+
+    const res = await request(app).get('/auth/me').set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(401);
+  });
+
+  it('uses the CURRENT role from the database, not the one inside the token', async () => {
+    const user = await insertUser({ role: 'admin' });
+    const token = await loginAs(app, user);
+    await db('users').where({ id: user.id }).update({ role: 'user' });
+
+    const res = await request(app).get('/users').set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(403);
+  });
+});
+
+describe('PATCH /auth/password', () => {
+  it('changes the password when the current one is correct', async () => {
+    const user = await insertUser({ email: 'ana@example.com' });
+    const token = await loginAs(app, user);
+
+    const res = await request(app)
+      .patch('/auth/password')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ currentPassword: user.password, newPassword: 'new-password-456' });
+
+    expect(res.status).toBe(204);
+
+    const oldLogin = await request(app)
+      .post('/auth/login')
+      .send({ email: 'ana@example.com', password: user.password });
+    const newLogin = await request(app)
+      .post('/auth/login')
+      .send({ email: 'ana@example.com', password: 'new-password-456' });
+    expect(oldLogin.status).toBe(401);
+    expect(newLogin.status).toBe(200);
+  });
+
+  it('rejects a wrong current password', async () => {
+    const user = await insertUser();
+    const token = await loginAs(app, user);
+
+    const res = await request(app)
+      .patch('/auth/password')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ currentPassword: 'not-my-password', newPassword: 'new-password-456' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('WRONG_PASSWORD');
+  });
+
+  it('rejects a weak new password', async () => {
+    const user = await insertUser();
+    const token = await loginAs(app, user);
+
+    const res = await request(app)
+      .patch('/auth/password')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ currentPassword: user.password, newPassword: 'short' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+});
