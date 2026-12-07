@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import { z } from 'zod';
+import { isValidTimeZone } from '../utils/dates.js';
 
 const backendRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const nodeEnv = process.env.NODE_ENV ?? 'development';
@@ -38,6 +39,11 @@ const envSchema = z.object({
   GEMINI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(20000),
   // Shared key: limits how many AI lookups ONE user may trigger per minute.
   AI_LOOKUPS_PER_MINUTE: z.coerce.number().int().min(1).max(60).default(6),
+  // Time zone of the family: decides what "today" is (the server itself runs in UTC).
+  APP_TIMEZONE: z
+    .string()
+    .default('America/Sao_Paulo')
+    .refine(isValidTimeZone, 'APP_TIMEZONE must be a valid IANA time zone'),
 });
 
 const parsed = envSchema.safeParse(process.env);

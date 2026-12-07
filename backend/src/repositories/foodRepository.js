@@ -58,6 +58,12 @@ export function createFoodRepository(db) {
       return { ...toFood(food), aliases: aliases.map((a) => a.alias) };
     },
 
+    async findManyByIds(ids) {
+      if (ids.length === 0) return [];
+      const rows = await db('foods').select(FOOD_COLUMNS).whereIn('id', ids);
+      return rows.map(toFood);
+    },
+
     async findByNormalizedName(normalized) {
       const food = await db('foods')
         .select(FOOD_COLUMNS)

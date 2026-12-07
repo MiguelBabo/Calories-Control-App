@@ -5,6 +5,21 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Phase 5: the food diary (log meals, daily total per meal)
+**Data:** 2026-12-07 11:47
+
+- **Push feito** a pedido: `origin/main` em `20b5e8d` (fases 3 e 4). **Supabase verificado em modo leitura** depois que o usuário rodou migration e seed: 614 alimentos, nenhum sem base, 362 com preparo, 502 padrões para 502 bases.
+- **Nova migration `create_meal_entries`** (**ainda não aplicada no Supabase**). Cada lançamento guarda um **retrato do alimento** (`food_name`, `base_unit`, `kcal_per_100`), então o histórico não muda se um admin corrigir o alimento e sobrevive à exclusão dele (`food_id` vira nulo). Restrições no banco para refeição, quantidade (0 < q ≤ 10.000), unidade e calorias.
+- **Endpoints:** `POST /entries` (uma refeição inteira, 1 a 30 itens, tudo ou nada), `GET /entries?date=` (o dia: refeições na ordem do dia, subtotal de cada uma e total), `PATCH /entries/:id` (quantidade, refeição, dia, ou trocar o alimento/preparo) e `DELETE /entries/:id`. O que `POST /meals/parse` devolve é o que a tela confirma e envia para `POST /entries`.
+- **As calorias são sempre calculadas no servidor**; qualquer `kcal` enviado pelo cliente é ignorado. Editar a quantidade mantém o retrato original; trocar o alimento tira um retrato novo e exige a quantidade se a unidade mudar (g ↔ ml).
+- **Fuso horário:** "hoje" é o dia em `America/Sao_Paulo` (`APP_TIMEZONE`), não o do servidor (UTC). Às 23h30 em São Paulo o UTC já está no dia seguinte, e usar a data do servidor jogaria o jantar no dia errado. Datas viajam como texto `AAAA-MM-DD` (o driver `pg` agora devolve colunas `date` sem converter em `Date`, que deslocaria o dia). Aceita de 2020-01-01 até amanhã.
+- **Isolamento:** cada pessoa só vê e altera os próprios lançamentos; os de outros respondem 404 sem revelar que existem.
+- **Teste de mutação:** quebrei de propósito três regras para ver se os testes reclamam. Fuso ignorado: 7 testes falharam. Edição usando a caloria atual do alimento em vez do retrato: 3 falharam. Filtro de usuário removido: 3 falharam. (Uma quarta tentativa "sobreviveu" por erro meu no `sed`, que deixava a linha original vencer; refeita do jeito certo, foi detectada.) Código restaurado e verificado.
+- O Docker Desktop estava fechado e o banco de teste caiu; reabri o aplicativo e subi o contêiner.
+- Testes: **416 passando** (datas, criação, validação, dia agrupado, edição, exclusão, isolamento, histórico após excluir o alimento, fluxo parse → diário, restrições do banco).
+
+---
+
 ## Phase 4: meal parser, base food + preparation, and "combinations are never stored"
 **Data:** 2026-12-07 02:31
 

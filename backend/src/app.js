@@ -6,6 +6,7 @@ import { createAuthRouter } from './routes/auth.js';
 import { createUsersRouter } from './routes/users.js';
 import { createFoodsRouter } from './routes/foods.js';
 import { createMealsRouter } from './routes/meals.js';
+import { createEntriesRouter } from './routes/entries.js';
 import { createUserRepository } from './repositories/userRepository.js';
 import { createFoodRepository } from './repositories/foodRepository.js';
 import { createFoodService } from './services/foodService.js';
@@ -13,6 +14,9 @@ import { createAiFoodService } from './services/aiFoodService.js';
 import { createFoodDictionary } from './services/foodDictionary.js';
 import { createFoodController } from './controllers/foodController.js';
 import { createMealController } from './controllers/mealController.js';
+import { createEntryController } from './controllers/entryController.js';
+import { createEntryRepository } from './repositories/entryRepository.js';
+import { createEntryService } from './services/entryService.js';
 import { createMealParserService } from './services/mealParserService.js';
 import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
@@ -31,6 +35,8 @@ export function createApp({
   trustProxy = false,
   gemini = null, // Gemini client; null disables AI lookups (503 AI_NOT_CONFIGURED)
   aiLookupsPerMinute = 6,
+  timezone = 'America/Sao_Paulo', // decides what "today" is for the family
+  now = () => new Date(), // injectable clock (tests)
 }) {
   const app = express();
 
@@ -84,6 +90,17 @@ export function createApp({
   app.use(
     '/meals',
     createMealsRouter({ controller: createMealController(mealParserService), requireAuth }),
+  );
+
+  const entryService = createEntryService({
+    entryRepository: createEntryRepository(db),
+    foodRepository,
+    timezone,
+    now,
+  });
+  app.use(
+    '/entries',
+    createEntriesRouter({ controller: createEntryController(entryService), requireAuth }),
   );
 
   app.use(notFoundHandler);

@@ -86,12 +86,12 @@ CaloriesControlApp/
 
 **food_aliases**: id, food_id → foods, `alias_normalized` (unique). Cobre "rice", "arroz", "arroz branco" etc.
 
-**meal_entries**:
-- id, user_id → users, food_id → foods (nullable enquanto `pending`)
-- `meal_type` (café | almoço | lanche | jantar | ceia)
-- `quantity`, `kcal_total` (snapshot), `consumed_on` (date)
-- `status`: `ready` | `pending`
-- `raw_text` (o que o usuário digitou)
+**meal_entries** — *implementado na Fase 5, com ajustes em relação ao rascunho*:
+- id, `user_id` → users (cascata), `food_id` → foods (**`ON DELETE SET NULL`**: o histórico sobrevive à exclusão do alimento)
+- **Retrato (snapshot) do alimento no momento do registro:** `food_name`, `base_unit`, `kcal_per_100`. O histórico não muda se um admin corrigir o alimento depois.
+- `quantity` (sempre em g ou ml, na unidade do alimento, de 0,1 a 10.000) e `kcal_total` (**sempre calculado no servidor**; o cliente nunca envia calorias)
+- `meal_type` (`cafe_da_manha` | `almoco` | `lanche` | `jantar` | `ceia`), `consumed_on` (date), `raw_text` (o que a pessoa digitou), `position` (ordem dentro do pedido)
+- `status` `ready`/`pending` ficam para a Fase 6 (fallback do Gemini)
 
 **pending_lookups**: id, `query_normalized`, requested_by, status, `retry_after`, attempts, created_at (fila do fallback "aguardar").
 
@@ -146,6 +146,19 @@ Objetivo: minimizar chamadas ao Gemini, para respeitar o limite do free tier.
 6. **Falha parcial:** se a IA cair, só aquele item fica `ai_unavailable` (com tempo de espera); o resto da refeição é calculado e o total indica `complete: false`.
 
 `POST /foods/lookup` (um alimento só) agora recusa combinações com `422 LOOKS_LIKE_A_MEAL` e indica `/meals/parse`.
+
+#### 6.2.2 Estado implementado (Fase 5, 2026-12-07): o diário
+
+Fluxo da tela: `POST /meals/parse` → a pessoa confirma/ajusta (tipos `typo`/`ambiguous`, quantidades que faltam, trocar o preparo) → **`POST /entries`** grava.
+
+| Rota | Função |
+|---|---|
+| `POST /entries` | Grava uma refeição inteira (1 a 30 itens `{food_id, quantity}` + `meal_type`, `consumed_on?`, `raw_text?`). Tudo ou nada. |
+| `GET /entries?date=` | O dia: refeições na ordem do dia, subtotal de cada uma e `total_kcal`. |
+| `PATCH /entries/:id` | Muda `quantity`, `meal_type`, `consumed_on` ou `food_id` (trocar o preparo). |
+| `DELETE /entries/:id` | Remove e devolve o dia atualizado. |
+
+Regras: cada pessoa só enxerga e altera **os próprios** lançamentos (404 para os de outros, sem revelar que existem); **"hoje" é o dia no fuso da família** (`APP_TIMEZONE`, padrão `America/Sao_Paulo`), porque o servidor roda em UTC e 23h30 em São Paulo já é "amanhã" lá; datas aceitas vão de 2020-01-01 até **amanhã**; editar a quantidade mantém o retrato original do alimento, enquanto **trocar o alimento** tira um retrato novo (e exige a quantidade se a unidade mudar de g para ml).
 
 ### 6.3 Fallback quando o Gemini falha ou estoura a cota
 

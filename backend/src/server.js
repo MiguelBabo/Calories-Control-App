@@ -24,6 +24,7 @@ const app = createApp({
   trustProxy: env.NODE_ENV === 'production',
   gemini,
   aiLookupsPerMinute: env.AI_LOOKUPS_PER_MINUTE,
+  timezone: env.APP_TIMEZONE,
 });
 
 const server = app.listen(env.PORT, () => {
