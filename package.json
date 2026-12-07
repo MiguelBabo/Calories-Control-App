@@ -1,0 +1,21 @@
+{
+  "name": "calories-control-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Family calorie tracking app (Node.js + React + Supabase + Gemini)",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "dev:back": "npm run dev -w backend",
+    "test": "npm run test -w backend",
+    "lint": "npm run lint -w backend",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run migrate -w backend",
+    "db:migrate:test": "npm run migrate:test -w backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

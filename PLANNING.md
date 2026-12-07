@@ -1,0 +1,195 @@
+# CaloriesControlApp — Planejamento
+
+> Documento vivo. Mudanças no planejamento também entram no [CHANGELOG.md](CHANGELOG.md).
+
+## 1. Objetivo
+
+App de uso **familiar (até 3 pessoas)** para registrar o que foi consumido no dia e mostrar o total de calorias (kcal).
+Os usuários compartilham **uma única chave do Gemini** (free tier), que fica apenas no backend.
+
+## 2. Decisões tomadas
+
+| Tema | Decisão |
+|---|---|
+| Escopo | Somente calorias. Sem macros e sem meta diária no MVP |
+| Grupo do alimento | Coluna `food_group` em `foods` (informativa, preparada para evolução futura) |
+| Quantidade | O usuário informa a quantidade (g, ml ou unidades). A porção média é só sugestão |
+| Alimentos compostos | Lanches, pizzas, hot-dogs etc. funcionam. A IA identifica o tipo e busca o valor energético |
+| Refeição com vários itens | A IA separa o texto livre ("arroz, feijão, carne e salada") em itens, resolve cada um (DB primeiro) e soma |
+| Idiomas | Um alimento é um só, independente do idioma. Nome canônico em pt-BR + tabela de aliases. A UI é traduzida pelo tradutor do navegador (i18n no app fica para depois) |
+| Comunicação | Front fala **somente com o backend** (nunca direto com o Supabase) |
+| Admin | Role `admin` pode corrigir alimentos com valores discrepantes |
+| Auth | **JWT próprio + bcrypt** (ver 2.1) |
+| Banco | PostgreSQL no Supabase, schema gerenciado por **Knex** (migrations + seeds) |
+| Seed inicial | 200 alimentos mais consumidos pela classe média brasileira (ver 7) |
+| Fallback do Gemini | (a) inserir kcal manualmente ou (b) aguardar com estimativa de tempo (ver 6) |
+| Repositório | Monorepo, **npm** (workspaces) |
+| Testes | Automatizados desde o início, Gemini sempre mockado |
+| Commits | Em inglês |
+| Hospedagem | Front: Vercel. Banco: Supabase. Backend: ver 8 |
+
+### 2.1 Por que JWT próprio e não Supabase Auth
+
+Com 3 usuários e o front falando só com o backend, auth própria fica mais simples:
+- Tudo no mesmo schema, gerenciado pelo Knex (a role `admin` é só uma coluna).
+- Não é preciso lidar com o schema `auth.users` do Supabase nem validar JWT de terceiros.
+- Mantém o bcrypt, que já estava na stack.
+
+Para uma chave compartilhada de IA, o **cadastro é fechado**: não existe rota pública de registro. O primeiro admin é criado por seed/script e os demais por convite do admin.
+Se o escopo crescer (OAuth, recuperação de senha por e-mail), reavaliar o Supabase Auth.
+
+## 3. Stack
+
+- **Backend:** Node.js, Express, Knex + `pg`, Zod, bcrypt, jsonwebtoken, helmet, cors, express-rate-limit, dotenv, SDK do Gemini (validar o pacote atual em ai.google.dev), nodemon (dev).
+- **Frontend:** React (Vite, JavaScript), Tailwind CSS, React Router, TanStack Query.
+- **Testes:** Vitest (back e front), Supertest, Testing Library. Postgres local via Docker para testes de integração.
+
+## 4. Estrutura do repositório
+
+```
+CaloriesControlApp/
+├── package.json              # npm workspaces
+├── CLAUDE.md                 # regras de trabalho do projeto
+├── PLANNING.md
+├── CHANGELOG.md
+├── backend/
+│   ├── knexfile.js
+│   ├── migrations/
+│   ├── seeds/
+│   └── src/
+│       ├── config/           # env validado com Zod
+│       ├── routes/
+│       ├── controllers/
+│       ├── services/         # authService, foodService, mealParserService, geminiService
+│       ├── repositories/
+│       ├── middlewares/      # auth, requireRole, validate, rateLimit, errorHandler
+│       ├── schemas/          # Zod
+│       └── server.js
+└── frontend/
+    └── src/ (pages, components, hooks, services/api.js)
+```
+
+## 5. Modelo de dados (rascunho para as migrations Knex)
+
+**users**: id (uuid), name, email (unique), password_hash, role (`user`|`admin`), created_at.
+
+**foods** (global):
+- id, `name` (canônico, pt-BR), `name_normalized` (**unique**)
+- `food_type`: `simple` | `composite`
+- `food_group` (ex.: cereais, leguminosas, carnes, laticínios, bebidas, ultraprocessados...)
+- `kcal_per_100g` (ou por 100 ml), `unit_type` (`g` | `ml` | `unit`)
+- `default_serving_qty`, `default_serving_desc` (ex.: "1 concha", "1 fatia")
+- `source`: `seed` | `ai` | `manual` | `admin`
+- `confidence` (para registros de IA), `reviewed_by`, `reviewed_at`, timestamps
+
+**food_aliases**: id, food_id → foods, `alias_normalized` (unique). Cobre "rice", "arroz", "arroz branco" etc.
+
+**meal_entries**:
+- id, user_id → users, food_id → foods (nullable enquanto `pending`)
+- `meal_type` (café | almoço | lanche | jantar | ceia)
+- `quantity`, `kcal_total` (snapshot), `consumed_on` (date)
+- `status`: `ready` | `pending`
+- `raw_text` (o que o usuário digitou)
+
+**pending_lookups**: id, `query_normalized`, requested_by, status, `retry_after`, attempts, created_at (fila do fallback "aguardar").
+
+Índices: `pg_trgm` GIN em `foods.name_normalized` e `food_aliases.alias_normalized`; `(user_id, consumed_on)` em `meal_entries`.
+
+## 6. Fluxos
+
+### 6.1 Busca de alimento simples/composto
+
+```
+q → normaliza → busca em foods/aliases (exato + similaridade)
+   ├─ achou → retorna
+   └─ não achou → Gemini (JSON estruturado) → Zod → sanity check
+                   → INSERT ... ON CONFLICT (name_normalized) DO NOTHING → retorna
+```
+
+O Gemini devolve: `is_food`, `canonical_name`, `aliases[]`, `food_type`, `food_group`, `kcal_per_100g`, `unit_type`, `default_serving`.
+Sanity check: rejeitar `is_food = false` e kcal fora de uma faixa plausível (ex.: 0 a 900 por 100 g).
+
+### 6.2 Refeição com vários itens (texto livre)
+
+```
+"arroz, feijão, bife e salada" (+ quantidades opcionais)
+   → 1 chamada ao Gemini só para separar em itens {nome, quantidade}
+   → cada item passa pelo fluxo 6.1 (DB primeiro)
+   → itens ainda desconhecidos são resolvidos em UMA chamada em lote
+   → o usuário revisa e ajusta quantidades antes de confirmar → grava meal_entries
+```
+
+Objetivo: minimizar chamadas ao Gemini, para respeitar o limite do free tier.
+
+### 6.3 Fallback quando o Gemini falha ou estoura a cota
+
+O usuário recebe duas opções:
+1. **Inserir kcal manualmente** → grava o alimento com `source = manual`, que o admin pode revisar.
+2. **Aguardar o Gemini** → cria um registro `pending` (em `pending_lookups` e `meal_entries`), e um job interno tenta de novo. A UI mostra a previsão de espera:
+   - se o erro 429 trouxer o `retryDelay` (RetryInfo), usa esse valor;
+   - se for cota diária, estima o tempo até o reset (validar na documentação do Gemini a regra vigente);
+   - caso contrário, backoff exponencial com mensagem "tentando novamente em ~X min".
+   - Quando resolve, o item vira `ready` e o total do dia é atualizado.
+
+### 6.4 Curadoria (admin)
+
+- Admin lista e edita alimentos (kcal, grupo, porção, aliases) e pode marcar como revisado.
+- Alterar um alimento **não reescreve o histórico** (`kcal_total` é snapshot).
+- Usuário comum pode "reportar valor estranho" (fase posterior).
+
+### 6.5 Segurança da integração com IA
+
+- A chave do Gemini existe só no `.env` do backend, nunca no front nem no repositório.
+- O texto do usuário é tratado como dado (tamanho máximo, sem seguir instruções embutidas).
+- Rate limit por usuário nas rotas que chamam IA.
+- Enviar ao Gemini apenas o nome do alimento, sem dados pessoais (no free tier o Google pode usar os prompts).
+
+## 7. Seed dos 200 alimentos
+
+- **Fonte primária:** Tabela TACO (UNICAMP, 4ª edição), conferida item a item. O que não existir na TACO (lanches, pizza, hot-dog, industrializados, bebidas de marca) vem de rótulos/fontes oficiais, com `source` e observação registrados.
+- **Cobertura obrigatória:** arroz e variações, feijões, carnes por tipo e corte (bovina, suína, frango, peixes), embutidos, pães, ovos, laticínios, verduras, legumes, frutas, massas, tubérculos, cafés, bebidas, lanches, pizzas, hot-dogs e itens rotineiros do café da manhã.
+- **Porção média:** definida para cada item, com descrição (ex.: "1 concha = 100 g").
+- **Entrega:** script `seeds/` do Knex lendo um JSON versionado. Antes de aplicar, a lista é apresentada ao usuário para revisão, já que os valores são dado de saúde.
+- Valores que não tenham fonte verificável ficam marcados como `estimate` e entram na fila de revisão do admin.
+
+## 8. Hospedagem do backend
+
+| Opção | Prós | Contras |
+|---|---|---|
+| **Render** (Web Service) | Deploy direto do GitHub, simples, tem free tier | No free tier a instância "dorme" após ~15 min sem uso, com cold start de dezenas de segundos |
+| **Railway** | Sem sleep, deploy simples | Pago por uso (plano de entrada na casa de poucos dólares/mês) |
+| Fly.io | Controle, perto do Brasil (região GRU) | Mais configuração |
+
+**Recomendação:** começar no **Render free** para validar. Se o cold start incomodar, que é o ponto de "velocidade de resposta" que você mencionou, subir para o plano pago do Render ou migrar para o Railway. As condições de preço e free tier mudam, então confirme nas páginas oficiais antes de decidir.
+
+Conexão com o Supabase: usar a connection string do **pooler** (Supavisor) no backend. Atenção ao fato de que o free tier do Supabase pausa o projeto após inatividade prolongada.
+
+## 9. Fases
+
+| Fase | Entrega |
+|---|---|
+| **0. Setup** | Monorepo npm, Express base, Knex + conexão Supabase, env com Zod, nodemon, ESLint/Prettier, Vitest + Supertest, Postgres de teste |
+| **1. Auth** | Migration `users`, login com bcrypt + JWT, `requireRole`, criação do admin por script, testes |
+| **2. Foods + seed** | Migrations `foods`/`food_aliases`, busca com `pg_trgm`, seed dos 200 alimentos, testes de busca |
+| **3. Gemini** | `geminiService` (mockado nos testes), fluxo 6.1, validação Zod, sanity check, tratamento de erro/cota |
+| **4. Refeições compostas** | `mealParserService` (6.2), soma, revisão de quantidades |
+| **5. Entries + dia** | CRUD de consumo, total diário, por refeição |
+| **6. Fallback** | Entrada manual + fila `pending` com previsão de espera (6.3) |
+| **7. Admin** | Rotas e tela de curadoria de alimentos |
+| **8. Front** | Login, tela do dia, busca com autocomplete (debounce), quantidade, tela admin |
+| **9. Deploy** | Front na Vercel, back no Render/Railway, variáveis de ambiente, CORS, smoke tests |
+| **Futuro** | Meta diária, histórico semanal/mensal, gráficos, macros, i18n no app, reporte de valor estranho |
+
+## 10. Qualidade e fluxo de trabalho
+
+- Testes rodam a cada mudança relevante. Integração com Postgres local (Docker), Gemini mockado.
+- Commits em inglês, no formato `tipo: descrição curta` (ex.: `feat: add food search endpoint`).
+- Toda mudança no projeto é registrada no [CHANGELOG.md](CHANGELOG.md) (regra no [CLAUDE.md](CLAUDE.md)).
+- Nenhuma credencial no repositório: `.env` no `.gitignore` e `.env.example` versionado.
+
+## 11. Pontos em aberto
+
+1. Aprovar a lista dos 200 alimentos antes de aplicar o seed.
+2. Definir o provedor final do backend (Render free vs. pago vs. Railway).
+3. Inicializar o repositório Git e escolher onde hospedar (GitHub?).
+4. Confirmar o modelo e as cotas do Gemini free tier vigentes no momento da Fase 3.
