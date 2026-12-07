@@ -12,7 +12,11 @@ const FOOD_COLUMNS = [
   'source_ref',
   'confidence',
   'needs_review',
+  'is_common',
 ];
+
+// Connecting words ignored when matching "every word of the query" ("peito de frango").
+const STOPWORDS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'a', 'o', 'em', 'na', 'no']);
 
 const escapeLike = (text) => text.replace(/[\\%_]/g, '\\$&');
 
@@ -48,8 +52,11 @@ export function createFoodRepository(db) {
     // Ranked search over names AND aliases (all already normalized: no accents/punctuation):
     //   4 exact name/alias   3 a name/alias starts with the query
     //   2 every word starts some word of the name/aliases   1 fuzzy match (pg_trgm, tolerates typos)
+    // Inside a tier, the hand-curated common foods come first, then by similarity.
     async search(normalizedQuery, limit) {
-      const tokens = normalizedQuery.split(' ').filter(Boolean);
+      const allTokens = normalizedQuery.split(' ').filter(Boolean);
+      const significant = allTokens.filter((token) => !STOPWORDS.has(token));
+      const tokens = significant.length > 0 ? significant : allTokens;
 
       const bindings = {
         q: normalizedQuery,
@@ -92,7 +99,7 @@ export function createFoodRepository(db) {
         from scored s
         join foods f on f.id = s.id
         where s.tier > 0
-        order by s.tier desc, s.sim desc, length(f.name) asc, f.name asc
+        order by s.tier desc, f.is_common desc, s.sim desc, length(f.name) asc, f.name asc
         limit :limit
         `,
         bindings,

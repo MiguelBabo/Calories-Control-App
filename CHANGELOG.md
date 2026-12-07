@@ -5,6 +5,20 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Load the full TACO table (591 foods) and sync it to Supabase
+**Data:** 2026-12-07 01:28
+
+- **Todos os alimentos da TACO com energia numérica foram carregados: 591** (+ as 23 estimativas aprovadas = **614** no banco). Os 200 comuns continuam curados à mão (nome amigável, porção típica, aliases) e agora marcados com `is_common = true`; os outros 414 entram com o nome oficial da TACO, **sem porção típica inventada** (o usuário digita a quantidade) e classificados automaticamente em grupo/unidade/tipo por palavras-chave.
+- **Extrato oficial completo** em `backend/seeds/data/taco-4ed.json` (597 linhas, com kJ e macronutrientes para checagem). Categorias reextraídas corretamente (bateram com as contagens oficiais).
+- **Desalinhamentos reportados em [docs/TACO_ANOMALIES.md](docs/TACO_ANOMALIES.md):** 6 itens sem energia na fonte (nº 450, 457, 458, 516, 517, 591) **não carregados**; 9 itens com energia divergente dos macronutrientes carregados com `needs_review = true`, `confidence = medium` (nº 114, 128, 220, 294, 474, 513, 514, 539, 540); 4 nomes com erro na fonte corrigidos (nº 274, 472, 474 e o 540, que a planilha oficial traz como "L" em vez de "Feijoada").
+- **Conferência:** energia contra cópia de terceiros: 0 divergências. A comparação automática com o texto do PDF foi **descartada** (o `pdftotext` desloca valores quando o nome quebra de linha), então só houve conferência pontual no PDF (arroz tipo 1 e integral, banana prata, feijoada, azeite). Documentado.
+- **Nova migration `add_is_common_to_foods`** (aplicada no Supabase, batch 3). **Busca:** alimentos comuns passam à frente dos itens crus/raros da TACO dentro do mesmo nível de relevância, e palavras de ligação ("de", "da"...) são ignoradas ("peito de frango grelhado" funciona).
+- **Seed sincroniza metadados:** os 200 curados já estavam no Supabase (valores idênticos ao seed, nenhuma edição de admin), mas sem `is_common` e sem a sinalização de 4 itens. O seed agora alinha `is_common` e as flags de revisão de linhas ainda não tocadas por admin (`source` taco/estimate e `reviewed_at` nulo), **sem nunca reescrever valores calóricos**. Rodado no Supabase: 414 alimentos inseridos, 204 metadados sincronizados; a segunda execução é no-op.
+- Estado final do Supabase: 614 alimentos (591 TACO + 23 estimativas), 200 comuns, 9 com `needs_review`, 372 aliases.
+- Testes: 73 passando (todos os ids da TACO exatamente uma vez, itens sem energia fora do banco, flags, classificação, busca na tabela completa, sincronização de metadados e proteção de edição de admin).
+
+---
+
 ## Revert pasta to 158 kcal/100 g and run the foods migration on Supabase
 **Data:** 2026-12-07 01:12
 

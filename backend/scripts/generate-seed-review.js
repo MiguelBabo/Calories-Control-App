@@ -5,7 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildFoodRows } from '../seeds/lib/buildFoodRows.js';
 
-const { foods, aliases } = buildFoodRows();
+const built = buildFoodRows();
+// This document covers the 200 hand-curated common foods; the rest of TACO is in TACO_ANOMALIES.md.
+const foods = built.foods.filter((f) => f.is_common);
+const { aliases } = built;
 const aliasesByFood = new Map();
 for (const a of aliases) {
   const list = aliasesByFood.get(a.food_name_normalized) ?? [];
@@ -41,7 +44,7 @@ const estimates = foods.filter((f) => f.source === 'estimate');
 const taco = foods.filter((f) => f.source === 'taco');
 
 const lines = [];
-lines.push('# Revisão do seed: 200 alimentos iniciais', '');
+lines.push('# Revisão do seed: 200 alimentos comuns', '');
 lines.push(
   '> Gerado por `npm run seed:review -w backend`. **Não edite este arquivo à mão**: altere `backend/seeds/data/foods.js` e gere de novo.',
   '',

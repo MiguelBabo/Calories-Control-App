@@ -4,3556 +4,5997 @@
     "publisher": "NEPA/UNICAMP",
     "url": "https://nepa.unicamp.br/publicacoes/tabela-taco-excel/",
     "retrievedAt": "2026-12-07",
-    "field": "Energia (kcal) por 100 g da parte comestível, arredondada para inteiro como na publicação",
-    "notes": "Extraído da planilha oficial do NEPA e conferido contra espelho de terceiros (0 divergências nos valores numéricos). Itens sem valor numérico (*, NA, Tr) foram omitidos.",
-    "count": 591
+    "field": "kcal = energia por 100 g da parte comestível, arredondada para inteiro como na publicação. kj, protein, lipids e carbs (g/100 g) servem para checagem de consistência; \"Tr\" (traço) conta como 0.",
+    "notes": "Lido diretamente da planilha oficial do NEPA (xlsx). Itens sem valor numérico de energia (*, NA) têm kcal = null e kcalRaw com o valor original. Nomes corrigidos estão marcados com originalName e nameNotes.",
+    "count": 597,
+    "withEnergy": 591
   },
   "foods": [
     {
       "id": 1,
       "category": "Cereais e derivados",
       "name": "Arroz, integral, cozido",
-      "kcal": 124
+      "kcal": 124,
+      "kj": 517,
+      "protein": 2.6,
+      "lipids": 1,
+      "carbs": 25.8
     },
     {
       "id": 2,
       "category": "Cereais e derivados",
       "name": "Arroz, integral, cru",
-      "kcal": 360
+      "kcal": 360,
+      "kj": 1505,
+      "protein": 7.3,
+      "lipids": 1.9,
+      "carbs": 77.5
     },
     {
       "id": 3,
       "category": "Cereais e derivados",
       "name": "Arroz, tipo 1, cozido",
-      "kcal": 128
+      "kcal": 128,
+      "kj": 537,
+      "protein": 2.5,
+      "lipids": 0.2,
+      "carbs": 28.1
     },
     {
       "id": 4,
       "category": "Cereais e derivados",
       "name": "Arroz, tipo 1, cru",
-      "kcal": 358
+      "kcal": 358,
+      "kj": 1497,
+      "protein": 7.2,
+      "lipids": 0.3,
+      "carbs": 78.8
     },
     {
       "id": 5,
       "category": "Cereais e derivados",
       "name": "Arroz, tipo 2, cozido",
-      "kcal": 130
+      "kcal": 130,
+      "kj": 544,
+      "protein": 2.6,
+      "lipids": 0.4,
+      "carbs": 28.2
     },
     {
       "id": 6,
       "category": "Cereais e derivados",
       "name": "Arroz, tipo 2, cru",
-      "kcal": 358
+      "kcal": 358,
+      "kj": 1498,
+      "protein": 7.2,
+      "lipids": 0.3,
+      "carbs": 78.9
     },
     {
       "id": 7,
       "category": "Cereais e derivados",
       "name": "Aveia, flocos, crua",
-      "kcal": 394
+      "kcal": 394,
+      "kj": 1648,
+      "protein": 13.9,
+      "lipids": 8.5,
+      "carbs": 66.6
     },
     {
       "id": 8,
       "category": "Cereais e derivados",
       "name": "Biscoito, doce, maisena",
-      "kcal": 443
+      "kcal": 443,
+      "kj": 1853,
+      "protein": 8.1,
+      "lipids": 12,
+      "carbs": 75.2
     },
     {
       "id": 9,
       "category": "Cereais e derivados",
       "name": "Biscoito, doce, recheado com chocolate",
-      "kcal": 472
+      "kcal": 472,
+      "kj": 1974,
+      "protein": 6.4,
+      "lipids": 19.6,
+      "carbs": 70.5
     },
     {
       "id": 10,
       "category": "Cereais e derivados",
       "name": "Biscoito, doce, recheado com morango",
-      "kcal": 471
+      "kcal": 471,
+      "kj": 1971,
+      "protein": 5.7,
+      "lipids": 19.6,
+      "carbs": 71
     },
     {
       "id": 11,
       "category": "Cereais e derivados",
       "name": "Biscoito, doce, wafer, recheado de chocolate",
-      "kcal": 502
+      "kcal": 502,
+      "kj": 2102,
+      "protein": 5.6,
+      "lipids": 24.7,
+      "carbs": 67.5
     },
     {
       "id": 12,
       "category": "Cereais e derivados",
       "name": "Biscoito, doce, wafer, recheado de morango",
-      "kcal": 513
+      "kcal": 513,
+      "kj": 2148,
+      "protein": 4.5,
+      "lipids": 26.4,
+      "carbs": 67.4
     },
     {
       "id": 13,
       "category": "Cereais e derivados",
       "name": "Biscoito, salgado, cream cracker",
-      "kcal": 432
+      "kcal": 432,
+      "kj": 1806,
+      "protein": 10.1,
+      "lipids": 14.4,
+      "carbs": 68.7
     },
     {
       "id": 14,
       "category": "Cereais e derivados",
       "name": "Bolo, mistura para",
-      "kcal": 419
+      "kcal": 419,
+      "kj": 1752,
+      "protein": 6.2,
+      "lipids": 6.1,
+      "carbs": 84.7
     },
     {
       "id": 15,
       "category": "Cereais e derivados",
       "name": "Bolo, pronto, aipim",
-      "kcal": 324
+      "kcal": 324,
+      "kj": 1355,
+      "protein": 4.4,
+      "lipids": 12.7,
+      "carbs": 47.9
     },
     {
       "id": 16,
       "category": "Cereais e derivados",
       "name": "Bolo, pronto, chocolate",
-      "kcal": 410
+      "kcal": 410,
+      "kj": 1715,
+      "protein": 6.2,
+      "lipids": 18.5,
+      "carbs": 54.7
     },
     {
       "id": 17,
       "category": "Cereais e derivados",
       "name": "Bolo, pronto, coco",
-      "kcal": 333
+      "kcal": 333,
+      "kj": 1395,
+      "protein": 5.7,
+      "lipids": 11.3,
+      "carbs": 52.3
     },
     {
       "id": 18,
       "category": "Cereais e derivados",
       "name": "Bolo, pronto, milho",
-      "kcal": 311
+      "kcal": 311,
+      "kj": 1303,
+      "protein": 4.8,
+      "lipids": 12.4,
+      "carbs": 45.1
     },
     {
       "id": 19,
       "category": "Cereais e derivados",
       "name": "Canjica, branca, crua",
-      "kcal": 358
+      "kcal": 358,
+      "kj": 1496,
+      "protein": 7.2,
+      "lipids": 1,
+      "carbs": 78.1
     },
     {
       "id": 20,
       "category": "Cereais e derivados",
       "name": "Canjica, com leite integral",
-      "kcal": 112
+      "kcal": 112,
+      "kj": 471,
+      "protein": 2.4,
+      "lipids": 1.2,
+      "carbs": 23.6
     },
     {
       "id": 21,
       "category": "Cereais e derivados",
       "name": "Cereais, milho, flocos, com sal",
-      "kcal": 370
+      "kcal": 370,
+      "kj": 1546,
+      "protein": 7.3,
+      "lipids": 1.6,
+      "carbs": 80.8
     },
     {
       "id": 22,
       "category": "Cereais e derivados",
       "name": "Cereais, milho, flocos, sem sal",
-      "kcal": 363
+      "kcal": 363,
+      "kj": 1520,
+      "protein": 6.9,
+      "lipids": 1.2,
+      "carbs": 80.4
     },
     {
       "id": 23,
       "category": "Cereais e derivados",
       "name": "Cereais, mingau, milho, infantil",
-      "kcal": 394
+      "kcal": 394,
+      "kj": 1650,
+      "protein": 6.4,
+      "lipids": 1.1,
+      "carbs": 87.3
     },
     {
       "id": 24,
       "category": "Cereais e derivados",
       "name": "Cereais, mistura para vitamina, trigo, cevada e aveia",
-      "kcal": 381
+      "kcal": 381,
+      "kj": 1595,
+      "protein": 8.9,
+      "lipids": 2.1,
+      "carbs": 81.6
     },
     {
       "id": 25,
       "category": "Cereais e derivados",
       "name": "Cereal matinal, milho",
-      "kcal": 365
+      "kcal": 365,
+      "kj": 1529,
+      "protein": 7.2,
+      "lipids": 1,
+      "carbs": 83.8
     },
     {
       "id": 26,
       "category": "Cereais e derivados",
       "name": "Cereal matinal, milho, açúcar",
-      "kcal": 377
+      "kcal": 377,
+      "kj": 1576,
+      "protein": 4.7,
+      "lipids": 0.7,
+      "carbs": 88.8
     },
     {
       "id": 27,
       "category": "Cereais e derivados",
       "name": "Creme de arroz, pó",
-      "kcal": 386
+      "kcal": 386,
+      "kj": 1615,
+      "protein": 7,
+      "lipids": 1.2,
+      "carbs": 83.9
     },
     {
       "id": 28,
       "category": "Cereais e derivados",
       "name": "Creme de milho, pó",
-      "kcal": 333
+      "kcal": 333,
+      "kj": 1393,
+      "protein": 4.8,
+      "lipids": 1.6,
+      "carbs": 86.1
     },
     {
       "id": 29,
       "category": "Cereais e derivados",
       "name": "Curau, milho verde",
-      "kcal": 78
+      "kcal": 78,
+      "kj": 328,
+      "protein": 2.4,
+      "lipids": 1.6,
+      "carbs": 13.9
     },
     {
       "id": 30,
       "category": "Cereais e derivados",
       "name": "Curau, milho verde, mistura para",
-      "kcal": 402
+      "kcal": 402,
+      "kj": 1683,
+      "protein": 2.2,
+      "lipids": 13.4,
+      "carbs": 79.8
     },
     {
       "id": 31,
       "category": "Cereais e derivados",
       "name": "Farinha, de arroz, enriquecida",
-      "kcal": 363
+      "kcal": 363,
+      "kj": 1519,
+      "protein": 1.3,
+      "lipids": 0.3,
+      "carbs": 85.5
     },
     {
       "id": 32,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Farinha, de centeio, integral",
-      "kcal": 336
+      "kcal": 336,
+      "kj": 1405,
+      "protein": 12.5,
+      "lipids": 1.8,
+      "carbs": 73.3
     },
     {
       "id": 33,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Farinha, de milho, amarela",
-      "kcal": 351
+      "kcal": 351,
+      "kj": 1467,
+      "protein": 7.2,
+      "lipids": 1.5,
+      "carbs": 79.1
     },
     {
       "id": 34,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Farinha, de rosca",
-      "kcal": 371
+      "kcal": 371,
+      "kj": 1550,
+      "protein": 11.4,
+      "lipids": 1.5,
+      "carbs": 75.8
     },
     {
       "id": 35,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Farinha, de trigo",
-      "kcal": 360
+      "kcal": 360,
+      "kj": 1508,
+      "protein": 9.8,
+      "lipids": 1.4,
+      "carbs": 75.1
     },
     {
       "id": 36,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Farinha, láctea, de cereais",
-      "kcal": 415
+      "kcal": 415,
+      "kj": 1736,
+      "protein": 11.9,
+      "lipids": 5.8,
+      "carbs": 77.8
     },
     {
       "id": 37,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Lasanha, massa fresca, cozida",
-      "kcal": 164
+      "kcal": 164,
+      "kj": 685,
+      "protein": 5.8,
+      "lipids": 1.2,
+      "carbs": 32.5
     },
     {
       "id": 38,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Lasanha, massa fresca, crua",
-      "kcal": 220
+      "kcal": 220,
+      "kj": 922,
+      "protein": 7,
+      "lipids": 1.3,
+      "carbs": 45.1
     },
     {
       "id": 39,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Macarrão, instantâneo",
-      "kcal": 436
+      "kcal": 436,
+      "kj": 1824,
+      "protein": 8.8,
+      "lipids": 17.2,
+      "carbs": 62.4
     },
     {
       "id": 40,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Macarrão, trigo, cru",
-      "kcal": 371
+      "kcal": 371,
+      "kj": 1553,
+      "protein": 10,
+      "lipids": 1.3,
+      "carbs": 77.9
     },
     {
       "id": 41,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Macarrão, trigo, cru, com ovos",
-      "kcal": 371
+      "kcal": 371,
+      "kj": 1550,
+      "protein": 10.3,
+      "lipids": 2,
+      "carbs": 76.6
     },
     {
       "id": 42,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Milho, amido, cru",
-      "kcal": 361
+      "kcal": 361,
+      "kj": 1512,
+      "protein": 0.6,
+      "lipids": 0,
+      "carbs": 87.1
     },
     {
       "id": 43,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Milho, fubá, cru",
-      "kcal": 353
+      "kcal": 353,
+      "kj": 1479,
+      "protein": 7.2,
+      "lipids": 1.9,
+      "carbs": 78.9
     },
     {
       "id": 44,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Milho, verde, cru",
-      "kcal": 138
+      "kcal": 138,
+      "kj": 578,
+      "protein": 6.6,
+      "lipids": 0.6,
+      "carbs": 28.6
     },
     {
       "id": 45,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Milho, verde, enlatado, drenado",
-      "kcal": 98
+      "kcal": 98,
+      "kj": 408,
+      "protein": 3.2,
+      "lipids": 2.4,
+      "carbs": 17.1
     },
     {
       "id": 46,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Mingau tradicional, pó",
-      "kcal": 373
+      "kcal": 373,
+      "kj": 1562,
+      "protein": 0.6,
+      "lipids": 0.4,
+      "carbs": 89.3
     },
     {
       "id": 47,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pamonha, barra para cozimento, pré-cozida",
-      "kcal": 171
+      "kcal": 171,
+      "kj": 716,
+      "protein": 2.6,
+      "lipids": 4.8,
+      "carbs": 30.7
     },
     {
       "id": 48,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pão, aveia, forma",
-      "kcal": 343
+      "kcal": 343,
+      "kj": 1435,
+      "protein": 12.4,
+      "lipids": 5.7,
+      "carbs": 59.6
     },
     {
       "id": 49,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pão, de soja",
-      "kcal": 309
+      "kcal": 309,
+      "kj": 1292,
+      "protein": 11.3,
+      "lipids": 3.6,
+      "carbs": 56.5
     },
     {
       "id": 50,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pão, glúten, forma",
-      "kcal": 253
+      "kcal": 253,
+      "kj": 1059,
+      "protein": 12,
+      "lipids": 2.7,
+      "carbs": 44.1
     },
     {
       "id": 51,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pão, milho, forma",
-      "kcal": 292
+      "kcal": 292,
+      "kj": 1222,
+      "protein": 8.3,
+      "lipids": 3.1,
+      "carbs": 56.4
     },
     {
       "id": 52,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pão, trigo, forma, integral",
-      "kcal": 253
+      "kcal": 253,
+      "kj": 1059,
+      "protein": 9.4,
+      "lipids": 3.7,
+      "carbs": 49.9
     },
     {
       "id": 53,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pão, trigo, francês",
-      "kcal": 300
+      "kcal": 300,
+      "kj": 1254,
+      "protein": 8,
+      "lipids": 3.1,
+      "carbs": 58.6
     },
     {
       "id": 54,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pão, trigo, sovado",
-      "kcal": 311
+      "kcal": 311,
+      "kj": 1301,
+      "protein": 8.4,
+      "lipids": 2.8,
+      "carbs": 61.5
     },
     {
       "id": 55,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pastel, de carne, cru",
-      "kcal": 289
+      "kcal": 289,
+      "kj": 1208,
+      "protein": 10.7,
+      "lipids": 8.8,
+      "carbs": 42
     },
     {
       "id": 56,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pastel, de carne, frito",
-      "kcal": 388
+      "kcal": 388,
+      "kj": 1625,
+      "protein": 10.1,
+      "lipids": 20.1,
+      "carbs": 43.8
     },
     {
       "id": 57,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pastel, de queijo, cru",
-      "kcal": 308
+      "kcal": 308,
+      "kj": 1291,
+      "protein": 9.9,
+      "lipids": 9.6,
+      "carbs": 45.9
     },
     {
       "id": 58,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pastel, de queijo, frito",
-      "kcal": 422
+      "kcal": 422,
+      "kj": 1766,
+      "protein": 8.7,
+      "lipids": 22.7,
+      "carbs": 48.1
     },
     {
       "id": 59,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pastel, massa, crua",
-      "kcal": 310
+      "kcal": 310,
+      "kj": 1298,
+      "protein": 6.9,
+      "lipids": 5.5,
+      "carbs": 57.4
     },
     {
       "id": 60,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pastel, massa, frita",
-      "kcal": 570
+      "kcal": 570,
+      "kj": 2384,
+      "protein": 6,
+      "lipids": 40.9,
+      "carbs": 49.3
     },
     {
       "id": 61,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Pipoca, com óleo de soja, sem sal",
-      "kcal": 448
+      "kcal": 448,
+      "kj": 1876,
+      "protein": 9.9,
+      "lipids": 15.9,
+      "carbs": 70.3
     },
     {
       "id": 62,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Polenta, pré-cozida",
-      "kcal": 103
+      "kcal": 103,
+      "kj": 430,
+      "protein": 2.3,
+      "lipids": 0.3,
+      "carbs": 23.3
     },
     {
       "id": 63,
-      "category": "Número do",
+      "category": "Cereais e derivados",
       "name": "Torrada, pão francês",
-      "kcal": 377
+      "kcal": 377,
+      "kj": 1579,
+      "protein": 10.5,
+      "lipids": 3.3,
+      "carbs": 74.6
     },
     {
       "id": 64,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abóbora, cabotian, cozida",
-      "kcal": 48
+      "kcal": 48,
+      "kj": 201,
+      "protein": 1.4,
+      "lipids": 0.7,
+      "carbs": 10.8
     },
     {
       "id": 65,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abóbora, cabotian, crua",
-      "kcal": 39
+      "kcal": 39,
+      "kj": 161,
+      "protein": 1.7,
+      "lipids": 0.5,
+      "carbs": 8.4
     },
     {
       "id": 66,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abóbora, menina brasileira, crua",
-      "kcal": 14
+      "kcal": 14,
+      "kj": 57,
+      "protein": 0.6,
+      "lipids": 0,
+      "carbs": 3.3
     },
     {
       "id": 67,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abóbora, moranga, crua",
-      "kcal": 12
+      "kcal": 12,
+      "kj": 52,
+      "protein": 1,
+      "lipids": 0.1,
+      "carbs": 2.7
     },
     {
       "id": 68,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abóbora, moranga, refogada",
-      "kcal": 29
+      "kcal": 29,
+      "kj": 121,
+      "protein": 0.4,
+      "lipids": 0.8,
+      "carbs": 6
     },
     {
       "id": 69,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abóbora, pescoço, crua",
-      "kcal": 24
+      "kcal": 24,
+      "kj": 102,
+      "protein": 0.7,
+      "lipids": 0.1,
+      "carbs": 6.1
     },
     {
       "id": 70,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abobrinha, italiana, cozida",
-      "kcal": 15
+      "kcal": 15,
+      "kj": 63,
+      "protein": 1.1,
+      "lipids": 0.2,
+      "carbs": 3
     },
     {
       "id": 71,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abobrinha, italiana, crua",
-      "kcal": 19
+      "kcal": 19,
+      "kj": 81,
+      "protein": 1.1,
+      "lipids": 0.1,
+      "carbs": 4.3
     },
     {
       "id": 72,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abobrinha, italiana, refogada",
-      "kcal": 24
+      "kcal": 24,
+      "kj": 102,
+      "protein": 1.1,
+      "lipids": 0.8,
+      "carbs": 4.2
     },
     {
       "id": 73,
       "category": "Verduras, hortaliças e derivados",
       "name": "Abobrinha, paulista, crua",
-      "kcal": 31
+      "kcal": 31,
+      "kj": 129,
+      "protein": 0.6,
+      "lipids": 0.1,
+      "carbs": 7.9
     },
     {
       "id": 74,
       "category": "Verduras, hortaliças e derivados",
       "name": "Acelga, crua",
-      "kcal": 21
+      "kcal": 21,
+      "kj": 88,
+      "protein": 1.4,
+      "lipids": 0.1,
+      "carbs": 4.6
     },
     {
       "id": 75,
       "category": "Verduras, hortaliças e derivados",
       "name": "Agrião, cru",
-      "kcal": 17
+      "kcal": 17,
+      "kj": 69,
+      "protein": 2.7,
+      "lipids": 0.2,
+      "carbs": 2.3
     },
     {
       "id": 76,
       "category": "Verduras, hortaliças e derivados",
       "name": "Aipo, cru",
-      "kcal": 19
+      "kcal": 19,
+      "kj": 80,
+      "protein": 0.8,
+      "lipids": 0.1,
+      "carbs": 4.3
     },
     {
       "id": 77,
       "category": "Verduras, hortaliças e derivados",
       "name": "Alface, americana, crua",
-      "kcal": 9
+      "kcal": 9,
+      "kj": 37,
+      "protein": 0.6,
+      "lipids": 0.1,
+      "carbs": 1.7
     },
     {
       "id": 78,
       "category": "Verduras, hortaliças e derivados",
       "name": "Alface, crespa, crua",
-      "kcal": 11
+      "kcal": 11,
+      "kj": 45,
+      "protein": 1.3,
+      "lipids": 0.2,
+      "carbs": 1.7
     },
     {
       "id": 79,
       "category": "Verduras, hortaliças e derivados",
       "name": "Alface, lisa, crua",
-      "kcal": 14
+      "kcal": 14,
+      "kj": 58,
+      "protein": 1.7,
+      "lipids": 0.1,
+      "carbs": 2.4
     },
     {
       "id": 80,
       "category": "Verduras, hortaliças e derivados",
       "name": "Alface, roxa, crua",
-      "kcal": 13
+      "kcal": 13,
+      "kj": 53,
+      "protein": 0.9,
+      "lipids": 0.2,
+      "carbs": 2.5
     },
     {
       "id": 81,
       "category": "Verduras, hortaliças e derivados",
       "name": "Alfavaca, crua",
-      "kcal": 29
+      "kcal": 29,
+      "kj": 122,
+      "protein": 2.7,
+      "lipids": 0.5,
+      "carbs": 5.2
     },
     {
       "id": 82,
       "category": "Verduras, hortaliças e derivados",
       "name": "Alho, cru",
-      "kcal": 113
+      "kcal": 113,
+      "kj": 473,
+      "protein": 7,
+      "lipids": 0.2,
+      "carbs": 23.9
     },
     {
       "id": 83,
       "category": "Verduras, hortaliças e derivados",
       "name": "Alho-poró, cru",
-      "kcal": 32
+      "kcal": 32,
+      "kj": 132,
+      "protein": 1.4,
+      "lipids": 0.1,
+      "carbs": 6.9
     },
     {
       "id": 84,
       "category": "Verduras, hortaliças e derivados",
       "name": "Almeirão, cru",
-      "kcal": 18
+      "kcal": 18,
+      "kj": 75,
+      "protein": 1.8,
+      "lipids": 0.2,
+      "carbs": 3.3
     },
     {
       "id": 85,
       "category": "Verduras, hortaliças e derivados",
       "name": "Almeirão, refogado",
-      "kcal": 65
+      "kcal": 65,
+      "kj": 272,
+      "protein": 1.7,
+      "lipids": 4.8,
+      "carbs": 5.7
     },
     {
       "id": 86,
       "category": "Verduras, hortaliças e derivados",
       "name": "Batata, baroa, cozida",
-      "kcal": 80
+      "kcal": 80,
+      "kj": 335,
+      "protein": 0.9,
+      "lipids": 0.2,
+      "carbs": 18.9
     },
     {
       "id": 87,
       "category": "Verduras, hortaliças e derivados",
       "name": "Batata, baroa, crua",
-      "kcal": 101
+      "kcal": 101,
+      "kj": 423,
+      "protein": 1,
+      "lipids": 0.2,
+      "carbs": 24
     },
     {
       "id": 88,
       "category": "Verduras, hortaliças e derivados",
       "name": "Batata, doce, cozida",
-      "kcal": 77
+      "kcal": 77,
+      "kj": 321,
+      "protein": 0.6,
+      "lipids": 0.1,
+      "carbs": 18.4
     },
     {
       "id": 89,
       "category": "Verduras, hortaliças e derivados",
       "name": "Batata, doce, crua",
-      "kcal": 118
+      "kcal": 118,
+      "kj": 495,
+      "protein": 1.3,
+      "lipids": 0.1,
+      "carbs": 28.2
     },
     {
       "id": 90,
       "category": "Verduras, hortaliças e derivados",
       "name": "Batata, frita, tipo chips, industrializada",
-      "kcal": 543
+      "kcal": 543,
+      "kj": 2271,
+      "protein": 5.6,
+      "lipids": 36.6,
+      "carbs": 51.2
     },
     {
       "id": 91,
       "category": "Verduras, hortaliças e derivados",
       "name": "Batata, inglesa, cozida",
-      "kcal": 52
+      "kcal": 52,
+      "kj": 216,
+      "protein": 1.2,
+      "lipids": 0,
+      "carbs": 11.9
     },
     {
       "id": 92,
       "category": "Verduras, hortaliças e derivados",
       "name": "Batata, inglesa, crua",
-      "kcal": 64
+      "kcal": 64,
+      "kj": 269,
+      "protein": 1.8,
+      "lipids": 0,
+      "carbs": 14.7
     },
     {
       "id": 93,
       "category": "Verduras, hortaliças e derivados",
       "name": "Batata, inglesa, frita",
-      "kcal": 267
+      "kcal": 267,
+      "kj": 1118,
+      "protein": 5,
+      "lipids": 13.1,
+      "carbs": 35.6
     },
     {
       "id": 94,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Batata, inglesa, sauté",
-      "kcal": 68
+      "kcal": 68,
+      "kj": 284,
+      "protein": 1.3,
+      "lipids": 0.9,
+      "carbs": 14.1
     },
     {
       "id": 95,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Berinjela, cozida",
-      "kcal": 19
+      "kcal": 19,
+      "kj": 79,
+      "protein": 0.7,
+      "lipids": 0.1,
+      "carbs": 4.5
     },
     {
       "id": 96,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Berinjela, crua",
-      "kcal": 20
+      "kcal": 20,
+      "kj": 82,
+      "protein": 1.2,
+      "lipids": 0.1,
+      "carbs": 4.4
     },
     {
       "id": 97,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Beterraba, cozida",
-      "kcal": 32
+      "kcal": 32,
+      "kj": 135,
+      "protein": 1.3,
+      "lipids": 0.1,
+      "carbs": 7.2
     },
     {
       "id": 98,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Beterraba, crua",
-      "kcal": 49
+      "kcal": 49,
+      "kj": 204,
+      "protein": 1.9,
+      "lipids": 0.1,
+      "carbs": 11.1
     },
     {
       "id": 99,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Biscoito, polvilho doce",
-      "kcal": 438
+      "kcal": 438,
+      "kj": 1831,
+      "protein": 1.3,
+      "lipids": 12.2,
+      "carbs": 80.5
     },
     {
       "id": 100,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Brócolis, cozido",
-      "kcal": 25
+      "kcal": 25,
+      "kj": 103,
+      "protein": 2.1,
+      "lipids": 0.5,
+      "carbs": 4.4
     },
     {
       "id": 101,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Brócolis, cru",
-      "kcal": 25
+      "kcal": 25,
+      "kj": 107,
+      "protein": 3.6,
+      "lipids": 0.3,
+      "carbs": 4
     },
     {
       "id": 102,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Cará, cozido",
-      "kcal": 78
+      "kcal": 78,
+      "kj": 325,
+      "protein": 1.5,
+      "lipids": 0.1,
+      "carbs": 18.9
     },
     {
       "id": 103,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Cará, cru",
-      "kcal": 96
+      "kcal": 96,
+      "kj": 400,
+      "protein": 2.3,
+      "lipids": 0.1,
+      "carbs": 23
     },
     {
       "id": 104,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Caruru, cru",
-      "kcal": 34
+      "kcal": 34,
+      "kj": 142,
+      "protein": 3.2,
+      "lipids": 0.6,
+      "carbs": 6
     },
     {
       "id": 105,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Catalonha, crua",
-      "kcal": 24
+      "kcal": 24,
+      "kj": 100,
+      "protein": 1.9,
+      "lipids": 0.3,
+      "carbs": 4.8
     },
     {
       "id": 106,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Catalonha, refogada",
-      "kcal": 63
+      "kcal": 63,
+      "kj": 265,
+      "protein": 2,
+      "lipids": 4.8,
+      "carbs": 4.8
     },
     {
       "id": 107,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Cebola, crua",
-      "kcal": 39
+      "kcal": 39,
+      "kj": 165,
+      "protein": 1.7,
+      "lipids": 0.1,
+      "carbs": 8.9
     },
     {
       "id": 108,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Cebolinha, crua",
-      "kcal": 20
+      "kcal": 20,
+      "kj": 82,
+      "protein": 1.9,
+      "lipids": 0.4,
+      "carbs": 3.4
     },
     {
       "id": 109,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Cenoura, cozida",
-      "kcal": 30
+      "kcal": 30,
+      "kj": 125,
+      "protein": 0.8,
+      "lipids": 0.2,
+      "carbs": 6.7
     },
     {
       "id": 110,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Cenoura, crua",
-      "kcal": 34
+      "kcal": 34,
+      "kj": 143,
+      "protein": 1.3,
+      "lipids": 0.2,
+      "carbs": 7.7
     },
     {
       "id": 111,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Chicória, crua",
-      "kcal": 14
+      "kcal": 14,
+      "kj": 58,
+      "protein": 1.1,
+      "lipids": 0.1,
+      "carbs": 2.9
     },
     {
       "id": 112,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Chuchu, cozido",
-      "kcal": 19
+      "kcal": 19,
+      "kj": 78,
+      "protein": 0.4,
+      "lipids": 0,
+      "carbs": 4.8
     },
     {
       "id": 113,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Chuchu, cru",
-      "kcal": 17
+      "kcal": 17,
+      "kj": 71,
+      "protein": 0.7,
+      "lipids": 0.1,
+      "carbs": 4.1
     },
     {
       "id": 114,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Coentro, folhas desidratadas",
-      "kcal": 309
+      "kcal": 309,
+      "kj": 1293,
+      "protein": 20.9,
+      "lipids": 10.4,
+      "carbs": 48
     },
     {
       "id": 115,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Couve, manteiga, crua",
-      "kcal": 27
+      "kcal": 27,
+      "kj": 113,
+      "protein": 2.9,
+      "lipids": 0.5,
+      "carbs": 4.3
     },
     {
       "id": 116,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Couve, manteiga, refogada",
-      "kcal": 90
+      "kcal": 90,
+      "kj": 378,
+      "protein": 1.7,
+      "lipids": 6.6,
+      "carbs": 8.7
     },
     {
       "id": 117,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Couve-flor, crua",
-      "kcal": 23
+      "kcal": 23,
+      "kj": 94,
+      "protein": 1.9,
+      "lipids": 0.2,
+      "carbs": 4.5
     },
     {
       "id": 118,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Couve-flor, cozida",
-      "kcal": 19
+      "kcal": 19,
+      "kj": 80,
+      "protein": 1.2,
+      "lipids": 0.3,
+      "carbs": 3.9
     },
     {
       "id": 119,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Espinafre, Nova Zelândia, cru",
-      "kcal": 16
+      "kcal": 16,
+      "kj": 67,
+      "protein": 2,
+      "lipids": 0.2,
+      "carbs": 2.6
     },
     {
       "id": 120,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Espinafre, Nova Zelândia, refogado",
-      "kcal": 67
+      "kcal": 67,
+      "kj": 281,
+      "protein": 2.7,
+      "lipids": 5.4,
+      "carbs": 4.2
     },
     {
       "id": 121,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Farinha, de mandioca, crua",
-      "kcal": 361
+      "kcal": 361,
+      "kj": 1510,
+      "protein": 1.6,
+      "lipids": 0.3,
+      "carbs": 87.9
     },
     {
       "id": 122,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Farinha, de mandioca, torrada",
-      "kcal": 365
+      "kcal": 365,
+      "kj": 1528,
+      "protein": 1.2,
+      "lipids": 0.3,
+      "carbs": 89.2
     },
     {
       "id": 123,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Farinha, de puba",
-      "kcal": 360
+      "kcal": 360,
+      "kj": 1507,
+      "protein": 1.6,
+      "lipids": 0.5,
+      "carbs": 87.3
     },
     {
       "id": 124,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Fécula, de mandioca",
-      "kcal": 331
+      "kcal": 331,
+      "kj": 1384,
+      "protein": 0.5,
+      "lipids": 0.3,
+      "carbs": 81.1
     },
     {
       "id": 125,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Feijão, broto, cru",
-      "kcal": 39
+      "kcal": 39,
+      "kj": 162,
+      "protein": 4.2,
+      "lipids": 0.1,
+      "carbs": 7.8
     },
     {
       "id": 126,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Inhame, cru",
-      "kcal": 97
+      "kcal": 97,
+      "kj": 405,
+      "protein": 2.1,
+      "lipids": 0.2,
+      "carbs": 23.2
     },
     {
       "id": 127,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Jiló, cru",
-      "kcal": 27
+      "kcal": 27,
+      "kj": 114,
+      "protein": 1.4,
+      "lipids": 0.2,
+      "carbs": 6.2
     },
     {
       "id": 128,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Jurubeba, crua",
-      "kcal": 126
+      "kcal": 126,
+      "kj": 526,
+      "protein": 4.4,
+      "lipids": 3.9,
+      "carbs": 23.1
     },
     {
       "id": 129,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Mandioca, cozida",
-      "kcal": 125
+      "kcal": 125,
+      "kj": 524,
+      "protein": 0.6,
+      "lipids": 0.3,
+      "carbs": 30.1
     },
     {
       "id": 130,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Mandioca, crua",
-      "kcal": 151
+      "kcal": 151,
+      "kj": 634,
+      "protein": 1.1,
+      "lipids": 0.3,
+      "carbs": 36.2
     },
     {
       "id": 131,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Mandioca, farofa, temperada",
-      "kcal": 406
+      "kcal": 406,
+      "kj": 1697,
+      "protein": 2.1,
+      "lipids": 9.1,
+      "carbs": 80.3
     },
     {
       "id": 132,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Mandioca, frita",
-      "kcal": 300
+      "kcal": 300,
+      "kj": 1255,
+      "protein": 1.4,
+      "lipids": 11.2,
+      "carbs": 50.3
     },
     {
       "id": 133,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Manjericão, cru",
-      "kcal": 21
+      "kcal": 21,
+      "kj": 88,
+      "protein": 2,
+      "lipids": 0.4,
+      "carbs": 3.6
     },
     {
       "id": 134,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Maxixe, cru",
-      "kcal": 14
+      "kcal": 14,
+      "kj": 58,
+      "protein": 1.4,
+      "lipids": 0.1,
+      "carbs": 2.7
     },
     {
       "id": 135,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Mostarda, folha, crua",
-      "kcal": 18
+      "kcal": 18,
+      "kj": 76,
+      "protein": 2.1,
+      "lipids": 0.2,
+      "carbs": 3.2
     },
     {
       "id": 136,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Nhoque, batata, cozido",
-      "kcal": 181
+      "kcal": 181,
+      "kj": 756,
+      "protein": 5.9,
+      "lipids": 1.9,
+      "carbs": 36.8
     },
     {
       "id": 137,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Nabo, cru",
-      "kcal": 18
+      "kcal": 18,
+      "kj": 76,
+      "protein": 1.2,
+      "lipids": 0.1,
+      "carbs": 4.1
     },
     {
       "id": 138,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Palmito, juçara, em conserva",
-      "kcal": 23
+      "kcal": 23,
+      "kj": 97,
+      "protein": 1.8,
+      "lipids": 0.4,
+      "carbs": 4.3
     },
     {
       "id": 139,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Palmito, pupunha, em conserva",
-      "kcal": 29
+      "kcal": 29,
+      "kj": 123,
+      "protein": 2.5,
+      "lipids": 0.5,
+      "carbs": 5.5
     },
     {
       "id": 140,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Pão, de queijo, assado",
-      "kcal": 363
+      "kcal": 363,
+      "kj": 1519,
+      "protein": 5.1,
+      "lipids": 24.6,
+      "carbs": 34.2
     },
     {
       "id": 141,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Pão, de queijo, cru",
-      "kcal": 295
+      "kcal": 295,
+      "kj": 1232,
+      "protein": 3.6,
+      "lipids": 14,
+      "carbs": 38.5
     },
     {
       "id": 142,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Pepino, cru",
-      "kcal": 10
+      "kcal": 10,
+      "kj": 40,
+      "protein": 0.9,
+      "lipids": 0,
+      "carbs": 2
     },
     {
       "id": 143,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Pimentão, amarelo, cru",
-      "kcal": 28
+      "kcal": 28,
+      "kj": 117,
+      "protein": 1.2,
+      "lipids": 0.4,
+      "carbs": 6
     },
     {
       "id": 144,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Pimentão, verde, cru",
-      "kcal": 21
+      "kcal": 21,
+      "kj": 89,
+      "protein": 1.1,
+      "lipids": 0.2,
+      "carbs": 4.9
     },
     {
       "id": 145,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Pimentão, vermelho, cru",
-      "kcal": 23
+      "kcal": 23,
+      "kj": 97,
+      "protein": 1,
+      "lipids": 0.1,
+      "carbs": 5.5
     },
     {
       "id": 146,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Polvilho, doce",
-      "kcal": 351
+      "kcal": 351,
+      "kj": 1470,
+      "protein": 0.4,
+      "lipids": 0,
+      "carbs": 86.8
     },
     {
       "id": 147,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Quiabo, cru",
-      "kcal": 30
+      "kcal": 30,
+      "kj": 125,
+      "protein": 1.9,
+      "lipids": 0.3,
+      "carbs": 6.4
     },
     {
       "id": 148,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Rabanete, cru",
-      "kcal": 14
+      "kcal": 14,
+      "kj": 57,
+      "protein": 1.4,
+      "lipids": 0.1,
+      "carbs": 2.7
     },
     {
       "id": 149,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Repolho, branco, cru",
-      "kcal": 17
+      "kcal": 17,
+      "kj": 72,
+      "protein": 0.9,
+      "lipids": 0.1,
+      "carbs": 3.9
     },
     {
       "id": 150,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Repolho, roxo, cru",
-      "kcal": 31
+      "kcal": 31,
+      "kj": 129,
+      "protein": 1.9,
+      "lipids": 0.1,
+      "carbs": 7.2
     },
     {
       "id": 151,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Repolho, roxo, refogado",
-      "kcal": 42
+      "kcal": 42,
+      "kj": 175,
+      "protein": 1.8,
+      "lipids": 1.2,
+      "carbs": 7.6
     },
     {
       "id": 152,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Rúcula, crua",
-      "kcal": 13
+      "kcal": 13,
+      "kj": 55,
+      "protein": 1.8,
+      "lipids": 0.1,
+      "carbs": 2.2
     },
     {
       "id": 153,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Salsa, crua",
-      "kcal": 33
+      "kcal": 33,
+      "kj": 140,
+      "protein": 3.3,
+      "lipids": 0.6,
+      "carbs": 5.7
     },
     {
       "id": 154,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Seleta de legumes, enlatada",
-      "kcal": 57
+      "kcal": 57,
+      "kj": 237,
+      "protein": 3.4,
+      "lipids": 0.4,
+      "carbs": 12.7
     },
     {
       "id": 155,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Serralha, crua",
-      "kcal": 30
+      "kcal": 30,
+      "kj": 127,
+      "protein": 2.7,
+      "lipids": 0.7,
+      "carbs": 4.9
     },
     {
       "id": 156,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Taioba, crua",
-      "kcal": 34
+      "kcal": 34,
+      "kj": 143,
+      "protein": 2.9,
+      "lipids": 0.9,
+      "carbs": 5.4
     },
     {
       "id": 157,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Tomate, com semente, cru",
-      "kcal": 15
+      "kcal": 15,
+      "kj": 64,
+      "protein": 1.1,
+      "lipids": 0.2,
+      "carbs": 3.1
     },
     {
       "id": 158,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Tomate, extrato",
-      "kcal": 61
+      "kcal": 61,
+      "kj": 255,
+      "protein": 2.4,
+      "lipids": 0.2,
+      "carbs": 15
     },
     {
       "id": 159,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Tomate, molho industrializado",
-      "kcal": 38
+      "kcal": 38,
+      "kj": 161,
+      "protein": 1.4,
+      "lipids": 0.9,
+      "carbs": 7.7
     },
     {
       "id": 160,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Tomate, purê",
-      "kcal": 28
+      "kcal": 28,
+      "kj": 117,
+      "protein": 1.4,
+      "lipids": 0,
+      "carbs": 6.9
     },
     {
       "id": 161,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Tomate, salada",
-      "kcal": 21
+      "kcal": 21,
+      "kj": 86,
+      "protein": 0.8,
+      "lipids": 0,
+      "carbs": 5.1
     },
     {
       "id": 162,
-      "category": "Número do",
+      "category": "Verduras, hortaliças e derivados",
       "name": "Vagem, crua",
-      "kcal": 25
+      "kcal": 25,
+      "kj": 104,
+      "protein": 1.8,
+      "lipids": 0.2,
+      "carbs": 5.3
     },
     {
       "id": 163,
       "category": "Frutas e derivados",
       "name": "Abacate, cru",
-      "kcal": 96
+      "kcal": 96,
+      "kj": 402,
+      "protein": 1.2,
+      "lipids": 8.4,
+      "carbs": 6
     },
     {
       "id": 164,
       "category": "Frutas e derivados",
       "name": "Abacaxi, cru",
-      "kcal": 48
+      "kcal": 48,
+      "kj": 202,
+      "protein": 0.9,
+      "lipids": 0.1,
+      "carbs": 12.3
     },
     {
       "id": 165,
       "category": "Frutas e derivados",
       "name": "Abacaxi, polpa, congelada",
-      "kcal": 31
+      "kcal": 31,
+      "kj": 128,
+      "protein": 0.5,
+      "lipids": 0.1,
+      "carbs": 7.8
     },
     {
       "id": 166,
       "category": "Frutas e derivados",
       "name": "Abiu, cru",
-      "kcal": 62
+      "kcal": 62,
+      "kj": 261,
+      "protein": 0.8,
+      "lipids": 0.7,
+      "carbs": 14.9
     },
     {
       "id": 167,
       "category": "Frutas e derivados",
       "name": "Açaí, polpa, com xarope de guaraná e glucose",
-      "kcal": 110
+      "kcal": 110,
+      "kj": 461,
+      "protein": 0.7,
+      "lipids": 3.7,
+      "carbs": 21.5
     },
     {
       "id": 168,
       "category": "Frutas e derivados",
       "name": "Açaí, polpa, congelada",
-      "kcal": 58
+      "kcal": 58,
+      "kj": 243,
+      "protein": 0.8,
+      "lipids": 3.9,
+      "carbs": 6.2
     },
     {
       "id": 169,
       "category": "Frutas e derivados",
       "name": "Acerola, crua",
-      "kcal": 33
+      "kcal": 33,
+      "kj": 140,
+      "protein": 0.9,
+      "lipids": 0.2,
+      "carbs": 8
     },
     {
       "id": 170,
       "category": "Frutas e derivados",
       "name": "Acerola, polpa, congelada",
-      "kcal": 22
+      "kcal": 22,
+      "kj": 92,
+      "protein": 0.6,
+      "lipids": 0,
+      "carbs": 5.5
     },
     {
       "id": 171,
       "category": "Frutas e derivados",
       "name": "Ameixa, calda, enlatada",
-      "kcal": 183
+      "kcal": 183,
+      "kj": 765,
+      "protein": 0.4,
+      "lipids": 0,
+      "carbs": 46.9
     },
     {
       "id": 172,
       "category": "Frutas e derivados",
       "name": "Ameixa, crua",
-      "kcal": 53
+      "kcal": 53,
+      "kj": 220,
+      "protein": 0.8,
+      "lipids": 0,
+      "carbs": 13.9
     },
     {
       "id": 173,
       "category": "Frutas e derivados",
       "name": "Ameixa, em calda, enlatada, drenada",
-      "kcal": 177
+      "kcal": 177,
+      "kj": 742,
+      "protein": 1,
+      "lipids": 0.3,
+      "carbs": 47.7
     },
     {
       "id": 174,
       "category": "Frutas e derivados",
       "name": "Atemóia, crua",
-      "kcal": 97
+      "kcal": 97,
+      "kj": 406,
+      "protein": 1,
+      "lipids": 0.3,
+      "carbs": 25.3
     },
     {
       "id": 175,
       "category": "Frutas e derivados",
       "name": "Banana, da terra, crua",
-      "kcal": 128
+      "kcal": 128,
+      "kj": 536,
+      "protein": 1.4,
+      "lipids": 0.2,
+      "carbs": 33.7
     },
     {
       "id": 176,
       "category": "Frutas e derivados",
       "name": "Banana, doce em barra",
-      "kcal": 280
+      "kcal": 280,
+      "kj": 1172,
+      "protein": 2.2,
+      "lipids": 0.1,
+      "carbs": 75.7
     },
     {
       "id": 177,
       "category": "Frutas e derivados",
       "name": "Banana, figo, crua",
-      "kcal": 105
+      "kcal": 105,
+      "kj": 440,
+      "protein": 1.1,
+      "lipids": 0.1,
+      "carbs": 27.8
     },
     {
       "id": 178,
       "category": "Frutas e derivados",
       "name": "Banana, maçã, crua",
-      "kcal": 87
+      "kcal": 87,
+      "kj": 363,
+      "protein": 1.8,
+      "lipids": 0.1,
+      "carbs": 22.3
     },
     {
       "id": 179,
       "category": "Frutas e derivados",
       "name": "Banana, nanica, crua",
-      "kcal": 92
+      "kcal": 92,
+      "kj": 383,
+      "protein": 1.4,
+      "lipids": 0.1,
+      "carbs": 23.8
     },
     {
       "id": 180,
       "category": "Frutas e derivados",
       "name": "Banana, ouro, crua",
-      "kcal": 112
+      "kcal": 112,
+      "kj": 470,
+      "protein": 1.5,
+      "lipids": 0.2,
+      "carbs": 29.3
     },
     {
       "id": 181,
       "category": "Frutas e derivados",
       "name": "Banana, pacova, crua",
-      "kcal": 78
+      "kcal": 78,
+      "kj": 326,
+      "protein": 1.2,
+      "lipids": 0.1,
+      "carbs": 20.3
     },
     {
       "id": 182,
       "category": "Frutas e derivados",
       "name": "Banana, prata, crua",
-      "kcal": 98
+      "kcal": 98,
+      "kj": 411,
+      "protein": 1.3,
+      "lipids": 0.1,
+      "carbs": 26
     },
     {
       "id": 183,
       "category": "Frutas e derivados",
       "name": "Cacau, cru",
-      "kcal": 74
+      "kcal": 74,
+      "kj": 311,
+      "protein": 1,
+      "lipids": 0.1,
+      "carbs": 19.4
     },
     {
       "id": 184,
       "category": "Frutas e derivados",
       "name": "Cajá-Manga, cru",
-      "kcal": 46
+      "kcal": 46,
+      "kj": 191,
+      "protein": 1.3,
+      "lipids": 0,
+      "carbs": 11.4
     },
     {
       "id": 185,
       "category": "Frutas e derivados",
       "name": "Cajá, polpa, congelada",
-      "kcal": 26
+      "kcal": 26,
+      "kj": 110,
+      "protein": 0.6,
+      "lipids": 0.2,
+      "carbs": 6.4
     },
     {
       "id": 186,
       "category": "Frutas e derivados",
       "name": "Caju, cru",
-      "kcal": 43
+      "kcal": 43,
+      "kj": 180,
+      "protein": 1,
+      "lipids": 0.3,
+      "carbs": 10.3
     },
     {
       "id": 187,
       "category": "Frutas e derivados",
       "name": "Caju, polpa, congelada",
-      "kcal": 37
+      "kcal": 37,
+      "kj": 153,
+      "protein": 0.5,
+      "lipids": 0.2,
+      "carbs": 9.4
     },
     {
       "id": 188,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Caju, suco concentrado, envasado",
-      "kcal": 45
+      "kcal": 45,
+      "kj": 189,
+      "protein": 0.4,
+      "lipids": 0.2,
+      "carbs": 10.7
     },
     {
       "id": 189,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Caqui, chocolate, cru",
-      "kcal": 71
+      "kcal": 71,
+      "kj": 299,
+      "protein": 0.4,
+      "lipids": 0.1,
+      "carbs": 19.3
     },
     {
       "id": 190,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Carambola, crua",
-      "kcal": 46
+      "kcal": 46,
+      "kj": 191,
+      "protein": 0.9,
+      "lipids": 0.2,
+      "carbs": 11.5
     },
     {
       "id": 191,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Ciriguela, crua",
-      "kcal": 76
+      "kcal": 76,
+      "kj": 316,
+      "protein": 1.4,
+      "lipids": 0.4,
+      "carbs": 18.9
     },
     {
       "id": 192,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Cupuaçu, cru",
-      "kcal": 49
+      "kcal": 49,
+      "kj": 207,
+      "protein": 1.2,
+      "lipids": 1,
+      "carbs": 10.4
     },
     {
       "id": 193,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Cupuaçu, polpa, congelada",
-      "kcal": 49
+      "kcal": 49,
+      "kj": 204,
+      "protein": 0.8,
+      "lipids": 0.6,
+      "carbs": 11.4
     },
     {
       "id": 194,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Figo, cru",
-      "kcal": 41
+      "kcal": 41,
+      "kj": 173,
+      "protein": 1,
+      "lipids": 0.2,
+      "carbs": 10.2
     },
     {
       "id": 195,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Figo, enlatado, em calda",
-      "kcal": 184
+      "kcal": 184,
+      "kj": 771,
+      "protein": 0.6,
+      "lipids": 0.2,
+      "carbs": 50.3
     },
     {
       "id": 196,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Fruta-pão, crua",
-      "kcal": 67
+      "kcal": 67,
+      "kj": 281,
+      "protein": 1.1,
+      "lipids": 0.2,
+      "carbs": 17.2
     },
     {
       "id": 197,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Goiaba, branca, com casca, crua",
-      "kcal": 52
+      "kcal": 52,
+      "kj": 216,
+      "protein": 0.9,
+      "lipids": 0.5,
+      "carbs": 12.4
     },
     {
       "id": 198,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Goiaba, doce em pasta",
-      "kcal": 269
+      "kcal": 269,
+      "kj": 1125,
+      "protein": 0.6,
+      "lipids": 0,
+      "carbs": 74.1
     },
     {
       "id": 199,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Goiaba, doce, cascão",
-      "kcal": 286
+      "kcal": 286,
+      "kj": 1195,
+      "protein": 0.4,
+      "lipids": 0.1,
+      "carbs": 78.7
     },
     {
       "id": 200,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Goiaba, vermelha, com casca, crua",
-      "kcal": 54
+      "kcal": 54,
+      "kj": 227,
+      "protein": 1.1,
+      "lipids": 0.4,
+      "carbs": 13
     },
     {
       "id": 201,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Graviola, crua",
-      "kcal": 62
+      "kcal": 62,
+      "kj": 258,
+      "protein": 0.8,
+      "lipids": 0.2,
+      "carbs": 15.8
     },
     {
       "id": 202,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Graviola, polpa, congelada",
-      "kcal": 38
+      "kcal": 38,
+      "kj": 160,
+      "protein": 0.6,
+      "lipids": 0.1,
+      "carbs": 9.8
     },
     {
       "id": 203,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Jabuticaba, crua",
-      "kcal": 58
+      "kcal": 58,
+      "kj": 243,
+      "protein": 0.6,
+      "lipids": 0.1,
+      "carbs": 15.3
     },
     {
       "id": 204,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Jaca, crua",
-      "kcal": 88
+      "kcal": 88,
+      "kj": 368,
+      "protein": 1.4,
+      "lipids": 0.3,
+      "carbs": 22.5
     },
     {
       "id": 205,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Jambo, cru",
-      "kcal": 27
+      "kcal": 27,
+      "kj": 113,
+      "protein": 0.9,
+      "lipids": 0.1,
+      "carbs": 6.5
     },
     {
       "id": 206,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Jamelão, cru",
-      "kcal": 41
+      "kcal": 41,
+      "kj": 172,
+      "protein": 0.5,
+      "lipids": 0.1,
+      "carbs": 10.6
     },
     {
       "id": 207,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Kiwi, cru",
-      "kcal": 51
+      "kcal": 51,
+      "kj": 214,
+      "protein": 1.3,
+      "lipids": 0.6,
+      "carbs": 11.5
     },
     {
       "id": 208,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, baía, crua",
-      "kcal": 45
+      "kcal": 45,
+      "kj": 190,
+      "protein": 1,
+      "lipids": 0.1,
+      "carbs": 11.5
     },
     {
       "id": 209,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, baía, suco",
-      "kcal": 37
+      "kcal": 37,
+      "kj": 153,
+      "protein": 0.7,
+      "lipids": 0,
+      "carbs": 8.7
     },
     {
       "id": 210,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, da terra, crua",
-      "kcal": 51
+      "kcal": 51,
+      "kj": 215,
+      "protein": 1.1,
+      "lipids": 0.2,
+      "carbs": 12.9
     },
     {
       "id": 211,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, da terra, suco",
-      "kcal": 41
+      "kcal": 41,
+      "kj": 171,
+      "protein": 0.7,
+      "lipids": 0.1,
+      "carbs": 9.6
     },
     {
       "id": 212,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, lima, crua",
-      "kcal": 46
+      "kcal": 46,
+      "kj": 191,
+      "protein": 1.1,
+      "lipids": 0.1,
+      "carbs": 11.5
     },
     {
       "id": 213,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, lima, suco",
-      "kcal": 39
+      "kcal": 39,
+      "kj": 165,
+      "protein": 0.7,
+      "lipids": 0.1,
+      "carbs": 9.2
     },
     {
       "id": 214,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, pêra, crua",
-      "kcal": 37
+      "kcal": 37,
+      "kj": 154,
+      "protein": 1,
+      "lipids": 0.1,
+      "carbs": 8.9
     },
     {
       "id": 215,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, pêra, suco",
-      "kcal": 33
+      "kcal": 33,
+      "kj": 137,
+      "protein": 0.7,
+      "lipids": 0.1,
+      "carbs": 7.6
     },
     {
       "id": 216,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, valência, crua",
-      "kcal": 46
+      "kcal": 46,
+      "kj": 193,
+      "protein": 0.8,
+      "lipids": 0.2,
+      "carbs": 11.7
     },
     {
       "id": 217,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Laranja, valência, suco",
-      "kcal": 36
+      "kcal": 36,
+      "kj": 151,
+      "protein": 0.5,
+      "lipids": 0.1,
+      "carbs": 8.6
     },
     {
       "id": 218,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Limão, cravo, suco",
-      "kcal": 14
+      "kcal": 14,
+      "kj": 59,
+      "protein": 0.3,
+      "lipids": 0,
+      "carbs": 5.2
     },
     {
       "id": 219,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Limão, galego, suco",
-      "kcal": 22
+      "kcal": 22,
+      "kj": 93,
+      "protein": 0.6,
+      "lipids": 0.1,
+      "carbs": 7.3
     },
     {
       "id": 220,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Limão, tahiti, cru",
-      "kcal": 32
+      "kcal": 32,
+      "kj": 133,
+      "protein": 0.9,
+      "lipids": 0.1,
+      "carbs": 11.1
     },
     {
       "id": 221,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Maçã, Argentina, com casca, crua",
-      "kcal": 63
+      "kcal": 63,
+      "kj": 262,
+      "protein": 0.2,
+      "lipids": 0.2,
+      "carbs": 16.6
     },
     {
       "id": 222,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Maçã, Fuji, com casca, crua",
-      "kcal": 56
+      "kcal": 56,
+      "kj": 232,
+      "protein": 0.3,
+      "lipids": 0,
+      "carbs": 15.2
     },
     {
       "id": 223,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Macaúba, crua",
-      "kcal": 404
+      "kcal": 404,
+      "kj": 1692,
+      "protein": 2.1,
+      "lipids": 40.7,
+      "carbs": 13.9
     },
     {
       "id": 224,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Mamão, doce em calda, drenado",
-      "kcal": 196
+      "kcal": 196,
+      "kj": 819,
+      "protein": 0.2,
+      "lipids": 0.1,
+      "carbs": 54
     },
     {
       "id": 225,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Mamão, Formosa, cru",
-      "kcal": 45
+      "kcal": 45,
+      "kj": 190,
+      "protein": 0.8,
+      "lipids": 0.1,
+      "carbs": 11.6
     },
     {
       "id": 226,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Mamão, Papaia, cru",
-      "kcal": 40
+      "kcal": 40,
+      "kj": 168,
+      "protein": 0.5,
+      "lipids": 0.1,
+      "carbs": 10.4
     },
     {
       "id": 227,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Mamão verde, doce em calda, drenado",
-      "kcal": 209
+      "kcal": 209,
+      "kj": 876,
+      "protein": 0.3,
+      "lipids": 0.1,
+      "carbs": 57.6
     },
     {
       "id": 228,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Manga, Haden, crua",
-      "kcal": 64
+      "kcal": 64,
+      "kj": 266,
+      "protein": 0.4,
+      "lipids": 0.3,
+      "carbs": 16.7
     },
     {
       "id": 229,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Manga, Palmer, crua",
-      "kcal": 72
+      "kcal": 72,
+      "kj": 303,
+      "protein": 0.4,
+      "lipids": 0.2,
+      "carbs": 19.4
     },
     {
       "id": 230,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Manga, polpa, congelada",
-      "kcal": 48
+      "kcal": 48,
+      "kj": 202,
+      "protein": 0.4,
+      "lipids": 0.2,
+      "carbs": 12.5
     },
     {
       "id": 231,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Manga, Tommy Atkins, crua",
-      "kcal": 51
+      "kcal": 51,
+      "kj": 212,
+      "protein": 0.9,
+      "lipids": 0.2,
+      "carbs": 12.8
     },
     {
       "id": 232,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Maracujá, cru",
-      "kcal": 68
+      "kcal": 68,
+      "kj": 286,
+      "protein": 2,
+      "lipids": 2.1,
+      "carbs": 12.3
     },
     {
       "id": 233,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Maracujá, polpa, congelada",
-      "kcal": 39
+      "kcal": 39,
+      "kj": 162,
+      "protein": 0.8,
+      "lipids": 0.2,
+      "carbs": 9.6
     },
     {
       "id": 234,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Maracujá, suco concentrado, envasado",
-      "kcal": 42
+      "kcal": 42,
+      "kj": 176,
+      "protein": 0.8,
+      "lipids": 0.2,
+      "carbs": 9.6
     },
     {
       "id": 235,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Melancia, crua",
-      "kcal": 33
+      "kcal": 33,
+      "kj": 136,
+      "protein": 0.9,
+      "lipids": 0,
+      "carbs": 8.1
     },
     {
       "id": 236,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Melão, cru",
-      "kcal": 29
+      "kcal": 29,
+      "kj": 123,
+      "protein": 0.7,
+      "lipids": 0,
+      "carbs": 7.5
     },
     {
       "id": 237,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Mexerica, Murcote, crua",
-      "kcal": 58
+      "kcal": 58,
+      "kj": 241,
+      "protein": 0.9,
+      "lipids": 0.1,
+      "carbs": 14.9
     },
     {
       "id": 238,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Mexerica, Rio, crua",
-      "kcal": 37
+      "kcal": 37,
+      "kj": 154,
+      "protein": 0.7,
+      "lipids": 0.1,
+      "carbs": 9.3
     },
     {
       "id": 239,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Morango, cru",
-      "kcal": 30
+      "kcal": 30,
+      "kj": 126,
+      "protein": 0.9,
+      "lipids": 0.3,
+      "carbs": 6.8
     },
     {
       "id": 240,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Nêspera, crua",
-      "kcal": 43
+      "kcal": 43,
+      "kj": 178,
+      "protein": 0.3,
+      "lipids": 0,
+      "carbs": 11.5
     },
     {
       "id": 241,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Pequi, cru",
-      "kcal": 205
+      "kcal": 205,
+      "kj": 858,
+      "protein": 2.3,
+      "lipids": 18,
+      "carbs": 13
     },
     {
       "id": 242,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Pêra, Park, crua",
-      "kcal": 61
+      "kcal": 61,
+      "kj": 254,
+      "protein": 0.2,
+      "lipids": 0.2,
+      "carbs": 16.1
     },
     {
       "id": 243,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Pêra, Williams, crua",
-      "kcal": 53
+      "kcal": 53,
+      "kj": 223,
+      "protein": 0.6,
+      "lipids": 0.1,
+      "carbs": 14
     },
     {
       "id": 244,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Pêssego, Aurora, cru",
-      "kcal": 36
+      "kcal": 36,
+      "kj": 152,
+      "protein": 0.8,
+      "lipids": 0,
+      "carbs": 9.3
     },
     {
       "id": 245,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Pêssego, enlatado, em calda",
-      "kcal": 63
+      "kcal": 63,
+      "kj": 264,
+      "protein": 0.7,
+      "lipids": 0,
+      "carbs": 16.9
     },
     {
       "id": 246,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Pinha, crua",
-      "kcal": 88
+      "kcal": 88,
+      "kj": 370,
+      "protein": 1.5,
+      "lipids": 0.3,
+      "carbs": 22.4
     },
     {
       "id": 247,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Pitanga, crua",
-      "kcal": 41
+      "kcal": 41,
+      "kj": 173,
+      "protein": 0.9,
+      "lipids": 0.2,
+      "carbs": 10.2
     },
     {
       "id": 248,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Pitanga, polpa, congelada",
-      "kcal": 19
+      "kcal": 19,
+      "kj": 80,
+      "protein": 0.3,
+      "lipids": 0.1,
+      "carbs": 4.8
     },
     {
       "id": 249,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Romã, crua",
-      "kcal": 56
+      "kcal": 56,
+      "kj": 233,
+      "protein": 0.4,
+      "lipids": 0,
+      "carbs": 15.1
     },
     {
       "id": 250,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Tamarindo, cru",
-      "kcal": 276
+      "kcal": 276,
+      "kj": 1154,
+      "protein": 3.2,
+      "lipids": 0.5,
+      "carbs": 72.5
     },
     {
       "id": 251,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Tangerina, Poncã, crua",
-      "kcal": 38
+      "kcal": 38,
+      "kj": 158,
+      "protein": 0.8,
+      "lipids": 0.1,
+      "carbs": 9.6
     },
     {
       "id": 252,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Tangerina, Poncã, suco",
-      "kcal": 36
+      "kcal": 36,
+      "kj": 151,
+      "protein": 0.5,
+      "lipids": 0,
+      "carbs": 8.8
     },
     {
       "id": 253,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Tucumã, cru",
-      "kcal": 262
+      "kcal": 262,
+      "kj": 1096,
+      "protein": 2.1,
+      "lipids": 19.1,
+      "carbs": 26.5
     },
     {
       "id": 254,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Umbu, cru",
-      "kcal": 37
+      "kcal": 37,
+      "kj": 155,
+      "protein": 0.8,
+      "lipids": 0,
+      "carbs": 9.4
     },
     {
       "id": 255,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Umbu, polpa, congelada",
-      "kcal": 34
+      "kcal": 34,
+      "kj": 142,
+      "protein": 0.5,
+      "lipids": 0.1,
+      "carbs": 8.8
     },
     {
       "id": 256,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Uva, Itália, crua",
-      "kcal": 53
+      "kcal": 53,
+      "kj": 221,
+      "protein": 0.7,
+      "lipids": 0.2,
+      "carbs": 13.6
     },
     {
       "id": 257,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Uva, Rubi, crua",
-      "kcal": 49
+      "kcal": 49,
+      "kj": 205,
+      "protein": 0.6,
+      "lipids": 0.2,
+      "carbs": 12.7
     },
     {
       "id": 258,
-      "category": "Número do",
+      "category": "Frutas e derivados",
       "name": "Uva, suco concentrado, envasado",
-      "kcal": 58
+      "kcal": 58,
+      "kj": 241,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 14.7
     },
     {
       "id": 259,
       "category": "Gorduras e óleos",
       "name": "Azeite, de dendê",
-      "kcal": 884
+      "kcal": 884,
+      "kj": 3699,
+      "protein": null,
+      "lipids": 100,
+      "carbs": null
     },
     {
       "id": 260,
       "category": "Gorduras e óleos",
       "name": "Azeite, de oliva, extra virgem",
-      "kcal": 884
+      "kcal": 884,
+      "kj": 3699,
+      "protein": null,
+      "lipids": 100,
+      "carbs": null
     },
     {
       "id": 261,
       "category": "Gorduras e óleos",
       "name": "Manteiga, com sal",
-      "kcal": 726
+      "kcal": 726,
+      "kj": 3037,
+      "protein": 0.4,
+      "lipids": 82.4,
+      "carbs": 0.1
     },
     {
       "id": 262,
       "category": "Gorduras e óleos",
       "name": "Manteiga, sem sal",
-      "kcal": 758
+      "kcal": 758,
+      "kj": 3170,
+      "protein": 0.4,
+      "lipids": 86,
+      "carbs": 0
     },
     {
       "id": 263,
       "category": "Gorduras e óleos",
       "name": "Margarina, com óleo hidrogenado, com sal (65% de lipídeos)",
-      "kcal": 596
+      "kcal": 596,
+      "kj": 2494,
+      "protein": 0,
+      "lipids": 67.4,
+      "carbs": 0
     },
     {
       "id": 264,
       "category": "Gorduras e óleos",
       "name": "Margarina, com óleo hidrogenado, sem sal (80% de lipídeos)",
-      "kcal": 723
+      "kcal": 723,
+      "kj": 3023,
+      "protein": 0,
+      "lipids": 81.7,
+      "carbs": 0
     },
     {
       "id": 265,
       "category": "Gorduras e óleos",
       "name": "Margarina, com óleo interesterificado, com sal (65%de lipídeos)",
-      "kcal": 594
+      "kcal": 594,
+      "kj": 2487,
+      "protein": 0,
+      "lipids": 67.2,
+      "carbs": 0
     },
     {
       "id": 266,
       "category": "Gorduras e óleos",
       "name": "Margarina, com óleo interesterificado, sem sal (65% de lipídeos)",
-      "kcal": 593
+      "kcal": 593,
+      "kj": 2482,
+      "protein": 0,
+      "lipids": 67.1,
+      "carbs": 0
     },
     {
       "id": 267,
       "category": "Gorduras e óleos",
       "name": "Óleo, de babaçu",
-      "kcal": 884
+      "kcal": 884,
+      "kj": 3699,
+      "protein": null,
+      "lipids": 100,
+      "carbs": null
     },
     {
       "id": 268,
       "category": "Gorduras e óleos",
       "name": "Óleo, de canola",
-      "kcal": 884
+      "kcal": 884,
+      "kj": 3699,
+      "protein": null,
+      "lipids": 100,
+      "carbs": null
     },
     {
       "id": 269,
       "category": "Gorduras e óleos",
       "name": "Óleo, de girassol",
-      "kcal": 884
+      "kcal": 884,
+      "kj": 3699,
+      "protein": null,
+      "lipids": 100,
+      "carbs": null
     },
     {
       "id": 270,
       "category": "Gorduras e óleos",
       "name": "Óleo, de milho",
-      "kcal": 884
+      "kcal": 884,
+      "kj": 3699,
+      "protein": null,
+      "lipids": 100,
+      "carbs": null
     },
     {
       "id": 271,
       "category": "Gorduras e óleos",
       "name": "Óleo, de pequi",
-      "kcal": 884
+      "kcal": 884,
+      "kj": 3699,
+      "protein": null,
+      "lipids": 100,
+      "carbs": null
     },
     {
       "id": 272,
       "category": "Gorduras e óleos",
       "name": "Óleo, de soja",
-      "kcal": 884
+      "kcal": 884,
+      "kj": 3699,
+      "protein": null,
+      "lipids": 100,
+      "carbs": null
     },
     {
       "id": 273,
       "category": "Pescados e frutos do mar",
       "name": "Abadejo, filé, congelado, assado",
-      "kcal": 112
+      "kcal": 112,
+      "kj": 467,
+      "protein": 23.5,
+      "lipids": 1.2,
+      "carbs": 0
     },
     {
       "id": 274,
       "category": "Pescados e frutos do mar",
-      "name": "Abadejo, filé, congelado,cozido",
-      "kcal": 91
+      "name": "Abadejo, filé, congelado, cozido",
+      "kcal": 91,
+      "kj": 381,
+      "protein": 19.3,
+      "lipids": 0.9,
+      "carbs": 0,
+      "originalName": "Abadejo, filé, congelado,cozido",
+      "nameNotes": ["Espaço ausente após vírgula corrigido."]
     },
     {
       "id": 275,
       "category": "Pescados e frutos do mar",
       "name": "Abadejo, filé, congelado, cru",
-      "kcal": 59
+      "kcal": 59,
+      "kj": 247,
+      "protein": 13.1,
+      "lipids": 0.4,
+      "carbs": 0
     },
     {
       "id": 276,
       "category": "Pescados e frutos do mar",
       "name": "Abadejo, filé, congelado, grelhado",
-      "kcal": 130
+      "kcal": 130,
+      "kj": 542,
+      "protein": 27.6,
+      "lipids": 1.3,
+      "carbs": 0
     },
     {
       "id": 277,
       "category": "Pescados e frutos do mar",
       "name": "Atum, conserva em óleo",
-      "kcal": 166
+      "kcal": 166,
+      "kj": 694,
+      "protein": 26.2,
+      "lipids": 6,
+      "carbs": 0
     },
     {
       "id": 278,
       "category": "Pescados e frutos do mar",
       "name": "Atum, fresco, cru",
-      "kcal": 118
+      "kcal": 118,
+      "kj": 492,
+      "protein": 25.7,
+      "lipids": 0.9,
+      "carbs": 0
     },
     {
       "id": 279,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Bacalhau, salgado, cru",
-      "kcal": 136
+      "kcal": 136,
+      "kj": 569,
+      "protein": 29,
+      "lipids": 1.3,
+      "carbs": 0
     },
     {
       "id": 280,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Bacalhau, salgado, refogado",
-      "kcal": 140
+      "kcal": 140,
+      "kj": 584,
+      "protein": 24,
+      "lipids": 3.6,
+      "carbs": 1.2
     },
     {
       "id": 281,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Cação, posta, com farinha de trigo, frita",
-      "kcal": 208
+      "kcal": 208,
+      "kj": 872,
+      "protein": 25,
+      "lipids": 10,
+      "carbs": 3.1
     },
     {
       "id": 282,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Cação, posta, cozida",
-      "kcal": 116
+      "kcal": 116,
+      "kj": 485,
+      "protein": 25.6,
+      "lipids": 0.7,
+      "carbs": 0
     },
     {
       "id": 283,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Cação, posta, crua",
-      "kcal": 83
+      "kcal": 83,
+      "kj": 349,
+      "protein": 17.9,
+      "lipids": 0.8,
+      "carbs": 0
     },
     {
       "id": 284,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Camarão, Rio Grande, grande, cozido",
-      "kcal": 90
+      "kcal": 90,
+      "kj": 377,
+      "protein": 19,
+      "lipids": 1,
+      "carbs": 0
     },
     {
       "id": 285,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Camarão, Rio Grande, grande, cru",
-      "kcal": 47
+      "kcal": 47,
+      "kj": 197,
+      "protein": 10,
+      "lipids": 0.5,
+      "carbs": 0
     },
     {
       "id": 286,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Camarão, Sete Barbas, sem cabeça, com casca, frito",
-      "kcal": 231
+      "kcal": 231,
+      "kj": 968,
+      "protein": 18.4,
+      "lipids": 15.6,
+      "carbs": 2.9
     },
     {
       "id": 287,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Caranguejo, cozido",
-      "kcal": 83
+      "kcal": 83,
+      "kj": 346,
+      "protein": 18.5,
+      "lipids": 0.4,
+      "carbs": 0
     },
     {
       "id": 288,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Corimba, cru",
-      "kcal": 128
+      "kcal": 128,
+      "kj": 536,
+      "protein": 17.4,
+      "lipids": 6,
+      "carbs": 0
     },
     {
       "id": 289,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Corimbatá, assado",
-      "kcal": 261
+      "kcal": 261,
+      "kj": 1094,
+      "protein": 19.9,
+      "lipids": 19.6,
+      "carbs": 0
     },
     {
       "id": 290,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Corimbatá, cozido",
-      "kcal": 239
+      "kcal": 239,
+      "kj": 999,
+      "protein": 20.1,
+      "lipids": 16.9,
+      "carbs": 0
     },
     {
       "id": 291,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Corvina de água doce, crua",
-      "kcal": 101
+      "kcal": 101,
+      "kj": 423,
+      "protein": 18.9,
+      "lipids": 2.2,
+      "carbs": 0
     },
     {
       "id": 292,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Corvina do mar, crua",
-      "kcal": 94
+      "kcal": 94,
+      "kj": 392,
+      "protein": 18.6,
+      "lipids": 1.6,
+      "carbs": 0
     },
     {
       "id": 293,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Corvina grande, assada",
-      "kcal": 147
+      "kcal": 147,
+      "kj": 613,
+      "protein": 26.8,
+      "lipids": 3.6,
+      "carbs": 0
     },
     {
       "id": 294,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Corvina grande, cozida",
-      "kcal": 100
+      "kcal": 100,
+      "kj": 419,
+      "protein": 23.4,
+      "lipids": 2.6,
+      "carbs": 0
     },
     {
       "id": 295,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Dourada de água doce, fresca",
-      "kcal": 131
+      "kcal": 131,
+      "kj": 549,
+      "protein": 18.8,
+      "lipids": 5.6,
+      "carbs": 0
     },
     {
       "id": 296,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Lambari, congelado, cru",
-      "kcal": 131
+      "kcal": 131,
+      "kj": 547,
+      "protein": 16.8,
+      "lipids": 6.5,
+      "carbs": 0
     },
     {
       "id": 297,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Lambari, congelado, frito",
-      "kcal": 327
+      "kcal": 327,
+      "kj": 1368,
+      "protein": 28.4,
+      "lipids": 22.8,
+      "carbs": 0
     },
     {
       "id": 298,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Lambari, fresco, cru",
-      "kcal": 152
+      "kcal": 152,
+      "kj": 634,
+      "protein": 15.7,
+      "lipids": 9.4,
+      "carbs": 0
     },
     {
       "id": 299,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Manjuba, com farinha de trigo, frita",
-      "kcal": 344
+      "kcal": 344,
+      "kj": 1437,
+      "protein": 23.5,
+      "lipids": 22.6,
+      "carbs": 10.2
     },
     {
       "id": 300,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Manjuba, frita",
-      "kcal": 349
+      "kcal": 349,
+      "kj": 1462,
+      "protein": 30.1,
+      "lipids": 24.5,
+      "carbs": 0
     },
     {
       "id": 301,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Merluza, filé, assado",
-      "kcal": 122
+      "kcal": 122,
+      "kj": 510,
+      "protein": 26.6,
+      "lipids": 0.9,
+      "carbs": 0
     },
     {
       "id": 302,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Merluza, filé, cru",
-      "kcal": 89
+      "kcal": 89,
+      "kj": 373,
+      "protein": 16.6,
+      "lipids": 2,
+      "carbs": 0
     },
     {
       "id": 303,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Merluza, filé, frito",
-      "kcal": 192
+      "kcal": 192,
+      "kj": 802,
+      "protein": 26.9,
+      "lipids": 8.5,
+      "carbs": 0
     },
     {
       "id": 304,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pescada, branca, crua",
-      "kcal": 111
+      "kcal": 111,
+      "kj": 464,
+      "protein": 16.3,
+      "lipids": 4.6,
+      "carbs": 0
     },
     {
       "id": 305,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pescada, branca, frita",
-      "kcal": 223
+      "kcal": 223,
+      "kj": 933,
+      "protein": 27.4,
+      "lipids": 11.8,
+      "carbs": 0
     },
     {
       "id": 306,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pescada, filé, com farinha de trigo, frito",
-      "kcal": 283
+      "kcal": 283,
+      "kj": 1186,
+      "protein": 21.4,
+      "lipids": 19.1,
+      "carbs": 5
     },
     {
       "id": 307,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pescada, filé, cru",
-      "kcal": 107
+      "kcal": 107,
+      "kj": 449,
+      "protein": 16.7,
+      "lipids": 4,
+      "carbs": 0
     },
     {
       "id": 308,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pescada, filé, frito",
-      "kcal": 154
+      "kcal": 154,
+      "kj": 645,
+      "protein": 28.6,
+      "lipids": 3.6,
+      "carbs": 0
     },
     {
       "id": 309,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pescada, filé, molho escabeche",
-      "kcal": 142
+      "kcal": 142,
+      "kj": 594,
+      "protein": 11.8,
+      "lipids": 8,
+      "carbs": 5
     },
     {
       "id": 310,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pescadinha, crua",
-      "kcal": 76
+      "kcal": 76,
+      "kj": 320,
+      "protein": 15.5,
+      "lipids": 1.1,
+      "carbs": 0
     },
     {
       "id": 311,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pintado, assado",
-      "kcal": 192
+      "kcal": 192,
+      "kj": 801,
+      "protein": 36.5,
+      "lipids": 4,
+      "carbs": 0
     },
     {
       "id": 312,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pintado, cru",
-      "kcal": 91
+      "kcal": 91,
+      "kj": 381,
+      "protein": 18.6,
+      "lipids": 1.3,
+      "carbs": 0
     },
     {
       "id": 313,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Pintado, grelhado",
-      "kcal": 152
+      "kcal": 152,
+      "kj": 637,
+      "protein": 30.8,
+      "lipids": 2.3,
+      "carbs": 0
     },
     {
       "id": 314,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Porquinho, cru",
-      "kcal": 93
+      "kcal": 93,
+      "kj": 389,
+      "protein": 20.5,
+      "lipids": 0.6,
+      "carbs": 0
     },
     {
       "id": 315,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Salmão, filé, com pele, fresco, grelhado",
-      "kcal": 229
+      "kcal": 229,
+      "kj": 957,
+      "protein": 23.9,
+      "lipids": 14,
+      "carbs": 0
     },
     {
       "id": 316,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Salmão, sem pele, fresco, cru",
-      "kcal": 170
+      "kcal": 170,
+      "kj": 710,
+      "protein": 19.3,
+      "lipids": 9.7,
+      "carbs": 0
     },
     {
       "id": 317,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Salmão, sem pele, fresco, grelhado",
-      "kcal": 243
+      "kcal": 243,
+      "kj": 1015,
+      "protein": 26.1,
+      "lipids": 14.5,
+      "carbs": 0
     },
     {
       "id": 318,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Sardinha, assada",
-      "kcal": 164
+      "kcal": 164,
+      "kj": 688,
+      "protein": 32.2,
+      "lipids": 3,
+      "carbs": 0
     },
     {
       "id": 319,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Sardinha, conserva em óleo",
-      "kcal": 285
+      "kcal": 285,
+      "kj": 1192,
+      "protein": 15.9,
+      "lipids": 24,
+      "carbs": 0
     },
     {
       "id": 320,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Sardinha, frita",
-      "kcal": 257
+      "kcal": 257,
+      "kj": 1075,
+      "protein": 33.4,
+      "lipids": 12.7,
+      "carbs": 0
     },
     {
       "id": 321,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Sardinha, inteira, crua",
-      "kcal": 114
+      "kcal": 114,
+      "kj": 477,
+      "protein": 21.1,
+      "lipids": 2.7,
+      "carbs": 0
     },
     {
       "id": 322,
-      "category": "Número do",
+      "category": "Pescados e frutos do mar",
       "name": "Tucunaré, filé, congelado, cru",
-      "kcal": 88
+      "kcal": 88,
+      "kj": 367,
+      "protein": 18,
+      "lipids": 1.2,
+      "carbs": 0
     },
     {
       "id": 323,
       "category": "Carnes e derivados",
       "name": "Apresuntado",
-      "kcal": 129
+      "kcal": 129,
+      "kj": 539,
+      "protein": 13.5,
+      "lipids": 6.7,
+      "carbs": 2.9
     },
     {
       "id": 324,
       "category": "Carnes e derivados",
       "name": "Caldo de carne, tablete",
-      "kcal": 241
+      "kcal": 241,
+      "kj": 1007,
+      "protein": 7.8,
+      "lipids": 16.6,
+      "carbs": 15.1
     },
     {
       "id": 325,
       "category": "Carnes e derivados",
       "name": "Caldo de galinha, tablete",
-      "kcal": 251
+      "kcal": 251,
+      "kj": 1052,
+      "protein": 6.3,
+      "lipids": 20.4,
+      "carbs": 10.6
     },
     {
       "id": 326,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, acém, moído, cozido",
-      "kcal": 212
+      "kcal": 212,
+      "kj": 889,
+      "protein": 26.7,
+      "lipids": 10.9,
+      "carbs": 0
     },
     {
       "id": 327,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, acém, moído, cru",
-      "kcal": 137
+      "kcal": 137,
+      "kj": 571,
+      "protein": 19.4,
+      "lipids": 5.9,
+      "carbs": 0
     },
     {
       "id": 328,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, acém, sem gordura, cozido",
-      "kcal": 215
+      "kcal": 215,
+      "kj": 898,
+      "protein": 27.3,
+      "lipids": 10.9,
+      "carbs": 0
     },
     {
       "id": 329,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, acém, sem gordura, cru",
-      "kcal": 144
+      "kcal": 144,
+      "kj": 603,
+      "protein": 20.8,
+      "lipids": 6.1,
+      "carbs": 0
     },
     {
       "id": 330,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, almôndegas, cruas",
-      "kcal": 189
+      "kcal": 189,
+      "kj": 792,
+      "protein": 12.3,
+      "lipids": 11.2,
+      "carbs": 9.8
     },
     {
       "id": 331,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, almôndegas, fritas",
-      "kcal": 272
+      "kcal": 272,
+      "kj": 1137,
+      "protein": 18.2,
+      "lipids": 15.8,
+      "carbs": 14.3
     },
     {
       "id": 332,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, bucho, cozido",
-      "kcal": 133
+      "kcal": 133,
+      "kj": 557,
+      "protein": 21.6,
+      "lipids": 4.5,
+      "carbs": 0
     },
     {
       "id": 333,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, bucho, cru",
-      "kcal": 137
+      "kcal": 137,
+      "kj": 574,
+      "protein": 20.5,
+      "lipids": 5.5,
+      "carbs": 0
     },
     {
       "id": 334,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, capa de contra-filé, com gordura, crua",
-      "kcal": 217
+      "kcal": 217,
+      "kj": 908,
+      "protein": 19.2,
+      "lipids": 15,
+      "carbs": 0
     },
     {
       "id": 335,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, capa de contra-filé, com gordura, grelhada",
-      "kcal": 312
+      "kcal": 312,
+      "kj": 1304,
+      "protein": 30.7,
+      "lipids": 20,
+      "carbs": 0
     },
     {
       "id": 336,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, capa de contra-filé, sem gordura, crua",
-      "kcal": 131
+      "kcal": 131,
+      "kj": 548,
+      "protein": 21.5,
+      "lipids": 4.3,
+      "carbs": 0
     },
     {
       "id": 337,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, capa de contra-filé, sem gordura, grelhada",
-      "kcal": 239
+      "kcal": 239,
+      "kj": 1002,
+      "protein": 35.1,
+      "lipids": 10,
+      "carbs": 0
     },
     {
       "id": 338,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, charque, cozido",
-      "kcal": 263
+      "kcal": 263,
+      "kj": 1099,
+      "protein": 36.4,
+      "lipids": 11.9,
+      "carbs": 0
     },
     {
       "id": 339,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, charque, cru",
-      "kcal": 249
+      "kcal": 249,
+      "kj": 1041,
+      "protein": 22.7,
+      "lipids": 16.8,
+      "carbs": 0
     },
     {
       "id": 340,
       "category": "Carnes e derivados",
       "name": "Carne, bovina, contra-filé, à milanesa",
-      "kcal": 352
+      "kcal": 352,
+      "kj": 1471,
+      "protein": 20.6,
+      "lipids": 24,
+      "carbs": 12.2
     },
     {
       "id": 341,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, contra-filé de costela, cru",
-      "kcal": 202
+      "kcal": 202,
+      "kj": 847,
+      "protein": 19.8,
+      "lipids": 13.1,
+      "carbs": 0
     },
     {
       "id": 342,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, contra-filé de costela, grelhado",
-      "kcal": 275
+      "kcal": 275,
+      "kj": 1150,
+      "protein": 29.9,
+      "lipids": 16.3,
+      "carbs": 0
     },
     {
       "id": 343,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, contra-filé, com gordura, cru",
-      "kcal": 206
+      "kcal": 206,
+      "kj": 861,
+      "protein": 21.2,
+      "lipids": 12.8,
+      "carbs": 0
     },
     {
       "id": 344,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, contra-filé, com gordura, grelhado",
-      "kcal": 278
+      "kcal": 278,
+      "kj": 1163,
+      "protein": 32.4,
+      "lipids": 15.5,
+      "carbs": 0
     },
     {
       "id": 345,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, contra-filé, sem gordura, cru",
-      "kcal": 157
+      "kcal": 157,
+      "kj": 655,
+      "protein": 24,
+      "lipids": 6,
+      "carbs": 0
     },
     {
       "id": 346,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, contra-filé, sem gordura, grelhado",
-      "kcal": 194
+      "kcal": 194,
+      "kj": 810,
+      "protein": 35.9,
+      "lipids": 4.5,
+      "carbs": 0
     },
     {
       "id": 347,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, costela, assada",
-      "kcal": 373
+      "kcal": 373,
+      "kj": 1561,
+      "protein": 28.8,
+      "lipids": 27.7,
+      "carbs": 0
     },
     {
       "id": 348,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, costela, crua",
-      "kcal": 358
+      "kcal": 358,
+      "kj": 1497,
+      "protein": 16.7,
+      "lipids": 31.8,
+      "carbs": 0
     },
     {
       "id": 349,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, coxão duro, sem gordura, cozido",
-      "kcal": 217
+      "kcal": 217,
+      "kj": 906,
+      "protein": 31.9,
+      "lipids": 8.9,
+      "carbs": 0
     },
     {
       "id": 350,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, coxão duro, sem gordura, cru",
-      "kcal": 148
+      "kcal": 148,
+      "kj": 619,
+      "protein": 21.5,
+      "lipids": 6.2,
+      "carbs": 0
     },
     {
       "id": 351,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, coxão mole, sem gordura, cozido",
-      "kcal": 219
+      "kcal": 219,
+      "kj": 915,
+      "protein": 32.4,
+      "lipids": 8.9,
+      "carbs": 0
     },
     {
       "id": 352,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, coxão mole, sem gordura, cru",
-      "kcal": 169
+      "kcal": 169,
+      "kj": 707,
+      "protein": 21.2,
+      "lipids": 8.7,
+      "carbs": 0
     },
     {
       "id": 353,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, cupim, assado",
-      "kcal": 330
+      "kcal": 330,
+      "kj": 1381,
+      "protein": 28.6,
+      "lipids": 23,
+      "carbs": 0
     },
     {
       "id": 354,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, cupim, cru",
-      "kcal": 221
+      "kcal": 221,
+      "kj": 926,
+      "protein": 19.5,
+      "lipids": 15.3,
+      "carbs": 0
     },
     {
       "id": 355,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, fígado, cru",
-      "kcal": 141
+      "kcal": 141,
+      "kj": 590,
+      "protein": 20.7,
+      "lipids": 5.4,
+      "carbs": 1.1
     },
     {
       "id": 356,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, fígado, grelhado",
-      "kcal": 225
+      "kcal": 225,
+      "kj": 942,
+      "protein": 29.9,
+      "lipids": 9,
+      "carbs": 4.2
     },
     {
       "id": 357,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, filé mingnon, sem gordura, cru",
-      "kcal": 143
+      "kcal": 143,
+      "kj": 598,
+      "protein": 21.6,
+      "lipids": 5.6,
+      "carbs": 0
     },
     {
       "id": 358,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, filé mingnon, sem gordura, grelhado",
-      "kcal": 220
+      "kcal": 220,
+      "kj": 919,
+      "protein": 32.8,
+      "lipids": 8.8,
+      "carbs": 0
     },
     {
       "id": 359,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, flanco, sem gordura, cozido",
-      "kcal": 196
+      "kcal": 196,
+      "kj": 818,
+      "protein": 29.4,
+      "lipids": 7.8,
+      "carbs": 0
     },
     {
       "id": 360,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, flanco, sem gordura, cru",
-      "kcal": 141
+      "kcal": 141,
+      "kj": 592,
+      "protein": 20,
+      "lipids": 6.2,
+      "carbs": 0
     },
     {
       "id": 361,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, fraldinha, com gordura, cozida",
-      "kcal": 338
+      "kcal": 338,
+      "kj": 1416,
+      "protein": 24.2,
+      "lipids": 26,
+      "carbs": 0
     },
     {
       "id": 362,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, fraldinha, com gordura, crua",
-      "kcal": 221
+      "kcal": 221,
+      "kj": 924,
+      "protein": 17.6,
+      "lipids": 16.1,
+      "carbs": 0
     },
     {
       "id": 363,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, lagarto, cozido",
-      "kcal": 222
+      "kcal": 222,
+      "kj": 931,
+      "protein": 32.9,
+      "lipids": 9.1,
+      "carbs": 0
     },
     {
       "id": 364,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, lagarto, cru",
-      "kcal": 135
+      "kcal": 135,
+      "kj": 564,
+      "protein": 20.5,
+      "lipids": 5.2,
+      "carbs": 0
     },
     {
       "id": 365,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, língua, cozida",
-      "kcal": 315
+      "kcal": 315,
+      "kj": 1318,
+      "protein": 21.4,
+      "lipids": 24.8,
+      "carbs": 0
     },
     {
       "id": 366,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, língua, crua",
-      "kcal": 215
+      "kcal": 215,
+      "kj": 901,
+      "protein": 17.1,
+      "lipids": 15.8,
+      "carbs": 0
     },
     {
       "id": 367,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, maminha, crua",
-      "kcal": 153
+      "kcal": 153,
+      "kj": 639,
+      "protein": 20.9,
+      "lipids": 7,
+      "carbs": 0
     },
     {
       "id": 368,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, maminha, grelhada",
-      "kcal": 153
+      "kcal": 153,
+      "kj": 641,
+      "protein": 30.7,
+      "lipids": 2.4,
+      "carbs": 0
     },
     {
       "id": 369,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, miolo de alcatra, sem gordura, cru",
-      "kcal": 163
+      "kcal": 163,
+      "kj": 681,
+      "protein": 21.6,
+      "lipids": 7.8,
+      "carbs": 0
     },
     {
       "id": 370,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, miolo de alcatra, sem gordura, grelhado",
-      "kcal": 241
+      "kcal": 241,
+      "kj": 1010,
+      "protein": 31.9,
+      "lipids": 11.6,
+      "carbs": 0
     },
     {
       "id": 371,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, músculo, sem gordura, cozido",
-      "kcal": 194
+      "kcal": 194,
+      "kj": 811,
+      "protein": 31.2,
+      "lipids": 6.7,
+      "carbs": 0
     },
     {
       "id": 372,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, músculo, sem gordura, cru",
-      "kcal": 142
+      "kcal": 142,
+      "kj": 592,
+      "protein": 21.6,
+      "lipids": 5.5,
+      "carbs": 0
     },
     {
       "id": 373,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, paleta, com gordura, crua",
-      "kcal": 159
+      "kcal": 159,
+      "kj": 664,
+      "protein": 21.4,
+      "lipids": 7.5,
+      "carbs": 0
     },
     {
       "id": 374,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, paleta, sem gordura, cozida",
-      "kcal": 194
+      "kcal": 194,
+      "kj": 810,
+      "protein": 29.7,
+      "lipids": 7.4,
+      "carbs": 0
     },
     {
       "id": 375,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, paleta, sem gordura, crua",
-      "kcal": 141
+      "kcal": 141,
+      "kj": 590,
+      "protein": 21,
+      "lipids": 5.7,
+      "carbs": 0
     },
     {
       "id": 376,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, patinho, sem gordura, cru",
-      "kcal": 133
+      "kcal": 133,
+      "kj": 558,
+      "protein": 21.7,
+      "lipids": 4.5,
+      "carbs": 0
     },
     {
       "id": 377,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, patinho, sem gordura, grelhado",
-      "kcal": 219
+      "kcal": 219,
+      "kj": 917,
+      "protein": 35.9,
+      "lipids": 7.3,
+      "carbs": 0
     },
     {
       "id": 378,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, peito, sem gordura, cozido",
-      "kcal": 338
+      "kcal": 338,
+      "kj": 1416,
+      "protein": 22.2,
+      "lipids": 27,
+      "carbs": 0
     },
     {
       "id": 379,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, peito, sem gordura, cru",
-      "kcal": 259
+      "kcal": 259,
+      "kj": 1085,
+      "protein": 17.6,
+      "lipids": 20.4,
+      "carbs": 0
     },
     {
       "id": 380,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, picanha, com gordura, crua",
-      "kcal": 213
+      "kcal": 213,
+      "kj": 891,
+      "protein": 18.8,
+      "lipids": 14.7,
+      "carbs": 0
     },
     {
       "id": 381,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, picanha, com gordura, grelhada",
-      "kcal": 289
+      "kcal": 289,
+      "kj": 1208,
+      "protein": 26.4,
+      "lipids": 19.5,
+      "carbs": 0
     },
     {
       "id": 382,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, picanha, sem gordura, crua",
-      "kcal": 134
+      "kcal": 134,
+      "kj": 559,
+      "protein": 21.3,
+      "lipids": 4.7,
+      "carbs": 0
     },
     {
       "id": 383,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, picanha, sem gordura, grelhada",
-      "kcal": 238
+      "kcal": 238,
+      "kj": 998,
+      "protein": 31.9,
+      "lipids": 11.3,
+      "carbs": 0
     },
     {
       "id": 384,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, seca, cozida",
-      "kcal": 313
+      "kcal": 313,
+      "kj": 1309,
+      "protein": 26.9,
+      "lipids": 21.9,
+      "carbs": 0
     },
     {
       "id": 385,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Carne, bovina, seca, crua",
-      "kcal": 313
+      "kcal": 313,
+      "kj": 1309,
+      "protein": 19.7,
+      "lipids": 25.4,
+      "carbs": 0
     },
     {
       "id": 386,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Coxinha de frango, frita",
-      "kcal": 283
+      "kcal": 283,
+      "kj": 1184,
+      "protein": 9.6,
+      "lipids": 11.8,
+      "carbs": 34.5
     },
     {
       "id": 387,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Croquete, de carne, cru",
-      "kcal": 246
+      "kcal": 246,
+      "kj": 1028,
+      "protein": 12,
+      "lipids": 15.6,
+      "carbs": 13.9
     },
     {
       "id": 388,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Croquete, de carne, frito",
-      "kcal": 347
+      "kcal": 347,
+      "kj": 1451,
+      "protein": 16.9,
+      "lipids": 22.7,
+      "carbs": 18.1
     },
     {
       "id": 389,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Empada de frango, pré-cozida, assada",
-      "kcal": 358
+      "kcal": 358,
+      "kj": 1499,
+      "protein": 6.9,
+      "lipids": 15.6,
+      "carbs": 47.5
     },
     {
       "id": 390,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Empada, de frango, pré-cozida",
-      "kcal": 377
+      "kcal": 377,
+      "kj": 1579,
+      "protein": 7.3,
+      "lipids": 22.9,
+      "carbs": 35.5
     },
     {
       "id": 391,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, asa, com pele, crua",
-      "kcal": 213
+      "kcal": 213,
+      "kj": 892,
+      "protein": 18.1,
+      "lipids": 15.1,
+      "carbs": 0
     },
     {
       "id": 392,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, caipira, inteiro, com pele, cozido",
-      "kcal": 243
+      "kcal": 243,
+      "kj": 1016,
+      "protein": 23.9,
+      "lipids": 15.6,
+      "carbs": 0
     },
     {
       "id": 393,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, caipira, inteiro, sem pele, cozido",
-      "kcal": 196
+      "kcal": 196,
+      "kj": 819,
+      "protein": 29.6,
+      "lipids": 7.7,
+      "carbs": 0
     },
     {
       "id": 394,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, coração, cru",
-      "kcal": 222
+      "kcal": 222,
+      "kj": 927,
+      "protein": 12.6,
+      "lipids": 18.6,
+      "carbs": 0
     },
     {
       "id": 395,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, coração, grelhado",
-      "kcal": 207
+      "kcal": 207,
+      "kj": 867,
+      "protein": 22.4,
+      "lipids": 12.1,
+      "carbs": 0.6
     },
     {
       "id": 396,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, coxa, com pele, assada",
-      "kcal": 215
+      "kcal": 215,
+      "kj": 900,
+      "protein": 28.5,
+      "lipids": 10.4,
+      "carbs": 0.1
     },
     {
       "id": 397,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, coxa, com pele, crua",
-      "kcal": 161
+      "kcal": 161,
+      "kj": 676,
+      "protein": 17.1,
+      "lipids": 9.8,
+      "carbs": 0
     },
     {
       "id": 398,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, coxa, sem pele, cozida",
-      "kcal": 167
+      "kcal": 167,
+      "kj": 701,
+      "protein": 26.9,
+      "lipids": 5.8,
+      "carbs": 0
     },
     {
       "id": 399,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, coxa, sem pele, crua",
-      "kcal": 120
+      "kcal": 120,
+      "kj": 502,
+      "protein": 17.8,
+      "lipids": 4.9,
+      "carbs": 0
     },
     {
       "id": 400,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, fígado, cru",
-      "kcal": 106
+      "kcal": 106,
+      "kj": 446,
+      "protein": 17.6,
+      "lipids": 3.5,
+      "carbs": 0
     },
     {
       "id": 401,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, filé, à milanesa",
-      "kcal": 221
+      "kcal": 221,
+      "kj": 924,
+      "protein": 28.5,
+      "lipids": 7.8,
+      "carbs": 7.5
     },
     {
       "id": 402,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, inteiro, com pele, cru",
-      "kcal": 226
+      "kcal": 226,
+      "kj": 947,
+      "protein": 16.4,
+      "lipids": 17.3,
+      "carbs": 0
     },
     {
       "id": 403,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, inteiro, sem pele, assado",
-      "kcal": 187
+      "kcal": 187,
+      "kj": 784,
+      "protein": 28,
+      "lipids": 7.5,
+      "carbs": 0
     },
     {
       "id": 404,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, inteiro, sem pele, cozido",
-      "kcal": 170
+      "kcal": 170,
+      "kj": 713,
+      "protein": 25,
+      "lipids": 7.1,
+      "carbs": 0
     },
     {
       "id": 405,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, inteiro, sem pele, cru",
-      "kcal": 129
+      "kcal": 129,
+      "kj": 540,
+      "protein": 20.6,
+      "lipids": 4.6,
+      "carbs": 0
     },
     {
       "id": 406,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, peito, com pele, assado",
-      "kcal": 212
+      "kcal": 212,
+      "kj": 886,
+      "protein": 33.4,
+      "lipids": 7.6,
+      "carbs": 0
     },
     {
       "id": 407,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, peito, com pele, cru",
-      "kcal": 149
+      "kcal": 149,
+      "kj": 625,
+      "protein": 20.8,
+      "lipids": 6.7,
+      "carbs": 0
     },
     {
       "id": 408,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, peito, sem pele, cozido",
-      "kcal": 163
+      "kcal": 163,
+      "kj": 681,
+      "protein": 31.5,
+      "lipids": 3.2,
+      "carbs": 0
     },
     {
       "id": 409,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, peito, sem pele, cru",
-      "kcal": 119
+      "kcal": 119,
+      "kj": 499,
+      "protein": 21.5,
+      "lipids": 3,
+      "carbs": 0
     },
     {
       "id": 410,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, peito, sem pele, grelhado",
-      "kcal": 159
+      "kcal": 159,
+      "kj": 666,
+      "protein": 32,
+      "lipids": 2.5,
+      "carbs": 0
     },
     {
       "id": 411,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, sobrecoxa, com pele, assada",
-      "kcal": 260
+      "kcal": 260,
+      "kj": 1086,
+      "protein": 28.7,
+      "lipids": 15.2,
+      "carbs": 0
     },
     {
       "id": 412,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, sobrecoxa, com pele, crua",
-      "kcal": 255
+      "kcal": 255,
+      "kj": 1065,
+      "protein": 15.5,
+      "lipids": 20.9,
+      "carbs": 0
     },
     {
       "id": 413,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, sobrecoxa, sem pele, assada",
-      "kcal": 233
+      "kcal": 233,
+      "kj": 974,
+      "protein": 29.2,
+      "lipids": 12,
+      "carbs": 0
     },
     {
       "id": 414,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Frango, sobrecoxa, sem pele, crua",
-      "kcal": 162
+      "kcal": 162,
+      "kj": 677,
+      "protein": 17.6,
+      "lipids": 9.6,
+      "carbs": 0
     },
     {
       "id": 415,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Hambúrguer, bovino, cru",
-      "kcal": 215
+      "kcal": 215,
+      "kj": 899,
+      "protein": 13.2,
+      "lipids": 16.2,
+      "carbs": 4.2
     },
     {
       "id": 416,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Hambúrguer, bovino, frito",
-      "kcal": 258
+      "kcal": 258,
+      "kj": 1081,
+      "protein": 20,
+      "lipids": 17,
+      "carbs": 6.3
     },
     {
       "id": 417,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Hambúrguer, bovino, grelhado",
-      "kcal": 210
+      "kcal": 210,
+      "kj": 878,
+      "protein": 13.2,
+      "lipids": 12.4,
+      "carbs": 11.3
     },
     {
       "id": 418,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Lingüiça, frango, crua",
-      "kcal": 218
+      "kcal": 218,
+      "kj": 913,
+      "protein": 14.2,
+      "lipids": 17.4,
+      "carbs": 0
     },
     {
       "id": 419,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Lingüiça, frango, frita",
-      "kcal": 245
+      "kcal": 245,
+      "kj": 1027,
+      "protein": 18.3,
+      "lipids": 18.5,
+      "carbs": 0
     },
     {
       "id": 420,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Lingüiça, frango, grelhada",
-      "kcal": 244
+      "kcal": 244,
+      "kj": 1019,
+      "protein": 18.2,
+      "lipids": 18.4,
+      "carbs": 0
     },
     {
       "id": 421,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Lingüiça, porco, crua",
-      "kcal": 227
+      "kcal": 227,
+      "kj": 951,
+      "protein": 16.1,
+      "lipids": 17.6,
+      "carbs": 0
     },
     {
       "id": 422,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Lingüiça, porco, frita",
-      "kcal": 280
+      "kcal": 280,
+      "kj": 1170,
+      "protein": 20.5,
+      "lipids": 21.3,
+      "carbs": 0
     },
     {
       "id": 423,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Lingüiça, porco, grelhada",
-      "kcal": 296
+      "kcal": 296,
+      "kj": 1241,
+      "protein": 23.2,
+      "lipids": 21.9,
+      "carbs": 0
     },
     {
       "id": 424,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Mortadela",
-      "kcal": 269
+      "kcal": 269,
+      "kj": 1125,
+      "protein": 12,
+      "lipids": 21.6,
+      "carbs": 5.8
     },
     {
       "id": 425,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Peru, congelado, assado",
-      "kcal": 163
+      "kcal": 163,
+      "kj": 682,
+      "protein": 26.2,
+      "lipids": 5.7,
+      "carbs": 0
     },
     {
       "id": 426,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Peru, congelado, cru",
-      "kcal": 94
+      "kcal": 94,
+      "kj": 392,
+      "protein": 18.1,
+      "lipids": 1.8,
+      "carbs": 0
     },
     {
       "id": 427,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, bisteca, crua",
-      "kcal": 164
+      "kcal": 164,
+      "kj": 687,
+      "protein": 21.5,
+      "lipids": 8,
+      "carbs": 0
     },
     {
       "id": 428,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, bisteca, frita",
-      "kcal": 311
+      "kcal": 311,
+      "kj": 1302,
+      "protein": 33.7,
+      "lipids": 18.5,
+      "carbs": 0
     },
     {
       "id": 429,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, bisteca, grelhada",
-      "kcal": 280
+      "kcal": 280,
+      "kj": 1172,
+      "protein": 28.9,
+      "lipids": 17.4,
+      "carbs": 0
     },
     {
       "id": 430,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, costela, assada",
-      "kcal": 402
+      "kcal": 402,
+      "kj": 1683,
+      "protein": 30.2,
+      "lipids": 30.3,
+      "carbs": 0
     },
     {
       "id": 431,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, costela, crua",
-      "kcal": 256
+      "kcal": 256,
+      "kj": 1069,
+      "protein": 18,
+      "lipids": 19.8,
+      "carbs": 0
     },
     {
       "id": 432,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, lombo, assado",
-      "kcal": 210
+      "kcal": 210,
+      "kj": 880,
+      "protein": 35.7,
+      "lipids": 6.4,
+      "carbs": 0
     },
     {
       "id": 433,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, lombo, cru",
-      "kcal": 176
+      "kcal": 176,
+      "kj": 735,
+      "protein": 22.6,
+      "lipids": 8.8,
+      "carbs": 0
     },
     {
       "id": 434,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, orelha, salgada, crua",
-      "kcal": 258
+      "kcal": 258,
+      "kj": 1082,
+      "protein": 18.5,
+      "lipids": 19.9,
+      "carbs": 0
     },
     {
       "id": 435,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, pernil, assado",
-      "kcal": 262
+      "kcal": 262,
+      "kj": 1097,
+      "protein": 32.1,
+      "lipids": 13.9,
+      "carbs": 0
     },
     {
       "id": 436,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, pernil, cru",
-      "kcal": 186
+      "kcal": 186,
+      "kj": 778,
+      "protein": 20.1,
+      "lipids": 11.1,
+      "carbs": 0
     },
     {
       "id": 437,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Porco, rabo, salgado, cru",
-      "kcal": 377
+      "kcal": 377,
+      "kj": 1579,
+      "protein": 15.6,
+      "lipids": 34.5,
+      "carbs": 0
     },
     {
       "id": 438,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Presunto, com capa de gordura",
-      "kcal": 128
+      "kcal": 128,
+      "kj": 535,
+      "protein": 14.4,
+      "lipids": 6.8,
+      "carbs": 1.4
     },
     {
       "id": 439,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Presunto, sem capa de gordura",
-      "kcal": 94
+      "kcal": 94,
+      "kj": 392,
+      "protein": 14.3,
+      "lipids": 2.7,
+      "carbs": 2.1
     },
     {
       "id": 440,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Quibe, assado",
-      "kcal": 136
+      "kcal": 136,
+      "kj": 570,
+      "protein": 14.6,
+      "lipids": 2.7,
+      "carbs": 12.9
     },
     {
       "id": 441,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Quibe, cru",
-      "kcal": 109
+      "kcal": 109,
+      "kj": 458,
+      "protein": 12.4,
+      "lipids": 1.7,
+      "carbs": 10.8
     },
     {
       "id": 442,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Quibe, frito",
-      "kcal": 254
+      "kcal": 254,
+      "kj": 1062,
+      "protein": 14.9,
+      "lipids": 15.8,
+      "carbs": 12.3
     },
     {
       "id": 443,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Salame",
-      "kcal": 398
+      "kcal": 398,
+      "kj": 1665,
+      "protein": 25.8,
+      "lipids": 30.6,
+      "carbs": 2.9
     },
     {
       "id": 444,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Toucinho, cru",
-      "kcal": 593
+      "kcal": 593,
+      "kj": 2479,
+      "protein": 11.5,
+      "lipids": 60.3,
+      "carbs": 0
     },
     {
       "id": 445,
-      "category": "Número do",
+      "category": "Carnes e derivados",
       "name": "Toucinho, frito",
-      "kcal": 697
+      "kcal": 697,
+      "kj": 2914,
+      "protein": 27.3,
+      "lipids": 64.3,
+      "carbs": 0
     },
     {
       "id": 446,
       "category": "Leite e derivados",
       "name": "Bebida láctea, pêssego",
-      "kcal": 55
+      "kcal": 55,
+      "kj": 231,
+      "protein": 2.1,
+      "lipids": 1.9,
+      "carbs": 7.6
     },
     {
       "id": 447,
       "category": "Leite e derivados",
       "name": "Creme de Leite",
-      "kcal": 221
+      "kcal": 221,
+      "kj": 927,
+      "protein": 1.5,
+      "lipids": 22.5,
+      "carbs": 4.5
     },
     {
       "id": 448,
       "category": "Leite e derivados",
       "name": "Iogurte, natural",
-      "kcal": 51
+      "kcal": 51,
+      "kj": 215,
+      "protein": 4.1,
+      "lipids": 3,
+      "carbs": 1.9
     },
     {
       "id": 449,
       "category": "Leite e derivados",
       "name": "Iogurte, natural, desnatado",
-      "kcal": 41
+      "kcal": 41,
+      "kj": 174,
+      "protein": 3.8,
+      "lipids": 0.3,
+      "carbs": 5.8
+    },
+    {
+      "id": 450,
+      "category": "Leite e derivados",
+      "name": "Iogurte, sabor abacaxi",
+      "kcal": null,
+      "kj": null,
+      "protein": null,
+      "lipids": null,
+      "carbs": null,
+      "kcalRaw": "*"
     },
     {
       "id": 451,
       "category": "Leite e derivados",
       "name": "Iogurte, sabor morango",
-      "kcal": 70
+      "kcal": 70,
+      "kj": 291,
+      "protein": 2.7,
+      "lipids": 2.3,
+      "carbs": 9.7
     },
     {
       "id": 452,
       "category": "Leite e derivados",
       "name": "Iogurte, sabor pêssego",
-      "kcal": 68
+      "kcal": 68,
+      "kj": 284,
+      "protein": 2.5,
+      "lipids": 2.3,
+      "carbs": 9.4
     },
     {
       "id": 453,
       "category": "Leite e derivados",
       "name": "Leite, condensado",
-      "kcal": 313
+      "kcal": 313,
+      "kj": 1308,
+      "protein": 7.7,
+      "lipids": 6.7,
+      "carbs": 57
     },
     {
       "id": 454,
       "category": "Leite e derivados",
       "name": "Leite, de cabra",
-      "kcal": 66
+      "kcal": 66,
+      "kj": 278,
+      "protein": 3.1,
+      "lipids": 3.8,
+      "carbs": 5.2
     },
     {
       "id": 455,
       "category": "Leite e derivados",
       "name": "Leite, de vaca, achocolatado",
-      "kcal": 83
+      "kcal": 83,
+      "kj": 347,
+      "protein": 2.1,
+      "lipids": 2.2,
+      "carbs": 14.2
     },
     {
       "id": 456,
       "category": "Leite e derivados",
       "name": "Leite, de vaca, desnatado, pó",
-      "kcal": 362
+      "kcal": 362,
+      "kj": 1513,
+      "protein": 34.7,
+      "lipids": 0.9,
+      "carbs": 53
+    },
+    {
+      "id": 457,
+      "category": "Leite e derivados",
+      "name": "Leite, de vaca, desnatado, UHT",
+      "kcal": null,
+      "kj": null,
+      "protein": null,
+      "lipids": null,
+      "carbs": null,
+      "kcalRaw": "*"
+    },
+    {
+      "id": 458,
+      "category": "Leite e derivados",
+      "name": "Leite, de vaca, integral",
+      "kcal": null,
+      "kj": null,
+      "protein": null,
+      "lipids": null,
+      "carbs": null,
+      "kcalRaw": "*"
     },
     {
       "id": 459,
       "category": "Leite e derivados",
       "name": "Leite, de vaca, integral, pó",
-      "kcal": 497
+      "kcal": 497,
+      "kj": 2078,
+      "protein": 25.4,
+      "lipids": 26.9,
+      "carbs": 39.2
     },
     {
       "id": 460,
       "category": "Leite e derivados",
       "name": "Leite, fermentado",
-      "kcal": 70
+      "kcal": 70,
+      "kj": 291,
+      "protein": 1.9,
+      "lipids": 0.1,
+      "carbs": 15.7
     },
     {
       "id": 461,
       "category": "Leite e derivados",
       "name": "Queijo, minas, frescal",
-      "kcal": 264
+      "kcal": 264,
+      "kj": 1106,
+      "protein": 17.4,
+      "lipids": 20.2,
+      "carbs": 3.2
     },
     {
       "id": 462,
       "category": "Leite e derivados",
       "name": "Queijo, minas, meia cura",
-      "kcal": 321
+      "kcal": 321,
+      "kj": 1342,
+      "protein": 21.2,
+      "lipids": 24.6,
+      "carbs": 3.6
     },
     {
       "id": 463,
       "category": "Leite e derivados",
       "name": "Queijo, mozarela",
-      "kcal": 330
+      "kcal": 330,
+      "kj": 1380,
+      "protein": 22.6,
+      "lipids": 25.2,
+      "carbs": 3
     },
     {
       "id": 464,
       "category": "Leite e derivados",
       "name": "Queijo, parmesão",
-      "kcal": 453
+      "kcal": 453,
+      "kj": 1895,
+      "protein": 35.6,
+      "lipids": 33.5,
+      "carbs": 1.7
     },
     {
       "id": 465,
       "category": "Leite e derivados",
       "name": "Queijo, pasteurizado",
-      "kcal": 303
+      "kcal": 303,
+      "kj": 1268,
+      "protein": 9.4,
+      "lipids": 27.4,
+      "carbs": 5.7
     },
     {
       "id": 466,
-      "category": "Número do",
+      "category": "Leite e derivados",
       "name": "Queijo, petit suisse, morango",
-      "kcal": 121
+      "kcal": 121,
+      "kj": 507,
+      "protein": 5.8,
+      "lipids": 2.8,
+      "carbs": 18.5
     },
     {
       "id": 467,
-      "category": "Número do",
+      "category": "Leite e derivados",
       "name": "Queijo, prato",
-      "kcal": 360
+      "kcal": 360,
+      "kj": 1506,
+      "protein": 22.7,
+      "lipids": 29.1,
+      "carbs": 1.9
     },
     {
       "id": 468,
-      "category": "Número do",
+      "category": "Leite e derivados",
       "name": "Queijo, requeijão, cremoso",
-      "kcal": 257
+      "kcal": 257,
+      "kj": 1074,
+      "protein": 9.6,
+      "lipids": 23.4,
+      "carbs": 2.4
     },
     {
       "id": 469,
-      "category": "Número do",
+      "category": "Leite e derivados",
       "name": "Queijo, ricota",
-      "kcal": 140
+      "kcal": 140,
+      "kj": 585,
+      "protein": 12.6,
+      "lipids": 8.1,
+      "carbs": 3.8
     },
     {
       "id": 470,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Bebida isotônica, sabores variados",
-      "kcal": 26
+      "kcal": 26,
+      "kj": 107,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 6.4
     },
     {
       "id": 471,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Café, infusão 10%",
-      "kcal": 9
+      "kcal": 9,
+      "kj": 38,
+      "protein": 0.7,
+      "lipids": 0.1,
+      "carbs": 1.5
     },
     {
       "id": 472,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
-      "name": "Cana, aguardente 1",
-      "kcal": 216
+      "name": "Cana, aguardente",
+      "kcal": 216,
+      "kj": 902,
+      "protein": null,
+      "lipids": null,
+      "carbs": null,
+      "originalName": "Cana, aguardente 1",
+      "nameNotes": ["Nota de rodapé \"1\" removida do final do nome."]
     },
     {
       "id": 473,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Cana, caldo de",
-      "kcal": 65
+      "kcal": 65,
+      "kj": 273,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 18.2
     },
     {
       "id": 474,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
-      "name": "Cerveja, pilsen 2",
-      "kcal": 41
+      "name": "Cerveja, pilsen",
+      "kcal": 41,
+      "kj": 170,
+      "protein": 0.6,
+      "lipids": 0,
+      "carbs": 3.3,
+      "originalName": "Cerveja, pilsen 2",
+      "nameNotes": ["Nota de rodapé \"2\" removida do final do nome."]
     },
     {
       "id": 475,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Chá, erva-doce, infusão 5%",
-      "kcal": 1
+      "kcal": 1,
+      "kj": 6,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 0.4
     },
     {
       "id": 476,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Chá, mate, infusão 5%",
-      "kcal": 3
+      "kcal": 3,
+      "kj": 11,
+      "protein": 0,
+      "lipids": 0.1,
+      "carbs": 0.6
     },
     {
       "id": 477,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Chá, preto, infusão 5%",
-      "kcal": 2
+      "kcal": 2,
+      "kj": 9,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 0.6
     },
     {
       "id": 478,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Coco, água de",
-      "kcal": 22
+      "kcal": 22,
+      "kj": 90,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 5.3
     },
     {
       "id": 479,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Refrigerante, tipo água tônica",
-      "kcal": 31
+      "kcal": 31,
+      "kj": 129,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 8
     },
     {
       "id": 480,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Refrigerante, tipo cola",
-      "kcal": 34
+      "kcal": 34,
+      "kj": 140,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 8.7
     },
     {
       "id": 481,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Refrigerante, tipo guaraná",
-      "kcal": 39
+      "kcal": 39,
+      "kj": 162,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 10
     },
     {
       "id": 482,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Refrigerante, tipo laranja",
-      "kcal": 46
+      "kcal": 46,
+      "kj": 191,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 11.8
     },
     {
       "id": 483,
       "category": "Bebidas (alcoólicas e não alcoólicas)",
       "name": "Refrigerante, tipo limão",
-      "kcal": 40
+      "kcal": 40,
+      "kj": 166,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 10.3
     },
     {
       "id": 484,
       "category": "Ovos e derivados",
       "name": "Omelete, de queijo",
-      "kcal": 268
+      "kcal": 268,
+      "kj": 1121,
+      "protein": 15.6,
+      "lipids": 22,
+      "carbs": 0.4
     },
     {
       "id": 485,
       "category": "Ovos e derivados",
       "name": "Ovo, de codorna, inteiro, cru",
-      "kcal": 177
+      "kcal": 177,
+      "kj": 740,
+      "protein": 13.7,
+      "lipids": 12.7,
+      "carbs": 0.8
     },
     {
       "id": 486,
       "category": "Ovos e derivados",
       "name": "Ovo, de galinha, clara, cozida/10minutos",
-      "kcal": 59
+      "kcal": 59,
+      "kj": 249,
+      "protein": 13.4,
+      "lipids": 0.1,
+      "carbs": 0
     },
     {
       "id": 487,
       "category": "Ovos e derivados",
       "name": "Ovo, de galinha, gema, cozida/10minutos",
-      "kcal": 353
+      "kcal": 353,
+      "kj": 1476,
+      "protein": 15.9,
+      "lipids": 30.8,
+      "carbs": 1.6
     },
     {
       "id": 488,
       "category": "Ovos e derivados",
       "name": "Ovo, de galinha, inteiro, cozido/10minutos",
-      "kcal": 146
+      "kcal": 146,
+      "kj": 610,
+      "protein": 13.3,
+      "lipids": 9.5,
+      "carbs": 0.6
     },
     {
       "id": 489,
       "category": "Ovos e derivados",
       "name": "Ovo, de galinha, inteiro, cru",
-      "kcal": 143
+      "kcal": 143,
+      "kj": 599,
+      "protein": 13,
+      "lipids": 8.9,
+      "carbs": 1.6
     },
     {
       "id": 490,
       "category": "Ovos e derivados",
       "name": "Ovo, de galinha, inteiro, frito",
-      "kcal": 240
+      "kcal": 240,
+      "kj": 1005,
+      "protein": 15.6,
+      "lipids": 18.6,
+      "carbs": 1.2
     },
     {
       "id": 491,
       "category": "Produtos açucarados",
       "name": "Achocolatado, pó",
-      "kcal": 401
+      "kcal": 401,
+      "kj": 1678,
+      "protein": 4.2,
+      "lipids": 2.2,
+      "carbs": 91.2
     },
     {
       "id": 492,
       "category": "Produtos açucarados",
       "name": "Açúcar, cristal",
-      "kcal": 387
+      "kcal": 387,
+      "kj": 1619,
+      "protein": 0.3,
+      "lipids": 0,
+      "carbs": 99.6
     },
     {
       "id": 493,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Açúcar, mascavo",
-      "kcal": 369
+      "kcal": 369,
+      "kj": 1542,
+      "protein": 0.8,
+      "lipids": 0.1,
+      "carbs": 94.5
     },
     {
       "id": 494,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Açúcar, refinado",
-      "kcal": 387
+      "kcal": 387,
+      "kj": 1617,
+      "protein": 0.3,
+      "lipids": 0,
+      "carbs": 99.5
     },
     {
       "id": 495,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Chocolate, ao leite",
-      "kcal": 540
+      "kcal": 540,
+      "kj": 2258,
+      "protein": 7.2,
+      "lipids": 30.3,
+      "carbs": 59.6
     },
     {
       "id": 496,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Chocolate, ao leite, com castanha do Pará",
-      "kcal": 559
+      "kcal": 559,
+      "kj": 2338,
+      "protein": 7.4,
+      "lipids": 34.2,
+      "carbs": 55.4
     },
     {
       "id": 497,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Chocolate, ao leite, dietético",
-      "kcal": 557
+      "kcal": 557,
+      "kj": 2330,
+      "protein": 6.9,
+      "lipids": 33.8,
+      "carbs": 56.3
     },
     {
       "id": 498,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Chocolate, meio amargo",
-      "kcal": 475
+      "kcal": 475,
+      "kj": 1987,
+      "protein": 4.9,
+      "lipids": 29.9,
+      "carbs": 62.4
     },
     {
       "id": 499,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Cocada branca",
-      "kcal": 449
+      "kcal": 449,
+      "kj": 1878,
+      "protein": 1.1,
+      "lipids": 13.6,
+      "carbs": 81.4
     },
     {
       "id": 500,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Doce, de abóbora, cremoso",
-      "kcal": 199
+      "kcal": 199,
+      "kj": 832,
+      "protein": 0.9,
+      "lipids": 0.2,
+      "carbs": 54.6
     },
     {
       "id": 501,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Doce, de leite, cremoso",
-      "kcal": 306
+      "kcal": 306,
+      "kj": 1282,
+      "protein": 5.5,
+      "lipids": 6,
+      "carbs": 59.5
     },
     {
       "id": 502,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Geléia, mocotó, natural",
-      "kcal": 106
+      "kcal": 106,
+      "kj": 444,
+      "protein": 2.1,
+      "lipids": 0.1,
+      "carbs": 24.2
     },
     {
       "id": 503,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Glicose de milho",
-      "kcal": 292
+      "kcal": 292,
+      "kj": 1222,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 79.4
     },
     {
       "id": 504,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Maria mole",
-      "kcal": 301
+      "kcal": 301,
+      "kj": 1260,
+      "protein": 3.8,
+      "lipids": 0.2,
+      "carbs": 73.6
     },
     {
       "id": 505,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Maria mole, coco queimado",
-      "kcal": 307
+      "kcal": 307,
+      "kj": 1283,
+      "protein": 3.9,
+      "lipids": 0.1,
+      "carbs": 75.1
     },
     {
       "id": 506,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Marmelada",
-      "kcal": 257
+      "kcal": 257,
+      "kj": 1076,
+      "protein": 0.4,
+      "lipids": 0.1,
+      "carbs": 70.8
     },
     {
       "id": 507,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Mel, de abelha",
-      "kcal": 309
+      "kcal": 309,
+      "kj": 1294,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 84
     },
     {
       "id": 508,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Melado",
-      "kcal": 297
+      "kcal": 297,
+      "kj": 1241,
+      "protein": 0,
+      "lipids": 0,
+      "carbs": 76.6
     },
     {
       "id": 509,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Quindim",
-      "kcal": 411
+      "kcal": 411,
+      "kj": 1721,
+      "protein": 4.7,
+      "lipids": 24.4,
+      "carbs": 46.3
     },
     {
       "id": 510,
-      "category": "Número do",
+      "category": "Produtos açucarados",
       "name": "Rapadura",
-      "kcal": 352
+      "kcal": 352,
+      "kj": 1473,
+      "protein": 1,
+      "lipids": 0.1,
+      "carbs": 90.8
     },
     {
       "id": 511,
       "category": "Miscelâneas",
       "name": "Café, pó, torrado",
-      "kcal": 419
+      "kcal": 419,
+      "kj": 1752,
+      "protein": 14.7,
+      "lipids": 11.9,
+      "carbs": 65.8
     },
     {
       "id": 512,
       "category": "Miscelâneas",
       "name": "Capuccino, pó",
-      "kcal": 417
+      "kcal": 417,
+      "kj": 1746,
+      "protein": 11.3,
+      "lipids": 8.6,
+      "carbs": 73.6
     },
     {
       "id": 513,
       "category": "Miscelâneas",
       "name": "Fermento em pó, químico",
-      "kcal": 90
+      "kcal": 90,
+      "kj": 375,
+      "protein": 0.5,
+      "lipids": 0.1,
+      "carbs": 43.9
     },
     {
       "id": 514,
       "category": "Miscelâneas",
       "name": "Fermento, biológico, levedura, tablete",
-      "kcal": 90
+      "kcal": 90,
+      "kj": 376,
+      "protein": 17,
+      "lipids": 1.5,
+      "carbs": 7.7
     },
     {
       "id": 515,
       "category": "Miscelâneas",
       "name": "Gelatina, sabores variados, pó",
-      "kcal": 380
+      "kcal": 380,
+      "kj": 1591,
+      "protein": 8.9,
+      "lipids": 0,
+      "carbs": 89.2
+    },
+    {
+      "id": 516,
+      "category": "Miscelâneas",
+      "name": "Sal, dietético",
+      "kcal": null,
+      "kj": null,
+      "protein": null,
+      "lipids": null,
+      "carbs": null,
+      "kcalRaw": "NA"
+    },
+    {
+      "id": 517,
+      "category": "Miscelâneas",
+      "name": "Sal, grosso",
+      "kcal": null,
+      "kj": null,
+      "protein": null,
+      "lipids": null,
+      "carbs": null,
+      "kcalRaw": "NA"
     },
     {
       "id": 518,
       "category": "Miscelâneas",
       "name": "Shoyu",
-      "kcal": 61
+      "kcal": 61,
+      "kj": 255,
+      "protein": 3.3,
+      "lipids": 0.3,
+      "carbs": 11.6
     },
     {
       "id": 519,
       "category": "Miscelâneas",
       "name": "Tempero a base de sal",
-      "kcal": 21
+      "kcal": 21,
+      "kj": 89,
+      "protein": 2.7,
+      "lipids": 0.3,
+      "carbs": 2.1
     },
     {
       "id": 520,
       "category": "Outros alimentos industrializados",
       "name": "Azeitona, preta, conserva",
-      "kcal": 194
+      "kcal": 194,
+      "kj": 812,
+      "protein": 1.2,
+      "lipids": 20.3,
+      "carbs": 5.5
     },
     {
       "id": 521,
-      "category": "Número do",
+      "category": "Outros alimentos industrializados",
       "name": "Azeitona, verde, conserva",
-      "kcal": 137
+      "kcal": 137,
+      "kj": 573,
+      "protein": 0.9,
+      "lipids": 14.2,
+      "carbs": 4.1
     },
     {
       "id": 522,
-      "category": "Número do",
+      "category": "Outros alimentos industrializados",
       "name": "Chantilly, spray, com gordura vegetal",
-      "kcal": 315
+      "kcal": 315,
+      "kj": 1318,
+      "protein": 0.5,
+      "lipids": 27.3,
+      "carbs": 16.9
     },
     {
       "id": 523,
-      "category": "Número do",
+      "category": "Outros alimentos industrializados",
       "name": "Leite, de coco",
-      "kcal": 166
+      "kcal": 166,
+      "kj": 695,
+      "protein": 1,
+      "lipids": 18.4,
+      "carbs": 2.2
     },
     {
       "id": 524,
-      "category": "Número do",
+      "category": "Outros alimentos industrializados",
       "name": "Maionese, tradicional com ovos",
-      "kcal": 302
+      "kcal": 302,
+      "kj": 1264,
+      "protein": 0.6,
+      "lipids": 30.5,
+      "carbs": 7.9
     },
     {
       "id": 525,
       "category": "Alimentos preparados",
       "name": "Acarajé",
-      "kcal": 289
+      "kcal": 289,
+      "kj": 1210,
+      "protein": 8.3,
+      "lipids": 19.9,
+      "carbs": 19.1
     },
     {
       "id": 526,
       "category": "Alimentos preparados",
       "name": "Arroz carreteiro",
-      "kcal": 154
+      "kcal": 154,
+      "kj": 643,
+      "protein": 10.8,
+      "lipids": 7.1,
+      "carbs": 11.6
     },
     {
       "id": 527,
       "category": "Alimentos preparados",
       "name": "Baião de dois, arroz e feijão-de-corda",
-      "kcal": 136
+      "kcal": 136,
+      "kj": 568,
+      "protein": 6.2,
+      "lipids": 3.2,
+      "carbs": 20.4
     },
     {
       "id": 528,
       "category": "Alimentos preparados",
       "name": "Barreado",
-      "kcal": 165
+      "kcal": 165,
+      "kj": 690,
+      "protein": 18.3,
+      "lipids": 9.5,
+      "carbs": 0.2
     },
     {
       "id": 529,
       "category": "Alimentos preparados",
       "name": "Bife à cavalo, com contra filé",
-      "kcal": 291
+      "kcal": 291,
+      "kj": 1219,
+      "protein": 23.7,
+      "lipids": 21.1,
+      "carbs": 0
     },
     {
       "id": 530,
       "category": "Alimentos preparados",
       "name": "Bolinho de arroz",
-      "kcal": 274
+      "kcal": 274,
+      "kj": 1144,
+      "protein": 8,
+      "lipids": 8.3,
+      "carbs": 41.7
     },
     {
       "id": 531,
       "category": "Alimentos preparados",
       "name": "Camarão à baiana",
-      "kcal": 101
+      "kcal": 101,
+      "kj": 422,
+      "protein": 7.9,
+      "lipids": 6,
+      "carbs": 3.2
     },
     {
       "id": 532,
       "category": "Alimentos preparados",
       "name": "Charuto, de repolho",
-      "kcal": 78
+      "kcal": 78,
+      "kj": 327,
+      "protein": 6.8,
+      "lipids": 1.1,
+      "carbs": 10.1
     },
     {
       "id": 533,
       "category": "Alimentos preparados",
       "name": "Cuscuz, de milho, cozido com sal",
-      "kcal": 113
+      "kcal": 113,
+      "kj": 475,
+      "protein": 2.2,
+      "lipids": 0.7,
+      "carbs": 25.3
     },
     {
       "id": 534,
       "category": "Alimentos preparados",
       "name": "Cuscuz, paulista",
-      "kcal": 142
+      "kcal": 142,
+      "kj": 595,
+      "protein": 2.6,
+      "lipids": 4.6,
+      "carbs": 22.5
     },
     {
       "id": 535,
       "category": "Alimentos preparados",
       "name": "Cuxá, molho",
-      "kcal": 80
+      "kcal": 80,
+      "kj": 335,
+      "protein": 5.6,
+      "lipids": 3.6,
+      "carbs": 5.7
     },
     {
       "id": 536,
       "category": "Alimentos preparados",
       "name": "Dobradinha",
-      "kcal": 125
+      "kcal": 125,
+      "kj": 521,
+      "protein": 19.8,
+      "lipids": 4.4,
+      "carbs": 0
     },
     {
       "id": 537,
       "category": "Alimentos preparados",
       "name": "Estrogonofe de carne",
-      "kcal": 173
+      "kcal": 173,
+      "kj": 724,
+      "protein": 15,
+      "lipids": 10.8,
+      "carbs": 3
     },
     {
       "id": 538,
       "category": "Alimentos preparados",
       "name": "Estrogonofe de frango",
-      "kcal": 157
+      "kcal": 157,
+      "kj": 656,
+      "protein": 17.6,
+      "lipids": 8,
+      "carbs": 2.6
     },
     {
       "id": 539,
       "category": "Alimentos preparados",
       "name": "Feijão tropeiro mineiro",
-      "kcal": 152
+      "kcal": 152,
+      "kj": 634,
+      "protein": 10.2,
+      "lipids": 6.8,
+      "carbs": 19.6
     },
     {
       "id": 540,
       "category": "Alimentos preparados",
-      "name": "L",
-      "kcal": 117
+      "name": "Feijoada",
+      "kcal": 117,
+      "kj": 489,
+      "protein": 8.7,
+      "lipids": 6.5,
+      "carbs": 11.6,
+      "originalName": "L",
+      "nameNotes": [
+        "Planilha oficial traz \"L\" no lugar do nome; PDF oficial confirma \"Feijoada\"."
+      ]
     },
     {
       "id": 541,
       "category": "Alimentos preparados",
       "name": "Frango, com açafrão",
-      "kcal": 113
+      "kcal": 113,
+      "kj": 472,
+      "protein": 9.7,
+      "lipids": 6.2,
+      "carbs": 4.1
     },
     {
       "id": 542,
       "category": "Alimentos preparados",
       "name": "Macarrão, molho bolognesa",
-      "kcal": 120
+      "kcal": 120,
+      "kj": 500,
+      "protein": 4.9,
+      "lipids": 0.9,
+      "carbs": 22.5
     },
     {
       "id": 543,
       "category": "Alimentos preparados",
       "name": "Maniçoba",
-      "kcal": 134
+      "kcal": 134,
+      "kj": 562,
+      "protein": 10,
+      "lipids": 8.7,
+      "carbs": 3.4
     },
     {
       "id": 544,
       "category": "Alimentos preparados",
       "name": "Quibebe",
-      "kcal": 86
+      "kcal": 86,
+      "kj": 361,
+      "protein": 8.6,
+      "lipids": 2.7,
+      "carbs": 6.6
     },
     {
       "id": 545,
       "category": "Alimentos preparados",
       "name": "Salada, de legumes, com maionese",
-      "kcal": 96
+      "kcal": 96,
+      "kj": 402,
+      "protein": 1.1,
+      "lipids": 7,
+      "carbs": 8.9
     },
     {
       "id": 546,
       "category": "Alimentos preparados",
       "name": "Salada, de legumes, cozida no vapor",
-      "kcal": 35
+      "kcal": 35,
+      "kj": 148,
+      "protein": 2,
+      "lipids": 0.3,
+      "carbs": 7.1
     },
     {
       "id": 547,
       "category": "Alimentos preparados",
       "name": "Salpicão, de frango",
-      "kcal": 148
+      "kcal": 148,
+      "kj": 619,
+      "protein": 13.9,
+      "lipids": 7.8,
+      "carbs": 4.6
     },
     {
       "id": 548,
       "category": "Alimentos preparados",
       "name": "Sarapatel",
-      "kcal": 123
+      "kcal": 123,
+      "kj": 515,
+      "protein": 18.5,
+      "lipids": 4.4,
+      "carbs": 1.1
     },
     {
       "id": 549,
       "category": "Alimentos preparados",
       "name": "Tabule",
-      "kcal": 57
+      "kcal": 57,
+      "kj": 240,
+      "protein": 2,
+      "lipids": 1.2,
+      "carbs": 10.6
     },
     {
       "id": 550,
-      "category": "Número do",
+      "category": "Alimentos preparados",
       "name": "Tacacá",
-      "kcal": 47
+      "kcal": 47,
+      "kj": 196,
+      "protein": 7,
+      "lipids": 0.4,
+      "carbs": 3.4
     },
     {
       "id": 551,
-      "category": "Número do",
+      "category": "Alimentos preparados",
       "name": "Tapioca, com manteiga",
-      "kcal": 348
+      "kcal": 348,
+      "kj": 1455,
+      "protein": 0.1,
+      "lipids": 10.9,
+      "carbs": 63.6
     },
     {
       "id": 552,
-      "category": "Número do",
+      "category": "Alimentos preparados",
       "name": "Tucupi, com pimenta-de-cheiro",
-      "kcal": 27
+      "kcal": 27,
+      "kj": 114,
+      "protein": 2.1,
+      "lipids": 0.3,
+      "carbs": 4.7
     },
     {
       "id": 553,
-      "category": "Número do",
+      "category": "Alimentos preparados",
       "name": "Vaca atolada",
-      "kcal": 145
+      "kcal": 145,
+      "kj": 606,
+      "protein": 5.1,
+      "lipids": 9.3,
+      "carbs": 10.1
     },
     {
       "id": 554,
-      "category": "Número do",
+      "category": "Alimentos preparados",
       "name": "Vatapá",
-      "kcal": 255
+      "kcal": 255,
+      "kj": 1066,
+      "protein": 6,
+      "lipids": 23.2,
+      "carbs": 9.7
     },
     {
       "id": 555,
-      "category": "Número do",
+      "category": "Alimentos preparados",
       "name": "Virado à paulista",
-      "kcal": 307
+      "kcal": 307,
+      "kj": 1284,
+      "protein": 10.2,
+      "lipids": 25.6,
+      "carbs": 14.1
     },
     {
       "id": 556,
-      "category": "Número do",
+      "category": "Alimentos preparados",
       "name": "Yakisoba",
-      "kcal": 113
+      "kcal": 113,
+      "kj": 472,
+      "protein": 7.5,
+      "lipids": 2.6,
+      "carbs": 18.3
     },
     {
       "id": 557,
       "category": "Leguminosas e derivados",
       "name": "Amendoim, grão, cru",
-      "kcal": 544
+      "kcal": 544,
+      "kj": 2276,
+      "protein": 27.2,
+      "lipids": 43.9,
+      "carbs": 20.3
     },
     {
       "id": 558,
       "category": "Leguminosas e derivados",
       "name": "Amendoim, torrado, salgado",
-      "kcal": 606
+      "kcal": 606,
+      "kj": 2535,
+      "protein": 22.5,
+      "lipids": 54,
+      "carbs": 18.7
     },
     {
       "id": 559,
       "category": "Leguminosas e derivados",
       "name": "Ervilha, em vagem",
-      "kcal": 88
+      "kcal": 88,
+      "kj": 367,
+      "protein": 7.5,
+      "lipids": 0.5,
+      "carbs": 14.2
     },
     {
       "id": 560,
       "category": "Leguminosas e derivados",
       "name": "Ervilha, enlatada, drenada",
-      "kcal": 74
+      "kcal": 74,
+      "kj": 309,
+      "protein": 4.6,
+      "lipids": 0.4,
+      "carbs": 13.4
     },
     {
       "id": 561,
       "category": "Leguminosas e derivados",
       "name": "Feijão, carioca, cozido",
-      "kcal": 76
+      "kcal": 76,
+      "kj": 320,
+      "protein": 4.8,
+      "lipids": 0.5,
+      "carbs": 13.6
     },
     {
       "id": 562,
       "category": "Leguminosas e derivados",
       "name": "Feijão, carioca, cru",
-      "kcal": 329
+      "kcal": 329,
+      "kj": 1377,
+      "protein": 20,
+      "lipids": 1.3,
+      "carbs": 61.2
     },
     {
       "id": 563,
       "category": "Leguminosas e derivados",
       "name": "Feijão, fradinho, cozido",
-      "kcal": 78
+      "kcal": 78,
+      "kj": 326,
+      "protein": 5.1,
+      "lipids": 0.6,
+      "carbs": 13.5
     },
     {
       "id": 564,
       "category": "Leguminosas e derivados",
       "name": "Feijão, fradinho, cru",
-      "kcal": 339
+      "kcal": 339,
+      "kj": 1419,
+      "protein": 20.2,
+      "lipids": 2.4,
+      "carbs": 61.2
     },
     {
       "id": 565,
       "category": "Leguminosas e derivados",
       "name": "Feijão, jalo, cozido",
-      "kcal": 93
+      "kcal": 93,
+      "kj": 388,
+      "protein": 6.1,
+      "lipids": 0.5,
+      "carbs": 16.5
     },
     {
       "id": 566,
       "category": "Leguminosas e derivados",
       "name": "Feijão, jalo, cru",
-      "kcal": 328
+      "kcal": 328,
+      "kj": 1372,
+      "protein": 20.1,
+      "lipids": 0.9,
+      "carbs": 61.5
     },
     {
       "id": 567,
       "category": "Leguminosas e derivados",
       "name": "Feijão, preto, cozido",
-      "kcal": 77
+      "kcal": 77,
+      "kj": 322,
+      "protein": 4.5,
+      "lipids": 0.5,
+      "carbs": 14
     },
     {
       "id": 568,
       "category": "Leguminosas e derivados",
       "name": "Feijão, preto, cru",
-      "kcal": 324
+      "kcal": 324,
+      "kj": 1354,
+      "protein": 21.3,
+      "lipids": 1.2,
+      "carbs": 58.8
     },
     {
       "id": 569,
       "category": "Leguminosas e derivados",
       "name": "Feijão, rajado, cozido",
-      "kcal": 85
+      "kcal": 85,
+      "kj": 354,
+      "protein": 5.5,
+      "lipids": 0.4,
+      "carbs": 15.3
     },
     {
       "id": 570,
       "category": "Leguminosas e derivados",
       "name": "Feijão, rajado, cru",
-      "kcal": 326
+      "kcal": 326,
+      "kj": 1363,
+      "protein": 17.3,
+      "lipids": 1.2,
+      "carbs": 62.9
     },
     {
       "id": 571,
       "category": "Leguminosas e derivados",
       "name": "Feijão, rosinha, cozido",
-      "kcal": 68
+      "kcal": 68,
+      "kj": 284,
+      "protein": 4.5,
+      "lipids": 0.5,
+      "carbs": 11.8
     },
     {
       "id": 572,
       "category": "Leguminosas e derivados",
       "name": "Feijão, rosinha, cru",
-      "kcal": 337
+      "kcal": 337,
+      "kj": 1410,
+      "protein": 20.9,
+      "lipids": 1.3,
+      "carbs": 62.2
     },
     {
       "id": 573,
       "category": "Leguminosas e derivados",
       "name": "Feijão, roxo, cozido",
-      "kcal": 77
+      "kcal": 77,
+      "kj": 322,
+      "protein": 5.7,
+      "lipids": 0.5,
+      "carbs": 12.9
     },
     {
       "id": 574,
       "category": "Leguminosas e derivados",
       "name": "Feijão, roxo, cru",
-      "kcal": 331
+      "kcal": 331,
+      "kj": 1387,
+      "protein": 22.2,
+      "lipids": 1.2,
+      "carbs": 60
     },
     {
       "id": 575,
       "category": "Leguminosas e derivados",
       "name": "Grão-de-bico, cru",
-      "kcal": 355
+      "kcal": 355,
+      "kj": 1484,
+      "protein": 21.2,
+      "lipids": 5.4,
+      "carbs": 57.9
     },
     {
       "id": 576,
       "category": "Leguminosas e derivados",
       "name": "Guandu, cru",
-      "kcal": 344
+      "kcal": 344,
+      "kj": 1440,
+      "protein": 19,
+      "lipids": 2.1,
+      "carbs": 64
     },
     {
       "id": 577,
       "category": "Leguminosas e derivados",
       "name": "Lentilha, cozida",
-      "kcal": 93
+      "kcal": 93,
+      "kj": 388,
+      "protein": 6.3,
+      "lipids": 0.5,
+      "carbs": 16.3
     },
     {
       "id": 578,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Lentilha, crua",
-      "kcal": 339
+      "kcal": 339,
+      "kj": 1419,
+      "protein": 23.2,
+      "lipids": 0.8,
+      "carbs": 62
     },
     {
       "id": 579,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Paçoca, amendoim",
-      "kcal": 487
+      "kcal": 487,
+      "kj": 2037,
+      "protein": 16,
+      "lipids": 26.1,
+      "carbs": 52.4
     },
     {
       "id": 580,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Pé-de-moleque, amendoim",
-      "kcal": 503
+      "kcal": 503,
+      "kj": 2105,
+      "protein": 13.2,
+      "lipids": 28,
+      "carbs": 54.7
     },
     {
       "id": 581,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Soja, farinha",
-      "kcal": 404
+      "kcal": 404,
+      "kj": 1690,
+      "protein": 36,
+      "lipids": 14.6,
+      "carbs": 38.4
     },
     {
       "id": 582,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Soja, extrato solúvel, natural, fluido",
-      "kcal": 39
+      "kcal": 39,
+      "kj": 164,
+      "protein": 2.4,
+      "lipids": 1.6,
+      "carbs": 4.3
     },
     {
       "id": 583,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Soja, extrato solúvel, pó",
-      "kcal": 459
+      "kcal": 459,
+      "kj": 1920,
+      "protein": 35.7,
+      "lipids": 26.2,
+      "carbs": 28.5
     },
     {
       "id": 584,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Soja, queijo (tofu)",
-      "kcal": 64
+      "kcal": 64,
+      "kj": 270,
+      "protein": 6.6,
+      "lipids": 4,
+      "carbs": 2.1
     },
     {
       "id": 585,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Tremoço, cru",
-      "kcal": 381
+      "kcal": 381,
+      "kj": 1595,
+      "protein": 33.6,
+      "lipids": 10.3,
+      "carbs": 43.8
     },
     {
       "id": 586,
-      "category": "Número do",
+      "category": "Leguminosas e derivados",
       "name": "Tremoço, em conserva",
-      "kcal": 121
+      "kcal": 121,
+      "kj": 505,
+      "protein": 11.1,
+      "lipids": 3.8,
+      "carbs": 12.4
     },
     {
       "id": 587,
       "category": "Nozes e sementes",
       "name": "Amêndoa, torrada, salgada",
-      "kcal": 581
+      "kcal": 581,
+      "kj": 2430,
+      "protein": 18.6,
+      "lipids": 47.3,
+      "carbs": 29.5
     },
     {
       "id": 588,
       "category": "Nozes e sementes",
       "name": "Castanha-de-caju, torrada, salgada",
-      "kcal": 570
+      "kcal": 570,
+      "kj": 2386,
+      "protein": 18.5,
+      "lipids": 46.3,
+      "carbs": 29.1
     },
     {
       "id": 589,
       "category": "Nozes e sementes",
       "name": "Castanha-do-Brasil, crua",
-      "kcal": 643
+      "kcal": 643,
+      "kj": 2690,
+      "protein": 14.5,
+      "lipids": 63.5,
+      "carbs": 15.1
     },
     {
       "id": 590,
       "category": "Nozes e sementes",
       "name": "Coco, cru",
-      "kcal": 406
+      "kcal": 406,
+      "kj": 1701,
+      "protein": 3.7,
+      "lipids": 42,
+      "carbs": 10.4
+    },
+    {
+      "id": 591,
+      "category": "Nozes e sementes",
+      "name": "Coco, verde, cru",
+      "kcal": null,
+      "kj": null,
+      "protein": null,
+      "lipids": null,
+      "carbs": null,
+      "kcalRaw": "*"
     },
     {
       "id": 592,
       "category": "Nozes e sementes",
       "name": "Farinha, de mesocarpo de babaçu, crua",
-      "kcal": 329
+      "kcal": 329,
+      "kj": 1376,
+      "protein": 1.4,
+      "lipids": 0.2,
+      "carbs": 79.2
     },
     {
       "id": 593,
       "category": "Nozes e sementes",
       "name": "Gergelim, semente",
-      "kcal": 584
+      "kcal": 584,
+      "kj": 2442,
+      "protein": 21.2,
+      "lipids": 50.4,
+      "carbs": 21.6
     },
     {
       "id": 594,
       "category": "Nozes e sementes",
       "name": "Linhaça, semente",
-      "kcal": 495
+      "kcal": 495,
+      "kj": 2072,
+      "protein": 14.1,
+      "lipids": 32.3,
+      "carbs": 43.3
     },
     {
       "id": 595,
       "category": "Nozes e sementes",
       "name": "Pinhão, cozido",
-      "kcal": 174
+      "kcal": 174,
+      "kj": 730,
+      "protein": 3,
+      "lipids": 0.7,
+      "carbs": 43.9
     },
     {
       "id": 596,
       "category": "Nozes e sementes",
       "name": "Pupunha, cozida",
-      "kcal": 219
+      "kcal": 219,
+      "kj": 914,
+      "protein": 2.5,
+      "lipids": 12.8,
+      "carbs": 29.6
     },
     {
       "id": 597,
       "category": "Nozes e sementes",
       "name": "Noz, crua",
-      "kcal": 620
+      "kcal": 620,
+      "kj": 2594,
+      "protein": 14,
+      "lipids": 59.4,
+      "carbs": 18.4
     }
   ]
 }

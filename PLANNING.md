@@ -151,6 +151,7 @@ O usuário recebe duas opções:
 - **Cobertura obrigatória:** arroz e variações, feijões, carnes por tipo e corte (bovina, suína, frango, peixes), embutidos, pães, ovos, laticínios, verduras, legumes, frutas, massas, tubérculos, cafés, bebidas, lanches, pizzas, hot-dogs e itens rotineiros do café da manhã.
 - **Porção média:** definida para cada item, com descrição (ex.: "1 concha = 100 g").
 - **Entrega:** script `seeds/` do Knex lendo um JSON versionado. Antes de aplicar, a lista é apresentada ao usuário para revisão, já que os valores são dado de saúde.
+- **Atualização (2026-12-07):** o seed passou a carregar **toda a TACO** (591 itens com energia) + 23 estimativas = 614. Os 200 curados têm `is_common = true` e rankeiam primeiro na busca. Desalinhamentos da fonte estão em `docs/TACO_ANOMALIES.md`.
 - Valores que não tenham fonte verificável ficam marcados como `estimate` e entram na fila de revisão do admin.
 
 ## 8. Hospedagem do backend

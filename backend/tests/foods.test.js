@@ -74,6 +74,35 @@ describe('GET /foods/search', () => {
     expect(await topName('fraldinha')).toBe('Fraldinha cozida (com gordura)');
   });
 
+  it('finds the rest of the TACO table too (not only the curated foods)', async () => {
+    expect(await topName('jurubeba')).toBe('Jurubeba, crua');
+    expect(await topName('acerola')).toBe('Acerola, crua');
+    expect(await topName('tucupi')).toBe('Tucupi, com pimenta-de-cheiro');
+    const res = await search('maminha');
+    expect(res.body.foods[0].name).toBe('Maminha grelhada');
+  });
+
+  it('ranks the common curated foods above rare TACO items of the same relevance', async () => {
+    const names = (await search('arroz', '&limit=25')).body.foods;
+    const firstRare = names.findIndex((f) => !f.is_common);
+    const lastCommon = names.map((f) => f.is_common).lastIndexOf(true);
+    expect(names[0].is_common).toBe(true);
+    if (firstRare !== -1) expect(lastCommon).toBeLessThan(firstRare);
+  });
+
+  it('ignores connecting words like "de" and "da"', async () => {
+    expect(await topName('peito de frango grelhado')).toBe('Peito de frango grelhado (sem pele)');
+    const names = (await search('suco de laranja')).body.foods.map((f) => f.name);
+    expect(names).toContain('Suco de laranja pêra');
+  });
+
+  it('exposes is_common and flags rows that need review', async () => {
+    const jurubeba = (await search('jurubeba')).body.foods[0];
+    expect(jurubeba).toMatchObject({ is_common: false, needs_review: true, confidence: 'medium' });
+    expect(jurubeba.serving_label).toBeNull();
+    expect(jurubeba.serving_size).toBeNull();
+  });
+
   it('returns an empty list when nothing matches (phase 3 will ask Gemini here)', async () => {
     const res = await search('xyzabcqwe');
     expect(res.status).toBe(200);
@@ -138,7 +167,7 @@ describe('GET /foods/search', () => {
     const res = await search("'; drop table foods; --");
     expect(res.status).toBe(200);
     const [{ count }] = await db('foods').count('* as count');
-    expect(Number(count)).toBe(200);
+    expect(Number(count)).toBe(614);
   });
 });
 

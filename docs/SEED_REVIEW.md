@@ -1,4 +1,4 @@
-# Revisão do seed: 200 alimentos iniciais
+# Revisão do seed: 200 alimentos comuns
 
 > Gerado por `npm run seed:review -w backend`. **Não edite este arquivo à mão**: altere `backend/seeds/data/foods.js` e gere de novo.
 

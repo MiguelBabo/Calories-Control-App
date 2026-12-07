@@ -4,7 +4,7 @@ import { seedFoods } from './lib/buildFoodRows.js';
 export async function seed(knex) {
   const result = await seedFoods(knex);
   console.log(
-    `Foods: ${result.foodsInserted} inserted of ${result.foodsTotal} | ` +
+    `Foods: ${result.foodsInserted} inserted of ${result.foodsTotal}, ${result.metadataUpdated} metadata synced | ` +
       `Aliases: ${result.aliasesInserted} inserted of ${result.aliasesTotal}`,
   );
 }
