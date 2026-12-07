@@ -36,7 +36,7 @@ const est = (name, kcal, group, unit, label, size, aliases = [], type = 'simple'
 });
 
 export const ESTIMATE_NOTE =
-  'Estimativa de valor típico, sem fonte verificada. Confirmar na TBCA ou no rótulo.';
+  'Estimativa típica fora da TACO, revisada e aprovada em 2026-12-07 (faixa conferida em revisão externa, não em fonte primária). Substituir por TBCA ou rótulo se necessário.';
 
 export const FOODS = [
   // ── Cereais, massas e pães ───────────────────────────────────────────────
@@ -68,7 +68,7 @@ export const FOODS = [
     80,
     ['miojo', 'lamen', 'instant noodles'],
   ),
-  est('Macarrão cozido', 158, 'cereais_massas', 'g', 'pegador', 110, [
+  est('Macarrão cozido', 111, 'cereais_massas', 'g', 'pegador', 110, [
     'macarrao',
     'espaguete',
     'spaghetti',
@@ -516,7 +516,7 @@ export const FOODS = [
     'linguica toscana',
   ]),
   taco(423, 'Linguiça de porco grelhada', 'embutidos', 'g', 'gomo', 60, ['linguica grelhada']),
-  est('Salsicha cozida (tipo hot dog)', 240, 'embutidos', 'g', 'unidade', 50, [
+  est('Salsicha cozida (tipo hot dog)', 280, 'embutidos', 'g', 'unidade', 50, [
     'salsicha',
     'vienna',
     'sausage',
@@ -703,7 +703,7 @@ export const FOODS = [
   ),
   est(
     'Hot-dog completo (pão, salsicha e molho)',
-    240,
+    270,
     'lanches_fast_food',
     'g',
     'unidade',
@@ -743,7 +743,7 @@ export const FOODS = [
   ),
   est(
     'Esfiha de carne',
-    250,
+    230,
     'lanches_fast_food',
     'g',
     'unidade',

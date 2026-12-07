@@ -98,9 +98,15 @@ describe('GET /foods/search', () => {
     expect(food).not.toHaveProperty('reviewed_by');
   });
 
-  it('flags estimated values so the UI can warn the user', async () => {
+  it('exposes the source of estimated values so the UI can label them', async () => {
     const food = (await search('pizza')).body.foods[0];
-    expect(food).toMatchObject({ source: 'estimate', needs_review: true, food_type: 'composite' });
+    expect(food).toMatchObject({
+      source: 'estimate',
+      confidence: 'medium',
+      needs_review: false,
+      food_type: 'composite',
+    });
+    expect(food.source_ref).toContain('fora da TACO');
   });
 
   it('respects the limit', async () => {

@@ -5,6 +5,18 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Apply external review to the 23 estimated foods and mark them approved
+**Data:** 2026-12-07 01:06
+
+Seguida a revisão feita pelo usuário (conferência das faixas de valores com o Gemini):
+- **4 valores ajustados:** macarrão cozido 158 → **111**, salsicha 240 → **280**, hot-dog completo 240 → **270**, esfiha de carne 250 → **230** kcal/100 g. Os outros 19 foram confirmados sem alteração.
+- **Todos os 23 tratados como aprovados:** `needs_review = false`, `confidence = medium` (TACO continua `high`) e `source` permanece `estimate`. O `source_ref` informa que são estimativas típicas fora da TACO, aprovadas em 2026-12-07 e **não conferidas em fonte primária**, para que nunca se passem por dado oficial.
+- **Ponto de atenção registrado:** a revisão atribuiu 111 kcal/100 g para macarrão cozido "na TACO", mas a planilha oficial **não possui macarrão comum cozido** (só cru, instantâneo e ao molho bolonhesa). O valor 111 vale por decisão do usuário, com referência externa à TACO; massa al dente costuma ficar entre 150 e 160. Anotado em [docs/SEED_REVIEW.md](docs/SEED_REVIEW.md).
+- [docs/SEED_REVIEW.md](docs/SEED_REVIEW.md) regenerado com a tabela de ajustes. Testes atualizados e novo teste para os valores aprovados: 59 passando.
+- O seed continua **não aplicado** no Supabase (o usuário fará a migração).
+
+---
+
 ## Phase 2: foods database, TACO-based seed (200 foods) and search endpoint
 **Data:** 2026-12-07 00:51
 

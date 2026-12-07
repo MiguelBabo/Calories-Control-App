@@ -49,13 +49,26 @@ lines.push(
 lines.push('## Como ler', '');
 lines.push(
   `- **${taco.length} alimentos vêm da TACO** (Tabela Brasileira de Composição de Alimentos, 4ª ed., NEPA/UNICAMP): o valor energético é o oficial, arredondado para inteiro como na publicação. O nº da TACO está na coluna "Fonte".`,
-  `- **${estimates.length} alimentos NÃO existem na TACO** (pizza, hot-dog, salsicha, leite fluido, etc.): o valor é uma **estimativa típica, sem fonte verificada**. Entram no banco com \`needs_review = true\`. Confirme na TBCA ou no rótulo, ou aprove assim mesmo.`,
+  `- **${estimates.length} alimentos NÃO existem na TACO** (pizza, hot-dog, salsicha, leite fluido, etc.): o valor é uma **estimativa típica**, revisada e **aprovada em 2026-12-07** (faixas conferidas em revisão externa, **não em fonte primária**). Entram no banco como source = estimate, confidence = medium e needs_review = false. O admin pode substituir por TBCA ou rótulo a qualquer momento.`,
   '- **Energia** é por 100 g (sólidos) ou por 100 ml (líquidos, tratados como 1 ml ≈ 1 g, como a própria TACO faz).',
   '- **Porção típica** é só uma sugestão de medida caseira (não vem da TACO). O usuário sempre digita a quantidade real.',
   '',
 );
 
-lines.push('## 1. Estimativas que precisam da sua revisão', '');
+lines.push('## 1. Estimativas aprovadas (itens fora da TACO)', '');
+lines.push(
+  'Ajustes feitos na revisão de 2026-12-07 (os demais itens foram confirmados sem alteração):',
+  '',
+);
+lines.push(
+  '| Alimento | Antes | Agora | Motivo |',
+  '|---|---:|---:|---|',
+  '| Macarrão cozido | 158 | **111** | Valor definido na revisão. **Atenção:** a TACO oficial não tem macarrão comum cozido (só cru, instantâneo e ao molho bolonhesa), então a referência é externa à TACO. Massa al dente costuma ficar mais perto de 150 a 160. |',
+  '| Salsicha cozida (tipo hot dog) | 240 | **280** | Faixa típica de 260 a 310 kcal/100 g (cerca de 130 a 155 kcal por unidade de 50 g). |',
+  '| Hot-dog completo | 240 | **270** | Pão + salsicha + molho costuma ficar entre 250 e 300 kcal/100 g. |',
+  '| Esfiha de carne | 250 | **230** | Faixa típica de 200 a 260 kcal/100 g. |',
+  '',
+);
 lines.push('| Alimento | kcal/100 | Porção típica | kcal da porção |', '|---|---:|---|---:|');
 for (const f of estimates) {
   lines.push(

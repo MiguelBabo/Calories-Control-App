@@ -40,7 +40,7 @@ const rowSchema = z.object({
   serving_size: z.number().positive(),
   source: z.enum(['taco', 'estimate']),
   source_ref: z.string().max(255),
-  confidence: z.enum(['high', 'low']),
+  confidence: z.enum(['high', 'medium', 'low']),
   needs_review: z.boolean(),
 });
 
@@ -88,8 +88,9 @@ export function buildFoodRows() {
       serving_size: item.size,
       source: item.origin,
       source_ref: sourceRef,
-      confidence: item.origin === 'taco' ? 'high' : 'low',
-      needs_review: item.origin !== 'taco',
+      confidence: item.origin === 'taco' ? 'high' : 'medium',
+      // Estimates were reviewed and approved (see ESTIMATE_NOTE); admins can still flag them later.
+      needs_review: false,
     });
 
     claim(row.name_normalized, row.name_normalized, 'food name');

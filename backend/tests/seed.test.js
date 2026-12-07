@@ -29,12 +29,25 @@ describe('seed data integrity', () => {
     }
   });
 
-  it('flags every non-TACO value for admin review and never flags TACO values', () => {
+  it('keeps the provenance honest: TACO is high confidence, approved estimates are medium', () => {
     for (const f of foods) {
-      expect(f.needs_review).toBe(f.source !== 'taco');
-      expect(f.confidence).toBe(f.source === 'taco' ? 'high' : 'low');
+      expect(f.needs_review).toBe(false);
+      expect(f.confidence).toBe(f.source === 'taco' ? 'high' : 'medium');
+      if (f.source === 'taco') {
+        expect(f.source_ref).toContain('TACO 4ª ed.');
+        expect(f.source_ref).toMatch(/nº [0-9]+/);
+      }
+      // Estimates must never look like official data.
+      if (f.source === 'estimate') expect(f.source_ref).toMatch(/fora da TACO.*aprovada/);
     }
-    expect(foods.filter((f) => f.source === 'estimate').length).toBeGreaterThan(0);
+    expect(foods.filter((f) => f.source === 'estimate').length).toBe(23);
+  });
+
+  it('applies the values approved in the 2026-12-07 review', () => {
+    expect(byName('Macarrão cozido').kcal_per_100).toBe(111);
+    expect(byName('Salsicha cozida (tipo hot dog)').kcal_per_100).toBe(280);
+    expect(byName('Hot-dog completo (pão, salsicha e molho)').kcal_per_100).toBe(270);
+    expect(byName('Esfiha de carne').kcal_per_100).toBe(230);
   });
 
   it('keeps energy values in plausible ranges per group', () => {

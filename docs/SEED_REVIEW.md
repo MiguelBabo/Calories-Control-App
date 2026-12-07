@@ -5,15 +5,24 @@
 ## Como ler
 
 - **177 alimentos vêm da TACO** (Tabela Brasileira de Composição de Alimentos, 4ª ed., NEPA/UNICAMP): o valor energético é o oficial, arredondado para inteiro como na publicação. O nº da TACO está na coluna "Fonte".
-- **23 alimentos NÃO existem na TACO** (pizza, hot-dog, salsicha, leite fluido, etc.): o valor é uma **estimativa típica, sem fonte verificada**. Entram no banco com `needs_review = true`. Confirme na TBCA ou no rótulo, ou aprove assim mesmo.
+- **23 alimentos NÃO existem na TACO** (pizza, hot-dog, salsicha, leite fluido, etc.): o valor é uma **estimativa típica**, revisada e **aprovada em 2026-12-07** (faixas conferidas em revisão externa, **não em fonte primária**). Entram no banco como source = estimate, confidence = medium e needs_review = false. O admin pode substituir por TBCA ou rótulo a qualquer momento.
 - **Energia** é por 100 g (sólidos) ou por 100 ml (líquidos, tratados como 1 ml ≈ 1 g, como a própria TACO faz).
 - **Porção típica** é só uma sugestão de medida caseira (não vem da TACO). O usuário sempre digita a quantidade real.
 
-## 1. Estimativas que precisam da sua revisão
+## 1. Estimativas aprovadas (itens fora da TACO)
+
+Ajustes feitos na revisão de 2026-12-07 (os demais itens foram confirmados sem alteração):
+
+| Alimento | Antes | Agora | Motivo |
+|---|---:|---:|---|
+| Macarrão cozido | 158 | **111** | Valor definido na revisão. **Atenção:** a TACO oficial não tem macarrão comum cozido (só cru, instantâneo e ao molho bolonhesa), então a referência é externa à TACO. Massa al dente costuma ficar mais perto de 150 a 160. |
+| Salsicha cozida (tipo hot dog) | 240 | **280** | Faixa típica de 260 a 310 kcal/100 g (cerca de 130 a 155 kcal por unidade de 50 g). |
+| Hot-dog completo | 240 | **270** | Pão + salsicha + molho costuma ficar entre 250 e 300 kcal/100 g. |
+| Esfiha de carne | 250 | **230** | Faixa típica de 200 a 260 kcal/100 g. |
 
 | Alimento | kcal/100 | Porção típica | kcal da porção |
 |---|---:|---|---:|
-| Macarrão cozido | 158 | 1 pegador (110 g) | 174 |
+| Macarrão cozido | 111 | 1 pegador (110 g) | 122 |
 | Pão de forma branco | 265 | 1 fatia (25 g) | 66 |
 | Pão de hambúrguer | 270 | 1 unidade (55 g) | 149 |
 | Brigadeiro | 400 | 1 unidade (20 g) | 80 |
@@ -24,15 +33,15 @@
 | Leite integral | 61 | 1 copo (200 ml) | 122 |
 | Leite desnatado | 35 | 1 copo (200 ml) | 70 |
 | Bacon frito | 540 | 1 fatia (8 g) | 43 |
-| Salsicha cozida (tipo hot dog) | 240 | 1 unidade (50 g) | 120 |
+| Salsicha cozida (tipo hot dog) | 280 | 1 unidade (50 g) | 140 |
 | Ketchup | 100 | 1 colher de sopa (15 g) | 15 |
 | Pizza de mussarela | 270 | 1 fatia (110 g) | 297 |
 | Pizza de calabresa | 285 | 1 fatia (110 g) | 314 |
-| Hot-dog completo (pão, salsicha e molho) | 240 | 1 unidade (150 g) | 360 |
+| Hot-dog completo (pão, salsicha e molho) | 270 | 1 unidade (150 g) | 405 |
 | X-burger (sanduíche de hambúrguer com queijo) | 250 | 1 unidade (180 g) | 450 |
 | Misto quente | 280 | 1 unidade (110 g) | 308 |
 | Nuggets de frango | 270 | 1 unidade (20 g) | 54 |
-| Esfiha de carne | 250 | 1 unidade (80 g) | 200 |
+| Esfiha de carne | 230 | 1 unidade (80 g) | 184 |
 | Lasanha à bolonhesa (pronta) | 160 | 1 porção (300 g) | 480 |
 | Granola | 420 | 1 porção (40 g) | 168 |
 | Barra de cereal | 390 | 1 unidade (25 g) | 98 |
@@ -49,7 +58,7 @@
 | 4 | Cereal matinal de milho com açúcar | 377 | 1 xícara (30 g) | 113 | TACO nº 26 |
 | 5 | Farinha de trigo | 360 | 1 colher de sopa (10 g) | 36 | TACO nº 35 |
 | 6 | Macarrão instantâneo (miojo), seco antes do preparo | 436 | 1 pacote (80 g) | 349 | TACO nº 39 |
-| 7 | Macarrão cozido | 158 | 1 pegador (110 g) | 174 | **ESTIMATIVA** |
+| 7 | Macarrão cozido | 111 | 1 pegador (110 g) | 122 | **ESTIMATIVA** |
 | 8 | Polenta pré-cozida | 103 | 1 fatia (80 g) | 82 | TACO nº 62 |
 | 9 | Pipoca com óleo | 448 | 1 porção (30 g) | 134 | TACO nº 61 |
 | 10 | Granola | 420 | 1 porção (40 g) | 168 | **ESTIMATIVA** |
@@ -271,7 +280,7 @@
 | 151 | Linguiça de frango frita | 245 | 1 gomo (60 g) | 147 | TACO nº 419 |
 | 152 | Linguiça de porco frita | 280 | 1 gomo (60 g) | 168 | TACO nº 422 |
 | 153 | Linguiça de porco grelhada | 296 | 1 gomo (60 g) | 178 | TACO nº 423 |
-| 154 | Salsicha cozida (tipo hot dog) | 240 | 1 unidade (50 g) | 120 | **ESTIMATIVA** |
+| 154 | Salsicha cozida (tipo hot dog) | 280 | 1 unidade (50 g) | 140 | **ESTIMATIVA** |
 
 ### Peixes e frutos do mar (11)
 
@@ -332,11 +341,11 @@
 | 192 | Quibe frito *(composto)* | 254 | 1 unidade (80 g) | 203 | TACO nº 442 |
 | 193 | Pizza de mussarela *(composto)* | 270 | 1 fatia (110 g) | 297 | **ESTIMATIVA** |
 | 194 | Pizza de calabresa *(composto)* | 285 | 1 fatia (110 g) | 314 | **ESTIMATIVA** |
-| 195 | Hot-dog completo (pão, salsicha e molho) *(composto)* | 240 | 1 unidade (150 g) | 360 | **ESTIMATIVA** |
+| 195 | Hot-dog completo (pão, salsicha e molho) *(composto)* | 270 | 1 unidade (150 g) | 405 | **ESTIMATIVA** |
 | 196 | X-burger (sanduíche de hambúrguer com queijo) *(composto)* | 250 | 1 unidade (180 g) | 450 | **ESTIMATIVA** |
 | 197 | Misto quente *(composto)* | 280 | 1 unidade (110 g) | 308 | **ESTIMATIVA** |
 | 198 | Nuggets de frango *(composto)* | 270 | 1 unidade (20 g) | 54 | **ESTIMATIVA** |
-| 199 | Esfiha de carne *(composto)* | 250 | 1 unidade (80 g) | 200 | **ESTIMATIVA** |
+| 199 | Esfiha de carne *(composto)* | 230 | 1 unidade (80 g) | 184 | **ESTIMATIVA** |
 | 200 | Lasanha à bolonhesa (pronta) *(composto)* | 160 | 1 porção (300 g) | 480 | **ESTIMATIVA** |
 
 ## 3. Cobertura
