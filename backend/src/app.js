@@ -8,6 +8,7 @@ import { createFoodsRouter } from './routes/foods.js';
 import { createUserRepository } from './repositories/userRepository.js';
 import { createFoodRepository } from './repositories/foodRepository.js';
 import { createFoodService } from './services/foodService.js';
+import { createAiFoodService } from './services/aiFoodService.js';
 import { createFoodController } from './controllers/foodController.js';
 import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
@@ -24,6 +25,8 @@ export function createApp({
   auth,
   loginRateLimit = DEFAULT_LOGIN_RATE_LIMIT,
   trustProxy = false,
+  gemini = null, // Gemini client; null disables AI lookups (503 AI_NOT_CONFIGURED)
+  aiLookupsPerMinute = 6,
 }) {
   const app = express();
 
@@ -55,7 +58,13 @@ export function createApp({
     }),
   );
 
-  const foodService = createFoodService({ foodRepository: createFoodRepository(db) });
+  const foodRepository = createFoodRepository(db);
+  const aiFoodService = createAiFoodService({
+    gemini,
+    foodRepository,
+    perUserPerMinute: aiLookupsPerMinute,
+  });
+  const foodService = createFoodService({ foodRepository, aiFoodService });
   app.use(
     '/foods',
     createFoodsRouter({ controller: createFoodController(foodService), requireAuth }),

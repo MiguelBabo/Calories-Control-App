@@ -110,6 +110,16 @@ q → normaliza → busca em foods/aliases (exato + similaridade)
 O Gemini devolve: `is_food`, `canonical_name`, `aliases[]`, `food_type`, `food_group`, `kcal_per_100g`, `unit_type`, `default_serving`.
 Sanity check: rejeitar `is_food = false` e kcal fora de uma faixa plausível (ex.: 0 a 900 por 100 g).
 
+#### 6.1.1 Estado implementado (Fase 3, 2026-12-07)
+
+- **Endpoints:** `GET /foods/search?q=` (só banco, barato, para autocomplete) e **`POST /foods/lookup {query, force?}`** (banco primeiro; IA só quando necessário; grava a resposta e só então devolve).
+- **Quando a IA é chamada:** só se o banco não tem correspondência real. Erro de digitação provável devolve candidatos do banco (`fuzzy: true`) sem gastar cota; `force: true` ("nenhum desses") pula o banco. Regra medida na tabela: uma palavra com similaridade ≥ 0,4, ou várias palavras com ≥ 0,6, é tratada como erro de digitação.
+- **API usada:** Gemini **Interactions API** (`/v1beta/interactions`, a recomendada pela documentação; `generateContent` é considerada legada), modelo padrão **`gemini-3.5-flash-lite`** (Stable, com free tier), `store: false`, saída JSON estruturada, sem `temperature`/`top_p`/`top_k`.
+- **Cota:** os números do free tier **não estão** na documentação (ficam no AI Studio) e mudam; por isso nenhum é fixado no código. A cota diária reseta à meia-noite do horário do Pacífico, por projeto. O app lê `RetryInfo`/`Retry-After` dos erros 429 e devolve `retry_after_seconds`/`retry_at`.
+- **Privacidade:** no free tier o conteúdo enviado pode ser usado para melhorar produtos da Google; só o **nome do alimento** é enviado.
+- **Proteções:** entrada sanitizada e enviada como dado dentro de um JSON; resposta revalidada com Zod (faixas, enum de grupos, nome sem links/marcação); `confidence` da IA limitada a `medium`; linha gravada com `source = ai` e `needs_review = true`; aliases (inclusive o texto digitado) gravados para que a mesma busca nunca chame a IA de novo; chamadas idênticas simultâneas compartilham uma só chamada; limite por usuário por minuto.
+- **Falhas:** `503 AI_UNAVAILABLE` com `details.kind` (`rate_limited`, `quota_exhausted`, `unavailable`), tempo de espera e se é estimativa; `503 AI_NOT_CONFIGURED`; `503 AI_MISCONFIGURED`; `502 AI_BAD_RESPONSE`; `422 NOT_A_FOOD`. Entrada manual de calorias e fila "aguardar" ficam para a Fase 6.
+
 ### 6.2 Refeição com vários itens (texto livre)
 
 ```

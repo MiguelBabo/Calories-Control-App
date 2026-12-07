@@ -1,10 +1,12 @@
 import { ZodError } from 'zod';
 
 export class AppError extends Error {
-  constructor(message, status = 400, code = 'BAD_REQUEST') {
+  // `details`: optional machine-readable extras for the client (e.g. retry_after_seconds).
+  constructor(message, status = 400, code = 'BAD_REQUEST', details = undefined) {
     super(message);
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
 
@@ -20,7 +22,13 @@ export function errorHandler(err, _req, res, _next) {
   }
 
   if (err instanceof AppError) {
-    return res.status(err.status).json({ error: { code: err.code, message: err.message } });
+    return res.status(err.status).json({
+      error: {
+        code: err.code,
+        message: err.message,
+        ...(err.details === undefined ? {} : { details: err.details }),
+      },
+    });
   }
 
   console.error(err);

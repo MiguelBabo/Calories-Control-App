@@ -20,3 +20,5 @@ Node.js + Express (JavaScript), Knex + PostgreSQL (Supabase), Zod, bcrypt, JWT, 
 7. Siga Zod para validação de entrada em todas as rotas.
 8. Não aplicar seed de alimentos nem fazer deploy sem confirmação do usuário.
 9. Valores calóricos são dado de saúde: nunca inventar. Use fonte (TACO etc.) ou marque como `estimate`.
+10. **Git: nunca dar `push` sem a ordem explícita do usuário.** Commits locais podem ser feitos, mas cada push exige um pedido novo ("pode dar o push"); a autorização de um push não vale para os seguintes.
+11. **Gemini:** os testes automatizados usam sempre um Gemini falso (`tests/helpers/fakeGemini.js`). Chamadas reais só em verificações manuais, poucas por vez (a cota gratuita é compartilhada pela família) e enviando somente nomes de alimentos. A chave nunca é impressa, logada ou colocada na URL. Valores vindos da IA entram como `source = ai`, `needs_review = true` e `confidence` no máximo `medium`.

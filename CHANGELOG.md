@@ -5,6 +5,23 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Phase 3: Gemini integration (lookup, validation, storage, failure handling)
+**Data:** 2026-12-07 01:48
+
+- **`POST /foods/lookup {query, force?}`**: banco primeiro; se não houver correspondência real, consulta o Gemini, **valida, grava e só então devolve** o alimento. `GET /foods/search` continua só no banco (autocomplete sem gastar cota).
+- **Pesquisa na documentação oficial antes de codar** (as buscas web traziam informação contraditória): a API recomendada é a **Interactions API** (`generateContent` é "legada"); modelo **`gemini-3.5-flash-lite`** (Stable, free tier; o `gemini-2.5-flash` foi aposentado); os modelos Gemini 4 Carbon/Neon/Argon **não** têm free tier; `temperature`/`top_p`/`top_k` são ignorados no 3.6+ e passarão a dar erro, então não são enviados; a interação é armazenada por padrão, então enviamos `store: false`. Os limites numéricos do free tier **não estão publicados** nas docs, por isso nada é fixado no código.
+- **Cliente (`services/gemini/`)**: erros classificados em `RATE_LIMITED`, `QUOTA_EXHAUSTED`, `UNAVAILABLE`, `BAD_CONFIG` e `INVALID_RESPONSE`; lê `RetryInfo.retryDelay` e `Retry-After`; cota diária informa o tempo até a meia-noite do Pacífico; retry (com jitter) só em 5xx/timeout e em limite por minuto de até 5 s; chave só em header e **censurada** das mensagens de erro.
+- **Fallback do usuário:** `503 AI_UNAVAILABLE` traz `kind`, `retry_after_seconds`, `retry_at` e `estimated`, para a UI oferecer "aguardar X" (a entrada manual e a fila `pending` ficam para a Fase 6).
+- **Regra "erro de digitação x alimento diferente"**: medi a similaridade real e vi que uma só medida não separa os casos ("bolo de cenoura" ~ "Cenoura crua" = 0,50; "fejao" = 0,44). Passou a valer: uma palavra com ≥ 0,4, ou várias com ≥ 0,6, é erro de digitação (candidatos do banco, sem IA); o resto vai para a IA. Defeito encontrado pelos testes: antes, "bolo de cenoura" devolvia bolo de chocolate.
+- **Segurança da saída da IA:** resposta revalidada com Zod; faixas de energia, enum de grupos, nome sem links/marcação/caracteres de controle; líquido acima de 400 kcal/100 ml rejeitado; `confidence` limitada a `medium`; grava `source = ai`, `needs_review = true`, `source_ref` com modelo, data e consulta; no máximo 5 apelidos (mais o texto digitado, para a mesma busca nunca chamar a IA de novo).
+- **Concorrência e cota compartilhada:** chamadas idênticas simultâneas compartilham uma só chamada; `INSERT ... ON CONFLICT` evita duplicata; limite de buscas com IA por usuário por minuto (`AI_LOOKUPS_PER_MINUTE`, padrão 6).
+- **Config:** `GEMINI_API_KEY` (opcional; sem ela a busca com IA responde `AI_NOT_CONFIGURED`), `GEMINI_MODEL`, `GEMINI_THINKING_LEVEL`, `GEMINI_TIMEOUT_MS`, `AI_LOOKUPS_PER_MINUTE`. `AppError` ganhou `details`; `FOOD_GROUPS` foi para `src/domain/`.
+- **Verificação real (3 chamadas, só nomes de alimentos, banco de teste local, nunca o Supabase):** "bolo de cenoura" → IA em ~1,3 s; a repetição veio do banco em 11 ms sem nova chamada; "arroz com frango" → composto, 135 kcal/100 g; "cadeira de escritório" → `NOT_A_FOOD`. O servidor real também foi iniciado e respondeu `/health`, `/health/db` e 401 sem token. **O formato real de um erro 429 não pôde ser observado** (não dá para forçar a cota); o tratamento segue a convenção padrão das APIs Google (`RetryInfo`/`QuotaFailure`) e está coberto por testes com respostas simuladas.
+- **Regras novas no [CLAUDE.md](CLAUDE.md):** push só com ordem explícita do usuário; regras de uso do Gemini.
+- Testes: **149 passando** (cliente com 26 testes, 50 no fluxo completo com Gemini falso, validação rígida, dedupe, limite por usuário, falhas, concorrência).
+
+---
+
 ## Load the full TACO table (591 foods) and sync it to Supabase
 **Data:** 2026-12-07 01:28
 

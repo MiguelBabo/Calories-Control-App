@@ -1,34 +1,12 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
+import { FOOD_GROUPS } from '../../src/domain/foodGroups.js';
 import { normalizeText } from '../../src/utils/normalize.js';
 import { ESTIMATE_NOTE, FOODS } from '../data/foods.js';
 import { classifyTaco, energyCheck } from './tacoMapping.js';
 
 const tacoPath = fileURLToPath(new URL('../data/taco-4ed.json', import.meta.url));
-
-export const FOOD_GROUPS = [
-  'cereais_massas',
-  'paes_biscoitos',
-  'leguminosas',
-  'oleaginosas_sementes',
-  'verduras_legumes',
-  'tuberculos_raizes',
-  'frutas',
-  'gorduras_oleos',
-  'acucares_doces',
-  'bebidas',
-  'laticinios',
-  'ovos',
-  'carne_bovina',
-  'carne_suina',
-  'aves',
-  'embutidos',
-  'peixes_frutos_do_mar',
-  'pratos_preparados',
-  'molhos_condimentos',
-  'lanches_fast_food',
-];
 
 const rowSchema = z.object({
   name: z.string().min(2).max(150),

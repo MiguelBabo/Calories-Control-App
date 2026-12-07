@@ -1,3 +1,6 @@
+import { normalizeText } from '../utils/normalize.js';
+import { significantTokens } from '../utils/tokens.js';
+
 // Columns exposed to API clients (no reviewer internals).
 const FOOD_COLUMNS = [
   'id',
@@ -14,9 +17,6 @@ const FOOD_COLUMNS = [
   'needs_review',
   'is_common',
 ];
-
-// Connecting words ignored when matching "every word of the query" ("peito de frango").
-const STOPWORDS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'a', 'o', 'em', 'na', 'no']);
 
 const escapeLike = (text) => text.replace(/[\\%_]/g, '\\$&');
 
@@ -53,10 +53,8 @@ export function createFoodRepository(db) {
     //   4 exact name/alias   3 a name/alias starts with the query
     //   2 every word starts some word of the name/aliases   1 fuzzy match (pg_trgm, tolerates typos)
     // Inside a tier, the hand-curated common foods come first, then by similarity.
-    async search(normalizedQuery, limit) {
-      const allTokens = normalizedQuery.split(' ').filter(Boolean);
-      const significant = allTokens.filter((token) => !STOPWORDS.has(token));
-      const tokens = significant.length > 0 ? significant : allTokens;
+    async searchRanked(normalizedQuery, limit) {
+      const tokens = significantTokens(normalizedQuery);
 
       const bindings = {
         q: normalizedQuery,
@@ -105,7 +103,69 @@ export function createFoodRepository(db) {
         bindings,
       );
 
-      return rows.map(({ tier: _tier, sim: _sim, ...food }) => toFood(food));
+      return rows.map(({ tier, sim, ...food }) => ({ tier, sim: Number(sim), food: toFood(food) }));
+    },
+
+    async search(normalizedQuery, limit) {
+      return (await this.searchRanked(normalizedQuery, limit)).map((r) => r.food);
+    },
+
+    // Stores a food produced by the AI. Safe under concurrency: if another request stored the
+    // same name first, that row is kept and only the missing aliases are added.
+    // Aliases that equal the NAME of another food are dropped to keep search unambiguous.
+    async createFromAi({ food, sourceRef, aliases }) {
+      return db.transaction(async (trx) => {
+        const [inserted] = await trx('foods')
+          .insert({
+            name: food.name,
+            name_normalized: food.name_normalized,
+            food_type: food.food_type,
+            food_group: food.food_group,
+            kcal_per_100: food.kcal_per_100,
+            base_unit: food.base_unit,
+            serving_label: food.serving_label,
+            serving_size: food.serving_size,
+            source: 'ai',
+            source_ref: sourceRef,
+            confidence: food.confidence,
+            needs_review: true,
+            is_common: false,
+          })
+          .onConflict('name_normalized')
+          .ignore()
+          .returning('id');
+
+        const created = Boolean(inserted);
+        const id =
+          inserted?.id ??
+          (await trx('foods').select('id').where({ name_normalized: food.name_normalized }).first())
+            .id;
+
+        const candidates = new Map();
+        for (const alias of aliases) {
+          const normalized = normalizeText(alias);
+          if (normalized.length >= 2 && normalized !== food.name_normalized) {
+            candidates.set(normalized, alias);
+          }
+        }
+        if (candidates.size > 0) {
+          const taken = new Set(
+            (
+              await trx('foods')
+                .select('name_normalized')
+                .whereIn('name_normalized', [...candidates.keys()])
+            ).map((r) => r.name_normalized),
+          );
+          const rows = [...candidates.entries()]
+            .filter(([normalized]) => !taken.has(normalized))
+            .map(([normalized, alias]) => ({ food_id: id, alias, alias_normalized: normalized }));
+          if (rows.length > 0) {
+            await trx('food_aliases').insert(rows).onConflict('alias_normalized').ignore();
+          }
+        }
+
+        return { id, created };
+      });
     },
   };
 }

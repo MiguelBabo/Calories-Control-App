@@ -27,6 +27,17 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must have at least 32 characters'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(15).default(12),
+  // Gemini (free tier). Optional: without a key the AI lookup answers 503 AI_NOT_CONFIGURED.
+  // An empty "GEMINI_API_KEY=" line counts as not set.
+  GEMINI_API_KEY: z.preprocess(
+    (value) => (value === '' ? undefined : value),
+    z.string().min(20, 'GEMINI_API_KEY looks too short').optional(),
+  ),
+  GEMINI_MODEL: z.string().min(3).default('gemini-3.5-flash-lite'),
+  GEMINI_THINKING_LEVEL: z.enum(['minimal', 'low', 'medium', 'high']).default('low'),
+  GEMINI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(20000),
+  // Shared key: limits how many AI lookups ONE user may trigger per minute.
+  AI_LOOKUPS_PER_MINUTE: z.coerce.number().int().min(1).max(60).default(6),
 });
 
 const parsed = envSchema.safeParse(process.env);

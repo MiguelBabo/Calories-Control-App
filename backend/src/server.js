@@ -1,6 +1,17 @@
 import { env } from './config/env.js';
 import { db } from './db.js';
 import { createApp } from './app.js';
+import { createGeminiClient } from './services/gemini/geminiClient.js';
+
+const gemini = env.GEMINI_API_KEY
+  ? createGeminiClient({
+      apiKey: env.GEMINI_API_KEY,
+      model: env.GEMINI_MODEL,
+      thinkingLevel: env.GEMINI_THINKING_LEVEL,
+      timeoutMs: env.GEMINI_TIMEOUT_MS,
+    })
+  : null;
+if (!gemini) console.warn('GEMINI_API_KEY not set: AI food lookup is disabled.');
 
 const app = createApp({
   db,
@@ -11,6 +22,8 @@ const app = createApp({
     bcryptRounds: env.BCRYPT_ROUNDS,
   },
   trustProxy: env.NODE_ENV === 'production',
+  gemini,
+  aiLookupsPerMinute: env.AI_LOOKUPS_PER_MINUTE,
 });
 
 const server = app.listen(env.PORT, () => {

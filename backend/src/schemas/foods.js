@@ -8,3 +8,9 @@ export const searchFoodsQuerySchema = z.object({
 export const foodIdParamsSchema = z.object({
   id: z.uuid(),
 });
+
+export const lookupFoodBodySchema = z.object({
+  query: z.string().trim().min(2, 'Type at least 2 characters').max(100),
+  // true = "none of these is what I meant": skip the database and ask the AI.
+  force: z.boolean().default(false),
+});

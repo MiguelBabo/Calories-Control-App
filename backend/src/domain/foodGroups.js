@@ -1,0 +1,23 @@
+// Single source of truth for the food group slugs (database, seed, AI schema).
+export const FOOD_GROUPS = [
+  'cereais_massas',
+  'paes_biscoitos',
+  'leguminosas',
+  'oleaginosas_sementes',
+  'verduras_legumes',
+  'tuberculos_raizes',
+  'frutas',
+  'gorduras_oleos',
+  'acucares_doces',
+  'bebidas',
+  'laticinios',
+  'ovos',
+  'carne_bovina',
+  'carne_suina',
+  'aves',
+  'embutidos',
+  'peixes_frutos_do_mar',
+  'pratos_preparados',
+  'molhos_condimentos',
+  'lanches_fast_food',
+];
