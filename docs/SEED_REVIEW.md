@@ -15,14 +15,14 @@ Ajustes feitos na revisão de 2026-12-07 (os demais itens foram confirmados sem 
 
 | Alimento | Antes | Agora | Motivo |
 |---|---:|---:|---|
-| Macarrão cozido | 158 | **111** | Valor definido na revisão. **Atenção:** a TACO oficial não tem macarrão comum cozido (só cru, instantâneo e ao molho bolonhesa), então a referência é externa à TACO. Massa al dente costuma ficar mais perto de 150 a 160. |
+| Macarrão cozido | 158 | **158 (mantido)** | A revisão externa sugeriu 111, mas a TACO oficial não tem macarrão comum cozido (só cru, instantâneo e ao molho bolonhesa). Mantido em 158, mais próximo de massa al dente (faixa típica de 150 a 160). |
 | Salsicha cozida (tipo hot dog) | 240 | **280** | Faixa típica de 260 a 310 kcal/100 g (cerca de 130 a 155 kcal por unidade de 50 g). |
 | Hot-dog completo | 240 | **270** | Pão + salsicha + molho costuma ficar entre 250 e 300 kcal/100 g. |
 | Esfiha de carne | 250 | **230** | Faixa típica de 200 a 260 kcal/100 g. |
 
 | Alimento | kcal/100 | Porção típica | kcal da porção |
 |---|---:|---|---:|
-| Macarrão cozido | 111 | 1 pegador (110 g) | 122 |
+| Macarrão cozido | 158 | 1 pegador (110 g) | 174 |
 | Pão de forma branco | 265 | 1 fatia (25 g) | 66 |
 | Pão de hambúrguer | 270 | 1 unidade (55 g) | 149 |
 | Brigadeiro | 400 | 1 unidade (20 g) | 80 |
@@ -58,7 +58,7 @@ Ajustes feitos na revisão de 2026-12-07 (os demais itens foram confirmados sem 
 | 4 | Cereal matinal de milho com açúcar | 377 | 1 xícara (30 g) | 113 | TACO nº 26 |
 | 5 | Farinha de trigo | 360 | 1 colher de sopa (10 g) | 36 | TACO nº 35 |
 | 6 | Macarrão instantâneo (miojo), seco antes do preparo | 436 | 1 pacote (80 g) | 349 | TACO nº 39 |
-| 7 | Macarrão cozido | 111 | 1 pegador (110 g) | 122 | **ESTIMATIVA** |
+| 7 | Macarrão cozido | 158 | 1 pegador (110 g) | 174 | **ESTIMATIVA** |
 | 8 | Polenta pré-cozida | 103 | 1 fatia (80 g) | 82 | TACO nº 62 |
 | 9 | Pipoca com óleo | 448 | 1 porção (30 g) | 134 | TACO nº 61 |
 | 10 | Granola | 420 | 1 porção (40 g) | 168 | **ESTIMATIVA** |

@@ -5,6 +5,14 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Revert pasta to 158 kcal/100 g and run the foods migration on Supabase
+**Data:** 2026-12-07 01:12
+
+- **Macarrão cozido volta para 158 kcal/100 g** (decisão do usuário): a TACO oficial não tem macarrão comum cozido, então o 111 sugerido na revisão externa não tinha base verificável, e 158 fica mais próximo de massa al dente. [docs/SEED_REVIEW.md](docs/SEED_REVIEW.md) e testes atualizados (59 passando).
+- **Migration `20261207010000_create_foods` aplicada no Supabase** (batch 2). Verificado: tabelas `foods`, `food_aliases` e `users` existem, extensão `pg_trgm` ativa, `foods` com 0 linhas. **O seed ainda não foi rodado.**
+
+---
+
 ## Apply external review to the 23 estimated foods and mark them approved
 **Data:** 2026-12-07 01:06
 

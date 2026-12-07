@@ -68,7 +68,7 @@ export const FOODS = [
     80,
     ['miojo', 'lamen', 'instant noodles'],
   ),
-  est('Macarrão cozido', 111, 'cereais_massas', 'g', 'pegador', 110, [
+  est('Macarrão cozido', 158, 'cereais_massas', 'g', 'pegador', 110, [
     'macarrao',
     'espaguete',
     'spaghetti',

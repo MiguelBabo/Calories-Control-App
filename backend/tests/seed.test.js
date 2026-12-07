@@ -44,7 +44,7 @@ describe('seed data integrity', () => {
   });
 
   it('applies the values approved in the 2026-12-07 review', () => {
-    expect(byName('Macarrão cozido').kcal_per_100).toBe(111);
+    expect(byName('Macarrão cozido').kcal_per_100).toBe(158);
     expect(byName('Salsicha cozida (tipo hot dog)').kcal_per_100).toBe(280);
     expect(byName('Hot-dog completo (pão, salsicha e molho)').kcal_per_100).toBe(270);
     expect(byName('Esfiha de carne').kcal_per_100).toBe(230);

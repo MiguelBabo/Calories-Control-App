@@ -63,7 +63,7 @@ lines.push(
 lines.push(
   '| Alimento | Antes | Agora | Motivo |',
   '|---|---:|---:|---|',
-  '| Macarrão cozido | 158 | **111** | Valor definido na revisão. **Atenção:** a TACO oficial não tem macarrão comum cozido (só cru, instantâneo e ao molho bolonhesa), então a referência é externa à TACO. Massa al dente costuma ficar mais perto de 150 a 160. |',
+  '| Macarrão cozido | 158 | **158 (mantido)** | A revisão externa sugeriu 111, mas a TACO oficial não tem macarrão comum cozido (só cru, instantâneo e ao molho bolonhesa). Mantido em 158, mais próximo de massa al dente (faixa típica de 150 a 160). |',
   '| Salsicha cozida (tipo hot dog) | 240 | **280** | Faixa típica de 260 a 310 kcal/100 g (cerca de 130 a 155 kcal por unidade de 50 g). |',
   '| Hot-dog completo | 240 | **270** | Pão + salsicha + molho costuma ficar entre 250 e 300 kcal/100 g. |',
   '| Esfiha de carne | 250 | **230** | Faixa típica de 200 a 260 kcal/100 g. |',
