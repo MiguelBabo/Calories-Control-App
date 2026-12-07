@@ -19,6 +19,7 @@ export function createEntriesRouter({ controller, requireAuth }) {
     validate(updateEntrySchema),
     controller.update,
   );
+  router.post('/:id/retry', validate(entryIdParamsSchema, 'params'), controller.retry);
   router.delete('/:id', validate(entryIdParamsSchema, 'params'), controller.remove);
 
   return router;

@@ -170,7 +170,7 @@ export function createFoodRepository(db) {
     // Stores a food produced by the AI. Safe under concurrency: if another request stored the
     // same name first, that row is kept and only the missing aliases are added.
     // Aliases that equal the NAME of another food are dropped to keep search unambiguous.
-    async createFromAi({ food, sourceRef, aliases }) {
+    async createFromAi({ food, sourceRef, aliases, source = 'ai', createdBy = null }) {
       return db.transaction(async (trx) => {
         // The model may have named it differently, but if this base already has this
         // preparation, that existing row is the answer (no duplicates, no new row).
@@ -195,7 +195,8 @@ export function createFoodRepository(db) {
               base_unit: food.base_unit,
               serving_label: food.serving_label,
               serving_size: food.serving_size,
-              source: 'ai',
+              source,
+              created_by: createdBy,
               source_ref: sourceRef,
               confidence: food.confidence,
               needs_review: true,

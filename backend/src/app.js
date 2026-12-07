@@ -7,6 +7,8 @@ import { createUsersRouter } from './routes/users.js';
 import { createFoodsRouter } from './routes/foods.js';
 import { createMealsRouter } from './routes/meals.js';
 import { createEntriesRouter } from './routes/entries.js';
+import { createAiRouter } from './routes/ai.js';
+import { createPendingEntryService } from './services/pendingEntryService.js';
 import { createUserRepository } from './repositories/userRepository.js';
 import { createFoodRepository } from './repositories/foodRepository.js';
 import { createFoodService } from './services/foodService.js';
@@ -36,6 +38,7 @@ export function createApp({
   gemini = null, // Gemini client; null disables AI lookups (503 AI_NOT_CONFIGURED)
   aiLookupsPerMinute = 6,
   timezone = 'America/Sao_Paulo', // decides what "today" is for the family
+  pendingOptions = {}, // tuning of the retry of entries waiting for the AI (tests)
   now = () => new Date(), // injectable clock (tests)
 }) {
   const app = express();
@@ -75,6 +78,7 @@ export function createApp({
     foodRepository,
     foodDictionary,
     perUserPerMinute: aiLookupsPerMinute,
+    now,
   });
   const foodService = createFoodService({ foodRepository, aiFoodService, foodDictionary });
   app.use(
@@ -92,9 +96,12 @@ export function createApp({
     createMealsRouter({ controller: createMealController(mealParserService), requireAuth }),
   );
 
+  const entryRepository = createEntryRepository(db);
   const entryService = createEntryService({
-    entryRepository: createEntryRepository(db),
+    entryRepository,
     foodRepository,
+    foodDictionary,
+    aiFoodService,
     timezone,
     now,
   });
@@ -102,6 +109,17 @@ export function createApp({
     '/entries',
     createEntriesRouter({ controller: createEntryController(entryService), requireAuth }),
   );
+
+  app.use('/ai', createAiRouter({ aiFoodService, requireAuth }));
+
+  // Retries what is waiting for the AI. server.js puts it on a timer; tests call runOnce().
+  app.locals.pendingEntryService = createPendingEntryService({
+    entryRepository,
+    mealParserService,
+    aiFoodService,
+    now,
+    ...pendingOptions,
+  });
 
   app.use(notFoundHandler);
   app.use(errorHandler);

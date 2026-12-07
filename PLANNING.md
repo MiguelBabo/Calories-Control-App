@@ -170,6 +170,27 @@ O usuário recebe duas opções:
    - caso contrário, backoff exponencial com mensagem "tentando novamente em ~X min".
    - Quando resolve, o item vira `ready` e o total do dia é atualizado.
 
+#### 6.3.1 Estado implementado (Fase 6, 2026-12-07)
+
+**Disjuntor da IA.** Quando o Gemini pede para esperar (limite por minuto, cota diária ou queda), o app **para de chamá-lo** até o horário previsto: não gasta cota com chamadas que falhariam, responde na hora e dá uma previsão única e sempre atual. Um sucesso limpa o bloqueio. Erros de configuração ou resposta inútil não bloqueiam. `GET /ai/status` informa `{configured, available, kind, retry_after_seconds, retry_at, estimated}` para um aviso na tela.
+
+**Opção 1: digitar as calorias.** `POST /foods/manual` cria o alimento (`source = manual`, `confidence = low`, `needs_review = true`, `created_by` = quem digitou). Passa pelas mesmas travas de tudo que entra no banco: recusa combinações (`LOOKS_LIKE_A_MEAL`), nunca sobrescreve (`409 FOOD_EXISTS`), valida nome e faixas. `for_query` (o que a pessoa estava buscando) vira apelido, então a próxima busca já acha de graça. Funciona sem IA configurada.
+
+**Opção 2: esperar.** Em `POST /entries`, um item pode ser `{ pending_text }` (o `text` de um item que o `/meals/parse` marcou `ai_unavailable`). Ele vira um lançamento com estados:
+
+| Estado | Significa | Conta no total? |
+|---|---|---|
+| `ready` | alimento + quantidade + calorias | sim |
+| `pending` | espera a IA (o worker tenta de novo) | não |
+| `needs_quantity` | achou o alimento, falta a quantidade | não |
+| `failed` | o worker desistiu ou precisa da pessoa | não |
+
+O dia traz `pending_count` e `complete`, e cada lançamento em espera traz `wait`: `state`, `kind`, `retry_after_seconds` (contagem regressiva ao vivo), `estimated` (se o tempo é só um palpite), `attempts`, `last_error`. O estado vive no próprio lançamento (sem tabela de fila): se duas pessoas esperam o mesmo alimento, o segundo já o acha no banco.
+
+**Worker** (a cada 30 s, desligável): não faz nada enquanto a IA está bloqueada; pega no máximo 3 lançamentos por rodada; **um lançamento "emprestado" por vez** (lease com `FOR UPDATE SKIP LOCKED`), então duas rodadas nunca pegam o mesmo; agrupa pedidos do mesmo alimento (singular e plural juntos) em **uma** consulta; respeita a quantidade que a pessoa digitou ("200g de quinoa"); uma combinação vira vários lançamentos; o que precisa da pessoa (não é alimento, provável erro de digitação) vira `failed`; falha transitória recua (30 s × 2ⁿ, até 30 min) e desiste após 20 tentativas ou 48 h.
+
+Resolver na mão: `PATCH /entries/:id` com `food_id` (por exemplo o alimento digitado) resolve um lançamento em espera aproveitando a quantidade digitada; `POST /entries/:id/retry` tenta de novo agora (inclusive depois de `failed`).
+
 ### 6.4 Curadoria (admin)
 
 - Admin lista e edita alimentos (kcal, grupo, porção, aliases) e pode marcar como revisado.

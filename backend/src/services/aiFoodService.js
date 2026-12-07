@@ -8,6 +8,30 @@ import { splitKnownCombination } from './mealSegmenter.js';
 const WINDOW_MS = 60_000;
 const NEARBY_BASES = 6;
 
+const UNAVAILABLE_MESSAGES = {
+  rate_limited: 'A IA atingiu o limite por minuto. Tente de novo em instantes.',
+  quota_exhausted:
+    'A cota diária gratuita da IA acabou. Ela volta à meia-noite (horário do Pacífico).',
+  unavailable: 'A IA está fora do ar no momento.',
+};
+
+// "The AI is unavailable, and it should be back in about N seconds". Everything the front end
+// needs to show a wait time: why, how long, until when, and whether the time is only a guess.
+export function buildUnavailableError({ kind, seconds, estimated, now = () => new Date() }) {
+  return new AppError(UNAVAILABLE_MESSAGES[kind], 503, 'AI_UNAVAILABLE', {
+    kind,
+    retry_after_seconds: seconds,
+    retry_at: new Date(now().getTime() + seconds * 1000).toISOString(),
+    estimated,
+  });
+}
+
+const KIND_OF = {
+  RATE_LIMITED: 'rate_limited',
+  QUOTA_EXHAUSTED: 'quota_exhausted',
+  UNAVAILABLE: 'unavailable',
+};
+
 // Turns a Gemini failure into an API error the front end can act on: it says WHY the AI is
 // unavailable and HOW LONG to wait, so the UI can offer "wait" or "type the calories yourself".
 export function toAppError(err, now = () => new Date()) {
@@ -18,37 +42,24 @@ export function toAppError(err, now = () => new Date()) {
     return new AppError('Erro inesperado ao consultar a IA.', 502, 'AI_BAD_RESPONSE');
   }
 
-  const wait = (kind, message) => {
-    const seconds = err.retryAfterSeconds;
-    return new AppError(message, 503, 'AI_UNAVAILABLE', {
-      kind,
-      retry_after_seconds: seconds,
-      retry_at: new Date(now().getTime() + seconds * 1000).toISOString(),
+  if (KIND_OF[err.kind]) {
+    return buildUnavailableError({
+      kind: KIND_OF[err.kind],
+      seconds: err.retryAfterSeconds,
       estimated: err.estimated,
+      now,
     });
-  };
-
-  switch (err.kind) {
-    case 'RATE_LIMITED':
-      return wait('rate_limited', 'A IA atingiu o limite por minuto. Tente de novo em instantes.');
-    case 'QUOTA_EXHAUSTED':
-      return wait(
-        'quota_exhausted',
-        'A cota diária gratuita da IA acabou. Ela volta à meia-noite (horário do Pacífico).',
-      );
-    case 'UNAVAILABLE':
-      return wait('unavailable', 'A IA está fora do ar no momento.');
-    case 'BAD_CONFIG':
-      // Not the user's fault and not transient: log for the operator, keep the message generic.
-      console.error(`AI misconfigured: ${err.message}`);
-      return new AppError('A IA está mal configurada no servidor.', 503, 'AI_MISCONFIGURED');
-    default:
-      return new AppError(
-        'Não consegui interpretar a resposta da IA. Tente de novo ou informe o valor manualmente.',
-        502,
-        'AI_BAD_RESPONSE',
-      );
   }
+  if (err.kind === 'BAD_CONFIG') {
+    // Not the user's fault and not transient: log for the operator, keep the message generic.
+    console.error(`AI misconfigured: ${err.message}`);
+    return new AppError('A IA está mal configurada no servidor.', 503, 'AI_MISCONFIGURED');
+  }
+  return new AppError(
+    'Não consegui interpretar a resposta da IA. Tente de novo ou informe o valor manualmente.',
+    502,
+    'AI_BAD_RESPONSE',
+  );
 }
 
 export function createAiFoodService({
@@ -60,6 +71,55 @@ export function createAiFoodService({
 }) {
   const inFlight = new Map(); // request key -> Promise (share one call between identical requests)
   const callsByUser = new Map(); // user id -> timestamps (sliding window)
+
+  // CIRCUIT BREAKER. When Gemini says "wait" (per-minute limit, daily quota, outage) we stop
+  // calling it until then: it saves free-tier calls that would only fail, answers instantly, and
+  // gives every screen one consistent "back in ~X" estimate. A success clears it.
+  let block = null; // { kind, until (ms), estimated }
+
+  function secondsLeft() {
+    return block ? Math.max(0, Math.ceil((block.until - now().getTime()) / 1000)) : 0;
+  }
+
+  function currentBlock() {
+    if (block && secondsLeft() === 0) block = null;
+    return block;
+  }
+
+  function rememberFailure(err) {
+    const kind = err instanceof GeminiError ? KIND_OF[err.kind] : null;
+    if (!kind || !(err.retryAfterSeconds > 0)) return;
+    block = {
+      kind,
+      until: now().getTime() + err.retryAfterSeconds * 1000,
+      estimated: err.estimated,
+    };
+  }
+
+  function blockedError() {
+    return buildUnavailableError({
+      kind: block.kind,
+      seconds: secondsLeft(),
+      estimated: block.estimated,
+      now,
+    });
+  }
+
+  // The consumer's view: is the AI usable right now, and if not, when is it expected back?
+  function status() {
+    if (!gemini) return { configured: false, available: false };
+    const active = currentBlock();
+    if (!active) return { configured: true, available: true };
+    const seconds = secondsLeft();
+    return {
+      configured: true,
+      available: false,
+      kind: active.kind,
+      retry_after_seconds: seconds,
+      retry_at: new Date(now().getTime() + seconds * 1000).toISOString(),
+      estimated: active.estimated,
+    };
+  }
 
   // The Gemini key is shared by the whole family: one person cannot burn the quota alone.
   function enforceUserLimit(userId) {
@@ -100,8 +160,10 @@ export function createAiFoodService({
     try {
       answer = await gemini.lookupFood(label, context);
     } catch (err) {
+      rememberFailure(err);
       throw toAppError(err, now);
     }
+    block = null; // a successful call proves the AI is back
 
     const parsed = parseAiFood(answer.data);
     if (parsed.kind === 'combination') return { combination: parsed.components };
@@ -138,6 +200,7 @@ export function createAiFoodService({
 
   return {
     isConfigured: Boolean(gemini),
+    status,
 
     // Asks the AI about ONE food. Returns { food } (validated and STORED) or, when the model (or
     // the backstop) decides it was really several foods, { combination: [names] } and stores
@@ -156,6 +219,9 @@ export function createAiFoodService({
         throw new AppError('Esse texto não parece o nome de um alimento.', 400, 'INVALID_QUERY');
       }
       const normalized = normalizeText(label);
+
+      // Gemini said "wait": answer right away, spend nothing, and do not count it against the user.
+      if (currentBlock()) throw blockedError();
 
       const key = `${normalized}|${preparation ?? ''}|${baseName ?? ''}`;
       const pending = inFlight.get(key);

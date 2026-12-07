@@ -15,7 +15,13 @@ export const createEntriesSchema = z.object({
   consumed_on: date.optional(), // default: today in the family's time zone
   raw_text: z.string().trim().max(300).optional(),
   items: z
-    .array(z.object({ food_id: z.uuid(), quantity }))
+    .array(
+      z.union([
+        z.object({ food_id: z.uuid(), quantity }),
+        // wait for the AI: the `text` of an item that POST /meals/parse marked ai_unavailable
+        z.object({ pending_text: z.string().trim().min(2).max(100) }),
+      ]),
+    )
     .min(1)
     .max(30),
 });

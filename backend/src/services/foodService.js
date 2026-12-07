@@ -3,7 +3,7 @@ import { normalizeText } from '../utils/normalize.js';
 import { parseQuantity } from '../utils/quantity.js';
 import { cleanLabel, hasLetters, looksSuspicious } from '../utils/sanitize.js';
 import { significantTokens } from '../utils/tokens.js';
-import { segmentMeal } from './mealSegmenter.js';
+import { segmentMeal, splitKnownCombination } from './mealSegmenter.js';
 
 // Minimum tier of a "real" database match (see foodRepository.searchRanked):
 // 4 exact, 3 prefix, 2 every word present. Tier 1 is only fuzzy (typo tolerance).
@@ -101,6 +101,69 @@ export function createFoodService({ foodRepository, aiFoodService, foodDictionar
         );
       }
       return { query, source: 'ai', fuzzy: false, foods: [result.food] };
+    },
+
+    // A food typed in by hand: the "type the calories yourself" option when the AI is down (or
+    // simply because the person knows the value). It goes in as source = manual, flagged for the
+    // admin to review, and it passes the SAME guard as everything else: a combination of foods
+    // is refused, and an existing food is never overwritten.
+    async createManual(userId, body) {
+      const name = cleanLabel(body.name, 100);
+      if (!hasLetters(name) || looksSuspicious(name)) {
+        throw new AppError('Esse texto não parece o nome de um alimento.', 400, 'INVALID_NAME');
+      }
+      const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+      const nameNormalized = normalizeText(displayName);
+
+      await foodDictionary.ensureLoaded();
+      const parts = splitKnownCombination(displayName, (t) => foodDictionary.isKnown(t));
+      if (parts) {
+        throw new AppError(
+          'Isso parece mais de um alimento. Cadastre cada um separadamente.',
+          422,
+          'LOOKS_LIKE_A_MEAL',
+          { items: parts },
+        );
+      }
+
+      const exists = (food) =>
+        new AppError('Esse alimento já existe.', 409, 'FOOD_EXISTS', { food });
+      const sameName = await foodRepository.findByNormalizedName(nameNormalized);
+      if (sameName) throw exists(sameName);
+
+      // Keep ONE spelling per base ("frango, peito" must not become a second base).
+      let baseName = body.base_name ? cleanLabel(body.base_name, 100) : displayName;
+      const known = await foodRepository.listBaseNames();
+      baseName = known.find((b) => normalizeText(b) === normalizeText(baseName)) ?? baseName;
+
+      const queryAlias = body.for_query ? cleanLabel(body.for_query, 100) : null;
+      const day = new Date().toISOString().slice(0, 10);
+      const { id, created } = await foodRepository.createFromAi({
+        food: {
+          name: displayName,
+          name_normalized: nameNormalized,
+          food_type: 'simple',
+          food_group: body.food_group ?? null,
+          kcal_per_100: Math.round(body.kcal_per_100 * 10) / 10,
+          base_unit: body.base_unit,
+          serving_label: body.serving_label ?? null,
+          serving_size: body.serving_size ?? null,
+          confidence: 'low',
+          base_name: baseName,
+          preparation: body.preparation ?? null,
+        },
+        sourceRef: `Informado manualmente em ${day} (precisa de revisão)`,
+        aliases:
+          queryAlias && hasLetters(queryAlias) && !looksSuspicious(queryAlias) ? [queryAlias] : [],
+        source: 'manual',
+        createdBy: userId,
+      });
+      foodDictionary.invalidate();
+
+      const { aliases: _aliases, ...saved } = await foodRepository.findById(id);
+      // that base already had this preparation (the repository reused it): nothing was created
+      if (!created) throw exists(saved);
+      return { food: saved };
     },
 
     async getById(id) {

@@ -12,6 +12,10 @@ export function createEntryController(entryService) {
       res.json(await entryService.update(req.user.id, req.validated.params.id, req.body));
     },
 
+    async retry(req, res) {
+      res.json(await entryService.retry(req.user.id, req.validated.params.id));
+    },
+
     async remove(req, res) {
       res.json(await entryService.remove(req.user.id, req.validated.params.id));
     },

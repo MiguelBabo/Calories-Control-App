@@ -5,6 +5,22 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Phase 6: Gemini fallback (type the calories, or wait with a time estimate)
+**Data:** 2026-12-07 12:30
+
+- **Migration `create_meal_entries` aplicada no Supabase** a pedido (verificada em leitura: colunas, FKs `cascade`/`set null`, restrições, 0 linhas) e **push** das fases 3 a 5 (`origin/main` em `a7870ec`).
+- **Disjuntor da IA** (`aiFoodService`): quando o Gemini pede para esperar, o app para de chamá-lo até o horário previsto, responde na hora e gasta zero cota com chamadas que falhariam. Um sucesso limpa o bloqueio; configuração errada e resposta inútil não bloqueiam. `GET /ai/status` expõe disponibilidade e previsão de volta.
+- **Digitar as calorias:** `POST /foods/manual` cria o alimento (`source = manual`, `needs_review = true`, `confidence = low`, `created_by`). Mesmas travas do resto: recusa combinações, nunca sobrescreve (409), valida faixas e nome; o texto buscado vira apelido. Funciona sem IA.
+- **Esperar:** em `POST /entries` um item pode ser `{ pending_text }`. Novos estados do lançamento (`ready`, `pending`, `needs_quantity`, `failed`) garantidos por restrições no banco. Só `ready` conta no total do dia; o dia traz `pending_count` e `complete`; cada item em espera traz `wait` com contagem regressiva ao vivo, tipo (`rate_limited`, `quota_exhausted`, `unavailable`, `queued`) e se o tempo é só estimativa. Sem tabela de fila: o estado vive no lançamento.
+- **Worker** (`pendingEntryService` + timer em `server.js`, desligável por `PENDING_WORKER_INTERVAL_MS=0`): não faz nada com a IA bloqueada; no máximo 3 por rodada; lease com `FOR UPDATE SKIP LOCKED` (duas rodadas nunca pegam o mesmo lançamento); pedidos do mesmo alimento (singular/plural) viram **uma** consulta; respeita a quantidade digitada; combinação vira vários lançamentos; o que precisa da pessoa vira `failed`; falha transitória recua (30 s × 2ⁿ, teto 30 min) e desiste após 20 tentativas ou 48 h.
+- **Resolver na mão:** `PATCH /entries/:id` com `food_id` resolve um item em espera aproveitando a quantidade digitada; `POST /entries/:id/retry` tenta de novo agora.
+- **Migration `pending_entries_and_manual_foods`** (**ainda NÃO aplicada no Supabase**, aguardando ordem do usuário). Atenção à ordem de deploy: aplicar a migration **antes** de subir o código novo, senão o worker erra a cada rodada (nova regra 13 no CLAUDE.md).
+- **Teste de mutação** (6 regras quebradas de propósito, baseline verde): disjuntor, lease, agrupamento, quantidade digitada, desistência e isolamento entre usuários, todas detectadas. A mutação do agrupamento **sobreviveu** na primeira rodada porque, quando a IA grava o alimento, o segundo lançamento já o acha no banco; o teste novo cobre o caso em que a IA **não grava** nada (não é alimento ou é combinação). Esse teste ainda revelou que "cadeira" e "cadeiras" viravam dois grupos e duas chamadas; o agrupamento agora usa a forma singular.
+- Testes existentes adaptados a mudanças **intencionais**: após uma falha a IA fica bloqueada pelo tempo informado (o teste agora avança o relógio) e o dia ganhou `pending_count` e `complete`.
+- Testes: **491 passando** (disjuntor, entrada manual, lançamentos em espera, worker, resolução manual, isolamento, restrições, timer do worker).
+
+---
+
 ## Phase 5: the food diary (log meals, daily total per meal)
 **Data:** 2026-12-07 11:47
 

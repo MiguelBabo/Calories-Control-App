@@ -251,6 +251,14 @@ export function createMealParserService({ foodRepository, foodDictionary, aiFood
   }
 
   return {
+    // Resolves the text of ONE food the way parse() would, without totals. The pending-entry
+    // worker uses it to retry a food that the AI could not resolve earlier.
+    async resolveText(text, userId) {
+      await foodDictionary.ensureLoaded();
+      const prepared = prepareText(text);
+      return prepared ? resolvePart(prepared, userId) : [];
+    },
+
     async parse(text, { userId }) {
       await foodDictionary.ensureLoaded();
 

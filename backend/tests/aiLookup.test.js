@@ -226,17 +226,28 @@ describe('unknown food -> AI -> stored -> shown', () => {
     expect(alias).toBeTruthy(); // and the new wording now resolves for free
   });
 
-  it('a failed attempt does not poison later ones', async () => {
-    const { gemini, lookup } = setup(async (_name, n) => {
-      if (n === 1)
-        throw new GeminiError('UNAVAILABLE', 'down', { retryAfterSeconds: 30, estimated: true });
-      return aiAnswer();
-    });
+  it('a failed attempt does not poison later ones: the AI is used again once the wait is over', async () => {
+    let clock = new Date('2026-12-07T12:00:00Z');
+    const { gemini, lookup } = setup(
+      async (_name, n) => {
+        if (n === 1)
+          throw new GeminiError('UNAVAILABLE', 'down', { retryAfterSeconds: 30, estimated: true });
+        return aiAnswer();
+      },
+      { now: () => clock },
+    );
 
     expect((await lookup('bolo de cenoura')).status).toBe(503);
-    const second = await lookup('bolo de cenoura');
-    expect(second.status).toBe(200);
-    expect(second.body.source).toBe('ai');
+
+    // while the wait lasts the AI is not called again (and the answer is instant)
+    const during = await lookup('bolo de cenoura');
+    expect(during.status).toBe(503);
+    expect(gemini.calls).toHaveLength(1);
+
+    clock = new Date(clock.getTime() + 31_000);
+    const after = await lookup('bolo de cenoura');
+    expect(after.status).toBe(200);
+    expect(after.body.source).toBe('ai');
     expect(gemini.calls).toHaveLength(2);
   });
 });

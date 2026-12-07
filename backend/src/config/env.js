@@ -39,6 +39,9 @@ const envSchema = z.object({
   GEMINI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(20000),
   // Shared key: limits how many AI lookups ONE user may trigger per minute.
   AI_LOOKUPS_PER_MINUTE: z.coerce.number().int().min(1).max(60).default(6),
+  // Retries of entries waiting for the AI. 0 disables the worker.
+  PENDING_WORKER_INTERVAL_MS: z.coerce.number().int().min(0).max(3_600_000).default(30_000),
+  PENDING_MAX_PER_TICK: z.coerce.number().int().min(1).max(20).default(3),
   // Time zone of the family: decides what "today" is (the server itself runs in UTC).
   APP_TIMEZONE: z
     .string()

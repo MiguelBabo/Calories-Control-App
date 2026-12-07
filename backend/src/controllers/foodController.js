@@ -10,6 +10,10 @@ export function createFoodController(foodService) {
       res.json(await foodService.lookup(query, { force, userId: req.user.id }));
     },
 
+    async manual(req, res) {
+      res.status(201).json(await foodService.createManual(req.user.id, req.body));
+    },
+
     async get(req, res) {
       res.json({ food: await foodService.getById(req.validated.params.id) });
     },

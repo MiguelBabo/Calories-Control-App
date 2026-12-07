@@ -282,7 +282,14 @@ describe('GET /entries (the day)', () => {
   it('is empty for a day with nothing logged', async () => {
     const { day } = setup();
     const res = await day('2026-01-15');
-    expect(res.body).toEqual({ date: '2026-01-15', total_kcal: 0, entries_count: 0, meals: [] });
+    expect(res.body).toEqual({
+      date: '2026-01-15',
+      total_kcal: 0,
+      entries_count: 0,
+      pending_count: 0,
+      complete: true,
+      meals: [],
+    });
   });
 
   it('does not mix days', async () => {
