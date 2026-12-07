@@ -24,7 +24,7 @@ export function buildTestApp(overrides = {}) {
 
 export async function resetDatabase() {
   assertLocalDatabase(env.DATABASE_URL);
-  await db.raw('truncate table users restart identity cascade');
+  await db.raw('truncate table food_aliases, foods, users restart identity cascade');
 }
 
 export async function insertUser({

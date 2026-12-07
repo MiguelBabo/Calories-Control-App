@@ -16,7 +16,8 @@
     "migrate:make": "knex migrate:make",
     "migrate:test": "cross-env NODE_ENV=test knex migrate:latest",
     "seed": "knex seed:run",
-    "create-admin": "node scripts/create-admin.js"
+    "create-admin": "node scripts/create-admin.js",
+    "seed:review": "node scripts/generate-seed-review.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

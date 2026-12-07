@@ -73,14 +73,15 @@ CaloriesControlApp/
 
 **users**: id (uuid), name, email (unique), password_hash, role (`user`|`admin`), created_at.
 
-**foods** (global):
+**foods** (global) — *implementado na Fase 2, com ajustes em relação ao rascunho inicial*:
 - id, `name` (canônico, pt-BR), `name_normalized` (**unique**)
 - `food_type`: `simple` | `composite`
-- `food_group` (ex.: cereais, leguminosas, carnes, laticínios, bebidas, ultraprocessados...)
-- `kcal_per_100g` (ou por 100 ml), `unit_type` (`g` | `ml` | `unit`)
-- `default_serving_qty`, `default_serving_desc` (ex.: "1 concha", "1 fatia")
-- `source`: `seed` | `ai` | `manual` | `admin`
-- `confidence` (para registros de IA), `reviewed_by`, `reviewed_at`, timestamps
+- `food_group` (slug, ex.: `cereais_massas`, `carne_bovina`, `bebidas`, `lanches_fast_food`...)
+- `kcal_per_100` (por 100 g ou por 100 ml) e `base_unit` (`g` | `ml`)
+- `serving_label` + `serving_size` (medida caseira típica em g/ml, ex.: "concha" = 80). A quantidade na refeição é sempre guardada em g/ml; "unidades" são `n × serving_size`
+- `source`: `taco` | `estimate` | `ai` | `manual` | `admin`, mais `source_ref` (ex.: "TACO 4ª ed., nº 3")
+- `confidence` (`high`/`medium`/`low`), `needs_review` (fila do admin), `reviewed_by`, `reviewed_at`, timestamps
+- Constraints no banco: valores de `food_type`/`base_unit`/`source`/`confidence`, `0 ≤ kcal ≤ 950`, `serving_size > 0`
 
 **food_aliases**: id, food_id → foods, `alias_normalized` (unique). Cobre "rice", "arroz", "arroz branco" etc.
 

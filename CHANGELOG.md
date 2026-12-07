@@ -5,6 +5,20 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Phase 2: foods database, TACO-based seed (200 foods) and search endpoint
+**Data:** 2026-12-07 00:51
+
+- **Migration `foods` + `food_aliases`** (extensão `pg_trgm`, índices GIN, constraints de domínio). Ajustes ao rascunho: `kcal_per_100` + `base_unit` (g/ml), `serving_label` + `serving_size`, `source` ∈ `taco|estimate|ai|manual|admin`, `needs_review`. Documentado no [PLANNING.md](PLANNING.md).
+- **Fonte dos dados:** planilha **oficial** da TACO 4ª ed. baixada do site do NEPA/UNICAMP e lida diretamente do XML (597/597 linhas). Conferida contra um espelho de terceiros do GitHub: 0 divergências nos valores numéricos, mas o espelho tinha perdido valores (ex.: azeite e óleos vinham como `NA`), por isso ele **não** é usado como fonte. Extrato versionado em `backend/seeds/data/taco-4ed.json` (591 alimentos com kcal numérico).
+- **Seed de 200 alimentos** (`backend/seeds/data/foods.js`): **177 da TACO** (valor oficial) e **23 estimativas** para itens fora da TACO (pizza, hot-dog, salsicha, leite fluido, X-burger etc.), todas com `needs_review = true` e `confidence = low`. Cobre arroz, feijões, 20 cortes bovinos, aves, suínos, peixes, embutidos, pães, verduras, legumes, frutas, cafés, bebidas, lanches, pizzas e pratos preparados; 370 nomes alternativos (inclui inglês). Seed idempotente: nunca sobrescreve correção feita por admin.
+- **Lista para revisão:** [docs/SEED_REVIEW.md](docs/SEED_REVIEW.md) (gerada por `npm run seed:review -w backend`). **O seed ainda NÃO foi aplicado no Supabase, aguardando revisão.**
+- **`GET /foods/search?q=&limit=`** e **`GET /foods/:id`** (autenticados): busca ranqueada por nome e alias, sem acento/pontuação, em 4 níveis (exato, prefixo, todas as palavras começando palavras, fuzzy por trigrama que tolera erro de digitação). Quando nada é encontrado devolve lista vazia; o fallback com Gemini entra na Fase 3.
+- `validate()` agora aceita `query` e `params` (resultado em `req.validated`, pois no Express 5 `req.query` é somente leitura).
+- Testes: 58 passando (integridade do seed, idempotência, busca por acento/alias/typo/multi-palavra, injeção SQL, validações).
+- Correção durante o desenvolvimento: casamento de palavras passou a ser por **início de palavra** (antes "oz" casava dentro de "arroz").
+
+---
+
 ## Safety guard for tests and transparent bcrypt hash upgrade
 **Data:** 2026-12-07 00:39
 

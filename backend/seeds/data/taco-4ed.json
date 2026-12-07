@@ -1,0 +1,3559 @@
+{
+ "meta": {
+  "source": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição ampliada e revisada, 2011",
+  "publisher": "NEPA/UNICAMP",
+  "url": "https://nepa.unicamp.br/publicacoes/tabela-taco-excel/",
+  "retrievedAt": "2026-12-07",
+  "field": "Energia (kcal) por 100 g da parte comestível, arredondada para inteiro como na publicação",
+  "notes": "Extraído da planilha oficial do NEPA e conferido contra espelho de terceiros (0 divergências nos valores numéricos). Itens sem valor numérico (*, NA, Tr) foram omitidos.",
+  "count": 591
+ },
+ "foods": [
+  {
+   "id": 1,
+   "category": "Cereais e derivados",
+   "name": "Arroz, integral, cozido",
+   "kcal": 124
+  },
+  {
+   "id": 2,
+   "category": "Cereais e derivados",
+   "name": "Arroz, integral, cru",
+   "kcal": 360
+  },
+  {
+   "id": 3,
+   "category": "Cereais e derivados",
+   "name": "Arroz, tipo 1, cozido",
+   "kcal": 128
+  },
+  {
+   "id": 4,
+   "category": "Cereais e derivados",
+   "name": "Arroz, tipo 1, cru",
+   "kcal": 358
+  },
+  {
+   "id": 5,
+   "category": "Cereais e derivados",
+   "name": "Arroz, tipo 2, cozido",
+   "kcal": 130
+  },
+  {
+   "id": 6,
+   "category": "Cereais e derivados",
+   "name": "Arroz, tipo 2, cru",
+   "kcal": 358
+  },
+  {
+   "id": 7,
+   "category": "Cereais e derivados",
+   "name": "Aveia, flocos, crua",
+   "kcal": 394
+  },
+  {
+   "id": 8,
+   "category": "Cereais e derivados",
+   "name": "Biscoito, doce, maisena",
+   "kcal": 443
+  },
+  {
+   "id": 9,
+   "category": "Cereais e derivados",
+   "name": "Biscoito, doce, recheado com chocolate",
+   "kcal": 472
+  },
+  {
+   "id": 10,
+   "category": "Cereais e derivados",
+   "name": "Biscoito, doce, recheado com morango",
+   "kcal": 471
+  },
+  {
+   "id": 11,
+   "category": "Cereais e derivados",
+   "name": "Biscoito, doce, wafer, recheado de chocolate",
+   "kcal": 502
+  },
+  {
+   "id": 12,
+   "category": "Cereais e derivados",
+   "name": "Biscoito, doce, wafer, recheado de morango",
+   "kcal": 513
+  },
+  {
+   "id": 13,
+   "category": "Cereais e derivados",
+   "name": "Biscoito, salgado, cream cracker",
+   "kcal": 432
+  },
+  {
+   "id": 14,
+   "category": "Cereais e derivados",
+   "name": "Bolo, mistura para",
+   "kcal": 419
+  },
+  {
+   "id": 15,
+   "category": "Cereais e derivados",
+   "name": "Bolo, pronto, aipim",
+   "kcal": 324
+  },
+  {
+   "id": 16,
+   "category": "Cereais e derivados",
+   "name": "Bolo, pronto, chocolate",
+   "kcal": 410
+  },
+  {
+   "id": 17,
+   "category": "Cereais e derivados",
+   "name": "Bolo, pronto, coco",
+   "kcal": 333
+  },
+  {
+   "id": 18,
+   "category": "Cereais e derivados",
+   "name": "Bolo, pronto, milho",
+   "kcal": 311
+  },
+  {
+   "id": 19,
+   "category": "Cereais e derivados",
+   "name": "Canjica, branca, crua",
+   "kcal": 358
+  },
+  {
+   "id": 20,
+   "category": "Cereais e derivados",
+   "name": "Canjica, com leite integral",
+   "kcal": 112
+  },
+  {
+   "id": 21,
+   "category": "Cereais e derivados",
+   "name": "Cereais, milho, flocos, com sal",
+   "kcal": 370
+  },
+  {
+   "id": 22,
+   "category": "Cereais e derivados",
+   "name": "Cereais, milho, flocos, sem sal",
+   "kcal": 363
+  },
+  {
+   "id": 23,
+   "category": "Cereais e derivados",
+   "name": "Cereais, mingau, milho, infantil",
+   "kcal": 394
+  },
+  {
+   "id": 24,
+   "category": "Cereais e derivados",
+   "name": "Cereais, mistura para vitamina, trigo, cevada e aveia",
+   "kcal": 381
+  },
+  {
+   "id": 25,
+   "category": "Cereais e derivados",
+   "name": "Cereal matinal, milho",
+   "kcal": 365
+  },
+  {
+   "id": 26,
+   "category": "Cereais e derivados",
+   "name": "Cereal matinal, milho, açúcar",
+   "kcal": 377
+  },
+  {
+   "id": 27,
+   "category": "Cereais e derivados",
+   "name": "Creme de arroz, pó",
+   "kcal": 386
+  },
+  {
+   "id": 28,
+   "category": "Cereais e derivados",
+   "name": "Creme de milho, pó",
+   "kcal": 333
+  },
+  {
+   "id": 29,
+   "category": "Cereais e derivados",
+   "name": "Curau, milho verde",
+   "kcal": 78
+  },
+  {
+   "id": 30,
+   "category": "Cereais e derivados",
+   "name": "Curau, milho verde, mistura para",
+   "kcal": 402
+  },
+  {
+   "id": 31,
+   "category": "Cereais e derivados",
+   "name": "Farinha, de arroz, enriquecida",
+   "kcal": 363
+  },
+  {
+   "id": 32,
+   "category": "Número do",
+   "name": "Farinha, de centeio, integral",
+   "kcal": 336
+  },
+  {
+   "id": 33,
+   "category": "Número do",
+   "name": "Farinha, de milho, amarela",
+   "kcal": 351
+  },
+  {
+   "id": 34,
+   "category": "Número do",
+   "name": "Farinha, de rosca",
+   "kcal": 371
+  },
+  {
+   "id": 35,
+   "category": "Número do",
+   "name": "Farinha, de trigo",
+   "kcal": 360
+  },
+  {
+   "id": 36,
+   "category": "Número do",
+   "name": "Farinha, láctea, de cereais",
+   "kcal": 415
+  },
+  {
+   "id": 37,
+   "category": "Número do",
+   "name": "Lasanha, massa fresca, cozida",
+   "kcal": 164
+  },
+  {
+   "id": 38,
+   "category": "Número do",
+   "name": "Lasanha, massa fresca, crua",
+   "kcal": 220
+  },
+  {
+   "id": 39,
+   "category": "Número do",
+   "name": "Macarrão, instantâneo",
+   "kcal": 436
+  },
+  {
+   "id": 40,
+   "category": "Número do",
+   "name": "Macarrão, trigo, cru",
+   "kcal": 371
+  },
+  {
+   "id": 41,
+   "category": "Número do",
+   "name": "Macarrão, trigo, cru, com ovos",
+   "kcal": 371
+  },
+  {
+   "id": 42,
+   "category": "Número do",
+   "name": "Milho, amido, cru",
+   "kcal": 361
+  },
+  {
+   "id": 43,
+   "category": "Número do",
+   "name": "Milho, fubá, cru",
+   "kcal": 353
+  },
+  {
+   "id": 44,
+   "category": "Número do",
+   "name": "Milho, verde, cru",
+   "kcal": 138
+  },
+  {
+   "id": 45,
+   "category": "Número do",
+   "name": "Milho, verde, enlatado, drenado",
+   "kcal": 98
+  },
+  {
+   "id": 46,
+   "category": "Número do",
+   "name": "Mingau tradicional, pó",
+   "kcal": 373
+  },
+  {
+   "id": 47,
+   "category": "Número do",
+   "name": "Pamonha, barra para cozimento, pré-cozida",
+   "kcal": 171
+  },
+  {
+   "id": 48,
+   "category": "Número do",
+   "name": "Pão, aveia, forma",
+   "kcal": 343
+  },
+  {
+   "id": 49,
+   "category": "Número do",
+   "name": "Pão, de soja",
+   "kcal": 309
+  },
+  {
+   "id": 50,
+   "category": "Número do",
+   "name": "Pão, glúten, forma",
+   "kcal": 253
+  },
+  {
+   "id": 51,
+   "category": "Número do",
+   "name": "Pão, milho, forma",
+   "kcal": 292
+  },
+  {
+   "id": 52,
+   "category": "Número do",
+   "name": "Pão, trigo, forma, integral",
+   "kcal": 253
+  },
+  {
+   "id": 53,
+   "category": "Número do",
+   "name": "Pão, trigo, francês",
+   "kcal": 300
+  },
+  {
+   "id": 54,
+   "category": "Número do",
+   "name": "Pão, trigo, sovado",
+   "kcal": 311
+  },
+  {
+   "id": 55,
+   "category": "Número do",
+   "name": "Pastel, de carne, cru",
+   "kcal": 289
+  },
+  {
+   "id": 56,
+   "category": "Número do",
+   "name": "Pastel, de carne, frito",
+   "kcal": 388
+  },
+  {
+   "id": 57,
+   "category": "Número do",
+   "name": "Pastel, de queijo, cru",
+   "kcal": 308
+  },
+  {
+   "id": 58,
+   "category": "Número do",
+   "name": "Pastel, de queijo, frito",
+   "kcal": 422
+  },
+  {
+   "id": 59,
+   "category": "Número do",
+   "name": "Pastel, massa, crua",
+   "kcal": 310
+  },
+  {
+   "id": 60,
+   "category": "Número do",
+   "name": "Pastel, massa, frita",
+   "kcal": 570
+  },
+  {
+   "id": 61,
+   "category": "Número do",
+   "name": "Pipoca, com óleo de soja, sem sal",
+   "kcal": 448
+  },
+  {
+   "id": 62,
+   "category": "Número do",
+   "name": "Polenta, pré-cozida",
+   "kcal": 103
+  },
+  {
+   "id": 63,
+   "category": "Número do",
+   "name": "Torrada, pão francês",
+   "kcal": 377
+  },
+  {
+   "id": 64,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abóbora, cabotian, cozida",
+   "kcal": 48
+  },
+  {
+   "id": 65,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abóbora, cabotian, crua",
+   "kcal": 39
+  },
+  {
+   "id": 66,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abóbora, menina brasileira, crua",
+   "kcal": 14
+  },
+  {
+   "id": 67,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abóbora, moranga, crua",
+   "kcal": 12
+  },
+  {
+   "id": 68,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abóbora, moranga, refogada",
+   "kcal": 29
+  },
+  {
+   "id": 69,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abóbora, pescoço, crua",
+   "kcal": 24
+  },
+  {
+   "id": 70,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abobrinha, italiana, cozida",
+   "kcal": 15
+  },
+  {
+   "id": 71,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abobrinha, italiana, crua",
+   "kcal": 19
+  },
+  {
+   "id": 72,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abobrinha, italiana, refogada",
+   "kcal": 24
+  },
+  {
+   "id": 73,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Abobrinha, paulista, crua",
+   "kcal": 31
+  },
+  {
+   "id": 74,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Acelga, crua",
+   "kcal": 21
+  },
+  {
+   "id": 75,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Agrião, cru",
+   "kcal": 17
+  },
+  {
+   "id": 76,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Aipo, cru",
+   "kcal": 19
+  },
+  {
+   "id": 77,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Alface, americana, crua",
+   "kcal": 9
+  },
+  {
+   "id": 78,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Alface, crespa, crua",
+   "kcal": 11
+  },
+  {
+   "id": 79,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Alface, lisa, crua",
+   "kcal": 14
+  },
+  {
+   "id": 80,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Alface, roxa, crua",
+   "kcal": 13
+  },
+  {
+   "id": 81,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Alfavaca, crua",
+   "kcal": 29
+  },
+  {
+   "id": 82,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Alho, cru",
+   "kcal": 113
+  },
+  {
+   "id": 83,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Alho-poró, cru",
+   "kcal": 32
+  },
+  {
+   "id": 84,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Almeirão, cru",
+   "kcal": 18
+  },
+  {
+   "id": 85,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Almeirão, refogado",
+   "kcal": 65
+  },
+  {
+   "id": 86,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Batata, baroa, cozida",
+   "kcal": 80
+  },
+  {
+   "id": 87,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Batata, baroa, crua",
+   "kcal": 101
+  },
+  {
+   "id": 88,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Batata, doce, cozida",
+   "kcal": 77
+  },
+  {
+   "id": 89,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Batata, doce, crua",
+   "kcal": 118
+  },
+  {
+   "id": 90,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Batata, frita, tipo chips, industrializada",
+   "kcal": 543
+  },
+  {
+   "id": 91,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Batata, inglesa, cozida",
+   "kcal": 52
+  },
+  {
+   "id": 92,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Batata, inglesa, crua",
+   "kcal": 64
+  },
+  {
+   "id": 93,
+   "category": "Verduras, hortaliças e derivados",
+   "name": "Batata, inglesa, frita",
+   "kcal": 267
+  },
+  {
+   "id": 94,
+   "category": "Número do",
+   "name": "Batata, inglesa, sauté",
+   "kcal": 68
+  },
+  {
+   "id": 95,
+   "category": "Número do",
+   "name": "Berinjela, cozida",
+   "kcal": 19
+  },
+  {
+   "id": 96,
+   "category": "Número do",
+   "name": "Berinjela, crua",
+   "kcal": 20
+  },
+  {
+   "id": 97,
+   "category": "Número do",
+   "name": "Beterraba, cozida",
+   "kcal": 32
+  },
+  {
+   "id": 98,
+   "category": "Número do",
+   "name": "Beterraba, crua",
+   "kcal": 49
+  },
+  {
+   "id": 99,
+   "category": "Número do",
+   "name": "Biscoito, polvilho doce",
+   "kcal": 438
+  },
+  {
+   "id": 100,
+   "category": "Número do",
+   "name": "Brócolis, cozido",
+   "kcal": 25
+  },
+  {
+   "id": 101,
+   "category": "Número do",
+   "name": "Brócolis, cru",
+   "kcal": 25
+  },
+  {
+   "id": 102,
+   "category": "Número do",
+   "name": "Cará, cozido",
+   "kcal": 78
+  },
+  {
+   "id": 103,
+   "category": "Número do",
+   "name": "Cará, cru",
+   "kcal": 96
+  },
+  {
+   "id": 104,
+   "category": "Número do",
+   "name": "Caruru, cru",
+   "kcal": 34
+  },
+  {
+   "id": 105,
+   "category": "Número do",
+   "name": "Catalonha, crua",
+   "kcal": 24
+  },
+  {
+   "id": 106,
+   "category": "Número do",
+   "name": "Catalonha, refogada",
+   "kcal": 63
+  },
+  {
+   "id": 107,
+   "category": "Número do",
+   "name": "Cebola, crua",
+   "kcal": 39
+  },
+  {
+   "id": 108,
+   "category": "Número do",
+   "name": "Cebolinha, crua",
+   "kcal": 20
+  },
+  {
+   "id": 109,
+   "category": "Número do",
+   "name": "Cenoura, cozida",
+   "kcal": 30
+  },
+  {
+   "id": 110,
+   "category": "Número do",
+   "name": "Cenoura, crua",
+   "kcal": 34
+  },
+  {
+   "id": 111,
+   "category": "Número do",
+   "name": "Chicória, crua",
+   "kcal": 14
+  },
+  {
+   "id": 112,
+   "category": "Número do",
+   "name": "Chuchu, cozido",
+   "kcal": 19
+  },
+  {
+   "id": 113,
+   "category": "Número do",
+   "name": "Chuchu, cru",
+   "kcal": 17
+  },
+  {
+   "id": 114,
+   "category": "Número do",
+   "name": "Coentro, folhas desidratadas",
+   "kcal": 309
+  },
+  {
+   "id": 115,
+   "category": "Número do",
+   "name": "Couve, manteiga, crua",
+   "kcal": 27
+  },
+  {
+   "id": 116,
+   "category": "Número do",
+   "name": "Couve, manteiga, refogada",
+   "kcal": 90
+  },
+  {
+   "id": 117,
+   "category": "Número do",
+   "name": "Couve-flor, crua",
+   "kcal": 23
+  },
+  {
+   "id": 118,
+   "category": "Número do",
+   "name": "Couve-flor, cozida",
+   "kcal": 19
+  },
+  {
+   "id": 119,
+   "category": "Número do",
+   "name": "Espinafre, Nova Zelândia, cru",
+   "kcal": 16
+  },
+  {
+   "id": 120,
+   "category": "Número do",
+   "name": "Espinafre, Nova Zelândia, refogado",
+   "kcal": 67
+  },
+  {
+   "id": 121,
+   "category": "Número do",
+   "name": "Farinha, de mandioca, crua",
+   "kcal": 361
+  },
+  {
+   "id": 122,
+   "category": "Número do",
+   "name": "Farinha, de mandioca, torrada",
+   "kcal": 365
+  },
+  {
+   "id": 123,
+   "category": "Número do",
+   "name": "Farinha, de puba",
+   "kcal": 360
+  },
+  {
+   "id": 124,
+   "category": "Número do",
+   "name": "Fécula, de mandioca",
+   "kcal": 331
+  },
+  {
+   "id": 125,
+   "category": "Número do",
+   "name": "Feijão, broto, cru",
+   "kcal": 39
+  },
+  {
+   "id": 126,
+   "category": "Número do",
+   "name": "Inhame, cru",
+   "kcal": 97
+  },
+  {
+   "id": 127,
+   "category": "Número do",
+   "name": "Jiló, cru",
+   "kcal": 27
+  },
+  {
+   "id": 128,
+   "category": "Número do",
+   "name": "Jurubeba, crua",
+   "kcal": 126
+  },
+  {
+   "id": 129,
+   "category": "Número do",
+   "name": "Mandioca, cozida",
+   "kcal": 125
+  },
+  {
+   "id": 130,
+   "category": "Número do",
+   "name": "Mandioca, crua",
+   "kcal": 151
+  },
+  {
+   "id": 131,
+   "category": "Número do",
+   "name": "Mandioca, farofa, temperada",
+   "kcal": 406
+  },
+  {
+   "id": 132,
+   "category": "Número do",
+   "name": "Mandioca, frita",
+   "kcal": 300
+  },
+  {
+   "id": 133,
+   "category": "Número do",
+   "name": "Manjericão, cru",
+   "kcal": 21
+  },
+  {
+   "id": 134,
+   "category": "Número do",
+   "name": "Maxixe, cru",
+   "kcal": 14
+  },
+  {
+   "id": 135,
+   "category": "Número do",
+   "name": "Mostarda, folha, crua",
+   "kcal": 18
+  },
+  {
+   "id": 136,
+   "category": "Número do",
+   "name": "Nhoque, batata, cozido",
+   "kcal": 181
+  },
+  {
+   "id": 137,
+   "category": "Número do",
+   "name": "Nabo, cru",
+   "kcal": 18
+  },
+  {
+   "id": 138,
+   "category": "Número do",
+   "name": "Palmito, juçara, em conserva",
+   "kcal": 23
+  },
+  {
+   "id": 139,
+   "category": "Número do",
+   "name": "Palmito, pupunha, em conserva",
+   "kcal": 29
+  },
+  {
+   "id": 140,
+   "category": "Número do",
+   "name": "Pão, de queijo, assado",
+   "kcal": 363
+  },
+  {
+   "id": 141,
+   "category": "Número do",
+   "name": "Pão, de queijo, cru",
+   "kcal": 295
+  },
+  {
+   "id": 142,
+   "category": "Número do",
+   "name": "Pepino, cru",
+   "kcal": 10
+  },
+  {
+   "id": 143,
+   "category": "Número do",
+   "name": "Pimentão, amarelo, cru",
+   "kcal": 28
+  },
+  {
+   "id": 144,
+   "category": "Número do",
+   "name": "Pimentão, verde, cru",
+   "kcal": 21
+  },
+  {
+   "id": 145,
+   "category": "Número do",
+   "name": "Pimentão, vermelho, cru",
+   "kcal": 23
+  },
+  {
+   "id": 146,
+   "category": "Número do",
+   "name": "Polvilho, doce",
+   "kcal": 351
+  },
+  {
+   "id": 147,
+   "category": "Número do",
+   "name": "Quiabo, cru",
+   "kcal": 30
+  },
+  {
+   "id": 148,
+   "category": "Número do",
+   "name": "Rabanete, cru",
+   "kcal": 14
+  },
+  {
+   "id": 149,
+   "category": "Número do",
+   "name": "Repolho, branco, cru",
+   "kcal": 17
+  },
+  {
+   "id": 150,
+   "category": "Número do",
+   "name": "Repolho, roxo, cru",
+   "kcal": 31
+  },
+  {
+   "id": 151,
+   "category": "Número do",
+   "name": "Repolho, roxo, refogado",
+   "kcal": 42
+  },
+  {
+   "id": 152,
+   "category": "Número do",
+   "name": "Rúcula, crua",
+   "kcal": 13
+  },
+  {
+   "id": 153,
+   "category": "Número do",
+   "name": "Salsa, crua",
+   "kcal": 33
+  },
+  {
+   "id": 154,
+   "category": "Número do",
+   "name": "Seleta de legumes, enlatada",
+   "kcal": 57
+  },
+  {
+   "id": 155,
+   "category": "Número do",
+   "name": "Serralha, crua",
+   "kcal": 30
+  },
+  {
+   "id": 156,
+   "category": "Número do",
+   "name": "Taioba, crua",
+   "kcal": 34
+  },
+  {
+   "id": 157,
+   "category": "Número do",
+   "name": "Tomate, com semente, cru",
+   "kcal": 15
+  },
+  {
+   "id": 158,
+   "category": "Número do",
+   "name": "Tomate, extrato",
+   "kcal": 61
+  },
+  {
+   "id": 159,
+   "category": "Número do",
+   "name": "Tomate, molho industrializado",
+   "kcal": 38
+  },
+  {
+   "id": 160,
+   "category": "Número do",
+   "name": "Tomate, purê",
+   "kcal": 28
+  },
+  {
+   "id": 161,
+   "category": "Número do",
+   "name": "Tomate, salada",
+   "kcal": 21
+  },
+  {
+   "id": 162,
+   "category": "Número do",
+   "name": "Vagem, crua",
+   "kcal": 25
+  },
+  {
+   "id": 163,
+   "category": "Frutas e derivados",
+   "name": "Abacate, cru",
+   "kcal": 96
+  },
+  {
+   "id": 164,
+   "category": "Frutas e derivados",
+   "name": "Abacaxi, cru",
+   "kcal": 48
+  },
+  {
+   "id": 165,
+   "category": "Frutas e derivados",
+   "name": "Abacaxi, polpa, congelada",
+   "kcal": 31
+  },
+  {
+   "id": 166,
+   "category": "Frutas e derivados",
+   "name": "Abiu, cru",
+   "kcal": 62
+  },
+  {
+   "id": 167,
+   "category": "Frutas e derivados",
+   "name": "Açaí, polpa, com xarope de guaraná e glucose",
+   "kcal": 110
+  },
+  {
+   "id": 168,
+   "category": "Frutas e derivados",
+   "name": "Açaí, polpa, congelada",
+   "kcal": 58
+  },
+  {
+   "id": 169,
+   "category": "Frutas e derivados",
+   "name": "Acerola, crua",
+   "kcal": 33
+  },
+  {
+   "id": 170,
+   "category": "Frutas e derivados",
+   "name": "Acerola, polpa, congelada",
+   "kcal": 22
+  },
+  {
+   "id": 171,
+   "category": "Frutas e derivados",
+   "name": "Ameixa, calda, enlatada",
+   "kcal": 183
+  },
+  {
+   "id": 172,
+   "category": "Frutas e derivados",
+   "name": "Ameixa, crua",
+   "kcal": 53
+  },
+  {
+   "id": 173,
+   "category": "Frutas e derivados",
+   "name": "Ameixa, em calda, enlatada, drenada",
+   "kcal": 177
+  },
+  {
+   "id": 174,
+   "category": "Frutas e derivados",
+   "name": "Atemóia, crua",
+   "kcal": 97
+  },
+  {
+   "id": 175,
+   "category": "Frutas e derivados",
+   "name": "Banana, da terra, crua",
+   "kcal": 128
+  },
+  {
+   "id": 176,
+   "category": "Frutas e derivados",
+   "name": "Banana, doce em barra",
+   "kcal": 280
+  },
+  {
+   "id": 177,
+   "category": "Frutas e derivados",
+   "name": "Banana, figo, crua",
+   "kcal": 105
+  },
+  {
+   "id": 178,
+   "category": "Frutas e derivados",
+   "name": "Banana, maçã, crua",
+   "kcal": 87
+  },
+  {
+   "id": 179,
+   "category": "Frutas e derivados",
+   "name": "Banana, nanica, crua",
+   "kcal": 92
+  },
+  {
+   "id": 180,
+   "category": "Frutas e derivados",
+   "name": "Banana, ouro, crua",
+   "kcal": 112
+  },
+  {
+   "id": 181,
+   "category": "Frutas e derivados",
+   "name": "Banana, pacova, crua",
+   "kcal": 78
+  },
+  {
+   "id": 182,
+   "category": "Frutas e derivados",
+   "name": "Banana, prata, crua",
+   "kcal": 98
+  },
+  {
+   "id": 183,
+   "category": "Frutas e derivados",
+   "name": "Cacau, cru",
+   "kcal": 74
+  },
+  {
+   "id": 184,
+   "category": "Frutas e derivados",
+   "name": "Cajá-Manga, cru",
+   "kcal": 46
+  },
+  {
+   "id": 185,
+   "category": "Frutas e derivados",
+   "name": "Cajá, polpa, congelada",
+   "kcal": 26
+  },
+  {
+   "id": 186,
+   "category": "Frutas e derivados",
+   "name": "Caju, cru",
+   "kcal": 43
+  },
+  {
+   "id": 187,
+   "category": "Frutas e derivados",
+   "name": "Caju, polpa, congelada",
+   "kcal": 37
+  },
+  {
+   "id": 188,
+   "category": "Número do",
+   "name": "Caju, suco concentrado, envasado",
+   "kcal": 45
+  },
+  {
+   "id": 189,
+   "category": "Número do",
+   "name": "Caqui, chocolate, cru",
+   "kcal": 71
+  },
+  {
+   "id": 190,
+   "category": "Número do",
+   "name": "Carambola, crua",
+   "kcal": 46
+  },
+  {
+   "id": 191,
+   "category": "Número do",
+   "name": "Ciriguela, crua",
+   "kcal": 76
+  },
+  {
+   "id": 192,
+   "category": "Número do",
+   "name": "Cupuaçu, cru",
+   "kcal": 49
+  },
+  {
+   "id": 193,
+   "category": "Número do",
+   "name": "Cupuaçu, polpa, congelada",
+   "kcal": 49
+  },
+  {
+   "id": 194,
+   "category": "Número do",
+   "name": "Figo, cru",
+   "kcal": 41
+  },
+  {
+   "id": 195,
+   "category": "Número do",
+   "name": "Figo, enlatado, em calda",
+   "kcal": 184
+  },
+  {
+   "id": 196,
+   "category": "Número do",
+   "name": "Fruta-pão, crua",
+   "kcal": 67
+  },
+  {
+   "id": 197,
+   "category": "Número do",
+   "name": "Goiaba, branca, com casca, crua",
+   "kcal": 52
+  },
+  {
+   "id": 198,
+   "category": "Número do",
+   "name": "Goiaba, doce em pasta",
+   "kcal": 269
+  },
+  {
+   "id": 199,
+   "category": "Número do",
+   "name": "Goiaba, doce, cascão",
+   "kcal": 286
+  },
+  {
+   "id": 200,
+   "category": "Número do",
+   "name": "Goiaba, vermelha, com casca, crua",
+   "kcal": 54
+  },
+  {
+   "id": 201,
+   "category": "Número do",
+   "name": "Graviola, crua",
+   "kcal": 62
+  },
+  {
+   "id": 202,
+   "category": "Número do",
+   "name": "Graviola, polpa, congelada",
+   "kcal": 38
+  },
+  {
+   "id": 203,
+   "category": "Número do",
+   "name": "Jabuticaba, crua",
+   "kcal": 58
+  },
+  {
+   "id": 204,
+   "category": "Número do",
+   "name": "Jaca, crua",
+   "kcal": 88
+  },
+  {
+   "id": 205,
+   "category": "Número do",
+   "name": "Jambo, cru",
+   "kcal": 27
+  },
+  {
+   "id": 206,
+   "category": "Número do",
+   "name": "Jamelão, cru",
+   "kcal": 41
+  },
+  {
+   "id": 207,
+   "category": "Número do",
+   "name": "Kiwi, cru",
+   "kcal": 51
+  },
+  {
+   "id": 208,
+   "category": "Número do",
+   "name": "Laranja, baía, crua",
+   "kcal": 45
+  },
+  {
+   "id": 209,
+   "category": "Número do",
+   "name": "Laranja, baía, suco",
+   "kcal": 37
+  },
+  {
+   "id": 210,
+   "category": "Número do",
+   "name": "Laranja, da terra, crua",
+   "kcal": 51
+  },
+  {
+   "id": 211,
+   "category": "Número do",
+   "name": "Laranja, da terra, suco",
+   "kcal": 41
+  },
+  {
+   "id": 212,
+   "category": "Número do",
+   "name": "Laranja, lima, crua",
+   "kcal": 46
+  },
+  {
+   "id": 213,
+   "category": "Número do",
+   "name": "Laranja, lima, suco",
+   "kcal": 39
+  },
+  {
+   "id": 214,
+   "category": "Número do",
+   "name": "Laranja, pêra, crua",
+   "kcal": 37
+  },
+  {
+   "id": 215,
+   "category": "Número do",
+   "name": "Laranja, pêra, suco",
+   "kcal": 33
+  },
+  {
+   "id": 216,
+   "category": "Número do",
+   "name": "Laranja, valência, crua",
+   "kcal": 46
+  },
+  {
+   "id": 217,
+   "category": "Número do",
+   "name": "Laranja, valência, suco",
+   "kcal": 36
+  },
+  {
+   "id": 218,
+   "category": "Número do",
+   "name": "Limão, cravo, suco",
+   "kcal": 14
+  },
+  {
+   "id": 219,
+   "category": "Número do",
+   "name": "Limão, galego, suco",
+   "kcal": 22
+  },
+  {
+   "id": 220,
+   "category": "Número do",
+   "name": "Limão, tahiti, cru",
+   "kcal": 32
+  },
+  {
+   "id": 221,
+   "category": "Número do",
+   "name": "Maçã, Argentina, com casca, crua",
+   "kcal": 63
+  },
+  {
+   "id": 222,
+   "category": "Número do",
+   "name": "Maçã, Fuji, com casca, crua",
+   "kcal": 56
+  },
+  {
+   "id": 223,
+   "category": "Número do",
+   "name": "Macaúba, crua",
+   "kcal": 404
+  },
+  {
+   "id": 224,
+   "category": "Número do",
+   "name": "Mamão, doce em calda, drenado",
+   "kcal": 196
+  },
+  {
+   "id": 225,
+   "category": "Número do",
+   "name": "Mamão, Formosa, cru",
+   "kcal": 45
+  },
+  {
+   "id": 226,
+   "category": "Número do",
+   "name": "Mamão, Papaia, cru",
+   "kcal": 40
+  },
+  {
+   "id": 227,
+   "category": "Número do",
+   "name": "Mamão verde, doce em calda, drenado",
+   "kcal": 209
+  },
+  {
+   "id": 228,
+   "category": "Número do",
+   "name": "Manga, Haden, crua",
+   "kcal": 64
+  },
+  {
+   "id": 229,
+   "category": "Número do",
+   "name": "Manga, Palmer, crua",
+   "kcal": 72
+  },
+  {
+   "id": 230,
+   "category": "Número do",
+   "name": "Manga, polpa, congelada",
+   "kcal": 48
+  },
+  {
+   "id": 231,
+   "category": "Número do",
+   "name": "Manga, Tommy Atkins, crua",
+   "kcal": 51
+  },
+  {
+   "id": 232,
+   "category": "Número do",
+   "name": "Maracujá, cru",
+   "kcal": 68
+  },
+  {
+   "id": 233,
+   "category": "Número do",
+   "name": "Maracujá, polpa, congelada",
+   "kcal": 39
+  },
+  {
+   "id": 234,
+   "category": "Número do",
+   "name": "Maracujá, suco concentrado, envasado",
+   "kcal": 42
+  },
+  {
+   "id": 235,
+   "category": "Número do",
+   "name": "Melancia, crua",
+   "kcal": 33
+  },
+  {
+   "id": 236,
+   "category": "Número do",
+   "name": "Melão, cru",
+   "kcal": 29
+  },
+  {
+   "id": 237,
+   "category": "Número do",
+   "name": "Mexerica, Murcote, crua",
+   "kcal": 58
+  },
+  {
+   "id": 238,
+   "category": "Número do",
+   "name": "Mexerica, Rio, crua",
+   "kcal": 37
+  },
+  {
+   "id": 239,
+   "category": "Número do",
+   "name": "Morango, cru",
+   "kcal": 30
+  },
+  {
+   "id": 240,
+   "category": "Número do",
+   "name": "Nêspera, crua",
+   "kcal": 43
+  },
+  {
+   "id": 241,
+   "category": "Número do",
+   "name": "Pequi, cru",
+   "kcal": 205
+  },
+  {
+   "id": 242,
+   "category": "Número do",
+   "name": "Pêra, Park, crua",
+   "kcal": 61
+  },
+  {
+   "id": 243,
+   "category": "Número do",
+   "name": "Pêra, Williams, crua",
+   "kcal": 53
+  },
+  {
+   "id": 244,
+   "category": "Número do",
+   "name": "Pêssego, Aurora, cru",
+   "kcal": 36
+  },
+  {
+   "id": 245,
+   "category": "Número do",
+   "name": "Pêssego, enlatado, em calda",
+   "kcal": 63
+  },
+  {
+   "id": 246,
+   "category": "Número do",
+   "name": "Pinha, crua",
+   "kcal": 88
+  },
+  {
+   "id": 247,
+   "category": "Número do",
+   "name": "Pitanga, crua",
+   "kcal": 41
+  },
+  {
+   "id": 248,
+   "category": "Número do",
+   "name": "Pitanga, polpa, congelada",
+   "kcal": 19
+  },
+  {
+   "id": 249,
+   "category": "Número do",
+   "name": "Romã, crua",
+   "kcal": 56
+  },
+  {
+   "id": 250,
+   "category": "Número do",
+   "name": "Tamarindo, cru",
+   "kcal": 276
+  },
+  {
+   "id": 251,
+   "category": "Número do",
+   "name": "Tangerina, Poncã, crua",
+   "kcal": 38
+  },
+  {
+   "id": 252,
+   "category": "Número do",
+   "name": "Tangerina, Poncã, suco",
+   "kcal": 36
+  },
+  {
+   "id": 253,
+   "category": "Número do",
+   "name": "Tucumã, cru",
+   "kcal": 262
+  },
+  {
+   "id": 254,
+   "category": "Número do",
+   "name": "Umbu, cru",
+   "kcal": 37
+  },
+  {
+   "id": 255,
+   "category": "Número do",
+   "name": "Umbu, polpa, congelada",
+   "kcal": 34
+  },
+  {
+   "id": 256,
+   "category": "Número do",
+   "name": "Uva, Itália, crua",
+   "kcal": 53
+  },
+  {
+   "id": 257,
+   "category": "Número do",
+   "name": "Uva, Rubi, crua",
+   "kcal": 49
+  },
+  {
+   "id": 258,
+   "category": "Número do",
+   "name": "Uva, suco concentrado, envasado",
+   "kcal": 58
+  },
+  {
+   "id": 259,
+   "category": "Gorduras e óleos",
+   "name": "Azeite, de dendê",
+   "kcal": 884
+  },
+  {
+   "id": 260,
+   "category": "Gorduras e óleos",
+   "name": "Azeite, de oliva, extra virgem",
+   "kcal": 884
+  },
+  {
+   "id": 261,
+   "category": "Gorduras e óleos",
+   "name": "Manteiga, com sal",
+   "kcal": 726
+  },
+  {
+   "id": 262,
+   "category": "Gorduras e óleos",
+   "name": "Manteiga, sem sal",
+   "kcal": 758
+  },
+  {
+   "id": 263,
+   "category": "Gorduras e óleos",
+   "name": "Margarina, com óleo hidrogenado, com sal (65% de lipídeos)",
+   "kcal": 596
+  },
+  {
+   "id": 264,
+   "category": "Gorduras e óleos",
+   "name": "Margarina, com óleo hidrogenado, sem sal (80% de lipídeos)",
+   "kcal": 723
+  },
+  {
+   "id": 265,
+   "category": "Gorduras e óleos",
+   "name": "Margarina, com óleo interesterificado, com sal (65%de lipídeos)",
+   "kcal": 594
+  },
+  {
+   "id": 266,
+   "category": "Gorduras e óleos",
+   "name": "Margarina, com óleo interesterificado, sem sal (65% de lipídeos)",
+   "kcal": 593
+  },
+  {
+   "id": 267,
+   "category": "Gorduras e óleos",
+   "name": "Óleo, de babaçu",
+   "kcal": 884
+  },
+  {
+   "id": 268,
+   "category": "Gorduras e óleos",
+   "name": "Óleo, de canola",
+   "kcal": 884
+  },
+  {
+   "id": 269,
+   "category": "Gorduras e óleos",
+   "name": "Óleo, de girassol",
+   "kcal": 884
+  },
+  {
+   "id": 270,
+   "category": "Gorduras e óleos",
+   "name": "Óleo, de milho",
+   "kcal": 884
+  },
+  {
+   "id": 271,
+   "category": "Gorduras e óleos",
+   "name": "Óleo, de pequi",
+   "kcal": 884
+  },
+  {
+   "id": 272,
+   "category": "Gorduras e óleos",
+   "name": "Óleo, de soja",
+   "kcal": 884
+  },
+  {
+   "id": 273,
+   "category": "Pescados e frutos do mar",
+   "name": "Abadejo, filé, congelado, assado",
+   "kcal": 112
+  },
+  {
+   "id": 274,
+   "category": "Pescados e frutos do mar",
+   "name": "Abadejo, filé, congelado,cozido",
+   "kcal": 91
+  },
+  {
+   "id": 275,
+   "category": "Pescados e frutos do mar",
+   "name": "Abadejo, filé, congelado, cru",
+   "kcal": 59
+  },
+  {
+   "id": 276,
+   "category": "Pescados e frutos do mar",
+   "name": "Abadejo, filé, congelado, grelhado",
+   "kcal": 130
+  },
+  {
+   "id": 277,
+   "category": "Pescados e frutos do mar",
+   "name": "Atum, conserva em óleo",
+   "kcal": 166
+  },
+  {
+   "id": 278,
+   "category": "Pescados e frutos do mar",
+   "name": "Atum, fresco, cru",
+   "kcal": 118
+  },
+  {
+   "id": 279,
+   "category": "Número do",
+   "name": "Bacalhau, salgado, cru",
+   "kcal": 136
+  },
+  {
+   "id": 280,
+   "category": "Número do",
+   "name": "Bacalhau, salgado, refogado",
+   "kcal": 140
+  },
+  {
+   "id": 281,
+   "category": "Número do",
+   "name": "Cação, posta, com farinha de trigo, frita",
+   "kcal": 208
+  },
+  {
+   "id": 282,
+   "category": "Número do",
+   "name": "Cação, posta, cozida",
+   "kcal": 116
+  },
+  {
+   "id": 283,
+   "category": "Número do",
+   "name": "Cação, posta, crua",
+   "kcal": 83
+  },
+  {
+   "id": 284,
+   "category": "Número do",
+   "name": "Camarão, Rio Grande, grande, cozido",
+   "kcal": 90
+  },
+  {
+   "id": 285,
+   "category": "Número do",
+   "name": "Camarão, Rio Grande, grande, cru",
+   "kcal": 47
+  },
+  {
+   "id": 286,
+   "category": "Número do",
+   "name": "Camarão, Sete Barbas, sem cabeça, com casca, frito",
+   "kcal": 231
+  },
+  {
+   "id": 287,
+   "category": "Número do",
+   "name": "Caranguejo, cozido",
+   "kcal": 83
+  },
+  {
+   "id": 288,
+   "category": "Número do",
+   "name": "Corimba, cru",
+   "kcal": 128
+  },
+  {
+   "id": 289,
+   "category": "Número do",
+   "name": "Corimbatá, assado",
+   "kcal": 261
+  },
+  {
+   "id": 290,
+   "category": "Número do",
+   "name": "Corimbatá, cozido",
+   "kcal": 239
+  },
+  {
+   "id": 291,
+   "category": "Número do",
+   "name": "Corvina de água doce, crua",
+   "kcal": 101
+  },
+  {
+   "id": 292,
+   "category": "Número do",
+   "name": "Corvina do mar, crua",
+   "kcal": 94
+  },
+  {
+   "id": 293,
+   "category": "Número do",
+   "name": "Corvina grande, assada",
+   "kcal": 147
+  },
+  {
+   "id": 294,
+   "category": "Número do",
+   "name": "Corvina grande, cozida",
+   "kcal": 100
+  },
+  {
+   "id": 295,
+   "category": "Número do",
+   "name": "Dourada de água doce, fresca",
+   "kcal": 131
+  },
+  {
+   "id": 296,
+   "category": "Número do",
+   "name": "Lambari, congelado, cru",
+   "kcal": 131
+  },
+  {
+   "id": 297,
+   "category": "Número do",
+   "name": "Lambari, congelado, frito",
+   "kcal": 327
+  },
+  {
+   "id": 298,
+   "category": "Número do",
+   "name": "Lambari, fresco, cru",
+   "kcal": 152
+  },
+  {
+   "id": 299,
+   "category": "Número do",
+   "name": "Manjuba, com farinha de trigo, frita",
+   "kcal": 344
+  },
+  {
+   "id": 300,
+   "category": "Número do",
+   "name": "Manjuba, frita",
+   "kcal": 349
+  },
+  {
+   "id": 301,
+   "category": "Número do",
+   "name": "Merluza, filé, assado",
+   "kcal": 122
+  },
+  {
+   "id": 302,
+   "category": "Número do",
+   "name": "Merluza, filé, cru",
+   "kcal": 89
+  },
+  {
+   "id": 303,
+   "category": "Número do",
+   "name": "Merluza, filé, frito",
+   "kcal": 192
+  },
+  {
+   "id": 304,
+   "category": "Número do",
+   "name": "Pescada, branca, crua",
+   "kcal": 111
+  },
+  {
+   "id": 305,
+   "category": "Número do",
+   "name": "Pescada, branca, frita",
+   "kcal": 223
+  },
+  {
+   "id": 306,
+   "category": "Número do",
+   "name": "Pescada, filé, com farinha de trigo, frito",
+   "kcal": 283
+  },
+  {
+   "id": 307,
+   "category": "Número do",
+   "name": "Pescada, filé, cru",
+   "kcal": 107
+  },
+  {
+   "id": 308,
+   "category": "Número do",
+   "name": "Pescada, filé, frito",
+   "kcal": 154
+  },
+  {
+   "id": 309,
+   "category": "Número do",
+   "name": "Pescada, filé, molho escabeche",
+   "kcal": 142
+  },
+  {
+   "id": 310,
+   "category": "Número do",
+   "name": "Pescadinha, crua",
+   "kcal": 76
+  },
+  {
+   "id": 311,
+   "category": "Número do",
+   "name": "Pintado, assado",
+   "kcal": 192
+  },
+  {
+   "id": 312,
+   "category": "Número do",
+   "name": "Pintado, cru",
+   "kcal": 91
+  },
+  {
+   "id": 313,
+   "category": "Número do",
+   "name": "Pintado, grelhado",
+   "kcal": 152
+  },
+  {
+   "id": 314,
+   "category": "Número do",
+   "name": "Porquinho, cru",
+   "kcal": 93
+  },
+  {
+   "id": 315,
+   "category": "Número do",
+   "name": "Salmão, filé, com pele, fresco, grelhado",
+   "kcal": 229
+  },
+  {
+   "id": 316,
+   "category": "Número do",
+   "name": "Salmão, sem pele, fresco, cru",
+   "kcal": 170
+  },
+  {
+   "id": 317,
+   "category": "Número do",
+   "name": "Salmão, sem pele, fresco, grelhado",
+   "kcal": 243
+  },
+  {
+   "id": 318,
+   "category": "Número do",
+   "name": "Sardinha, assada",
+   "kcal": 164
+  },
+  {
+   "id": 319,
+   "category": "Número do",
+   "name": "Sardinha, conserva em óleo",
+   "kcal": 285
+  },
+  {
+   "id": 320,
+   "category": "Número do",
+   "name": "Sardinha, frita",
+   "kcal": 257
+  },
+  {
+   "id": 321,
+   "category": "Número do",
+   "name": "Sardinha, inteira, crua",
+   "kcal": 114
+  },
+  {
+   "id": 322,
+   "category": "Número do",
+   "name": "Tucunaré, filé, congelado, cru",
+   "kcal": 88
+  },
+  {
+   "id": 323,
+   "category": "Carnes e derivados",
+   "name": "Apresuntado",
+   "kcal": 129
+  },
+  {
+   "id": 324,
+   "category": "Carnes e derivados",
+   "name": "Caldo de carne, tablete",
+   "kcal": 241
+  },
+  {
+   "id": 325,
+   "category": "Carnes e derivados",
+   "name": "Caldo de galinha, tablete",
+   "kcal": 251
+  },
+  {
+   "id": 326,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, acém, moído, cozido",
+   "kcal": 212
+  },
+  {
+   "id": 327,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, acém, moído, cru",
+   "kcal": 137
+  },
+  {
+   "id": 328,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, acém, sem gordura, cozido",
+   "kcal": 215
+  },
+  {
+   "id": 329,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, acém, sem gordura, cru",
+   "kcal": 144
+  },
+  {
+   "id": 330,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, almôndegas, cruas",
+   "kcal": 189
+  },
+  {
+   "id": 331,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, almôndegas, fritas",
+   "kcal": 272
+  },
+  {
+   "id": 332,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, bucho, cozido",
+   "kcal": 133
+  },
+  {
+   "id": 333,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, bucho, cru",
+   "kcal": 137
+  },
+  {
+   "id": 334,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, capa de contra-filé, com gordura, crua",
+   "kcal": 217
+  },
+  {
+   "id": 335,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, capa de contra-filé, com gordura, grelhada",
+   "kcal": 312
+  },
+  {
+   "id": 336,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, capa de contra-filé, sem gordura, crua",
+   "kcal": 131
+  },
+  {
+   "id": 337,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, capa de contra-filé, sem gordura, grelhada",
+   "kcal": 239
+  },
+  {
+   "id": 338,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, charque, cozido",
+   "kcal": 263
+  },
+  {
+   "id": 339,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, charque, cru",
+   "kcal": 249
+  },
+  {
+   "id": 340,
+   "category": "Carnes e derivados",
+   "name": "Carne, bovina, contra-filé, à milanesa",
+   "kcal": 352
+  },
+  {
+   "id": 341,
+   "category": "Número do",
+   "name": "Carne, bovina, contra-filé de costela, cru",
+   "kcal": 202
+  },
+  {
+   "id": 342,
+   "category": "Número do",
+   "name": "Carne, bovina, contra-filé de costela, grelhado",
+   "kcal": 275
+  },
+  {
+   "id": 343,
+   "category": "Número do",
+   "name": "Carne, bovina, contra-filé, com gordura, cru",
+   "kcal": 206
+  },
+  {
+   "id": 344,
+   "category": "Número do",
+   "name": "Carne, bovina, contra-filé, com gordura, grelhado",
+   "kcal": 278
+  },
+  {
+   "id": 345,
+   "category": "Número do",
+   "name": "Carne, bovina, contra-filé, sem gordura, cru",
+   "kcal": 157
+  },
+  {
+   "id": 346,
+   "category": "Número do",
+   "name": "Carne, bovina, contra-filé, sem gordura, grelhado",
+   "kcal": 194
+  },
+  {
+   "id": 347,
+   "category": "Número do",
+   "name": "Carne, bovina, costela, assada",
+   "kcal": 373
+  },
+  {
+   "id": 348,
+   "category": "Número do",
+   "name": "Carne, bovina, costela, crua",
+   "kcal": 358
+  },
+  {
+   "id": 349,
+   "category": "Número do",
+   "name": "Carne, bovina, coxão duro, sem gordura, cozido",
+   "kcal": 217
+  },
+  {
+   "id": 350,
+   "category": "Número do",
+   "name": "Carne, bovina, coxão duro, sem gordura, cru",
+   "kcal": 148
+  },
+  {
+   "id": 351,
+   "category": "Número do",
+   "name": "Carne, bovina, coxão mole, sem gordura, cozido",
+   "kcal": 219
+  },
+  {
+   "id": 352,
+   "category": "Número do",
+   "name": "Carne, bovina, coxão mole, sem gordura, cru",
+   "kcal": 169
+  },
+  {
+   "id": 353,
+   "category": "Número do",
+   "name": "Carne, bovina, cupim, assado",
+   "kcal": 330
+  },
+  {
+   "id": 354,
+   "category": "Número do",
+   "name": "Carne, bovina, cupim, cru",
+   "kcal": 221
+  },
+  {
+   "id": 355,
+   "category": "Número do",
+   "name": "Carne, bovina, fígado, cru",
+   "kcal": 141
+  },
+  {
+   "id": 356,
+   "category": "Número do",
+   "name": "Carne, bovina, fígado, grelhado",
+   "kcal": 225
+  },
+  {
+   "id": 357,
+   "category": "Número do",
+   "name": "Carne, bovina, filé mingnon, sem gordura, cru",
+   "kcal": 143
+  },
+  {
+   "id": 358,
+   "category": "Número do",
+   "name": "Carne, bovina, filé mingnon, sem gordura, grelhado",
+   "kcal": 220
+  },
+  {
+   "id": 359,
+   "category": "Número do",
+   "name": "Carne, bovina, flanco, sem gordura, cozido",
+   "kcal": 196
+  },
+  {
+   "id": 360,
+   "category": "Número do",
+   "name": "Carne, bovina, flanco, sem gordura, cru",
+   "kcal": 141
+  },
+  {
+   "id": 361,
+   "category": "Número do",
+   "name": "Carne, bovina, fraldinha, com gordura, cozida",
+   "kcal": 338
+  },
+  {
+   "id": 362,
+   "category": "Número do",
+   "name": "Carne, bovina, fraldinha, com gordura, crua",
+   "kcal": 221
+  },
+  {
+   "id": 363,
+   "category": "Número do",
+   "name": "Carne, bovina, lagarto, cozido",
+   "kcal": 222
+  },
+  {
+   "id": 364,
+   "category": "Número do",
+   "name": "Carne, bovina, lagarto, cru",
+   "kcal": 135
+  },
+  {
+   "id": 365,
+   "category": "Número do",
+   "name": "Carne, bovina, língua, cozida",
+   "kcal": 315
+  },
+  {
+   "id": 366,
+   "category": "Número do",
+   "name": "Carne, bovina, língua, crua",
+   "kcal": 215
+  },
+  {
+   "id": 367,
+   "category": "Número do",
+   "name": "Carne, bovina, maminha, crua",
+   "kcal": 153
+  },
+  {
+   "id": 368,
+   "category": "Número do",
+   "name": "Carne, bovina, maminha, grelhada",
+   "kcal": 153
+  },
+  {
+   "id": 369,
+   "category": "Número do",
+   "name": "Carne, bovina, miolo de alcatra, sem gordura, cru",
+   "kcal": 163
+  },
+  {
+   "id": 370,
+   "category": "Número do",
+   "name": "Carne, bovina, miolo de alcatra, sem gordura, grelhado",
+   "kcal": 241
+  },
+  {
+   "id": 371,
+   "category": "Número do",
+   "name": "Carne, bovina, músculo, sem gordura, cozido",
+   "kcal": 194
+  },
+  {
+   "id": 372,
+   "category": "Número do",
+   "name": "Carne, bovina, músculo, sem gordura, cru",
+   "kcal": 142
+  },
+  {
+   "id": 373,
+   "category": "Número do",
+   "name": "Carne, bovina, paleta, com gordura, crua",
+   "kcal": 159
+  },
+  {
+   "id": 374,
+   "category": "Número do",
+   "name": "Carne, bovina, paleta, sem gordura, cozida",
+   "kcal": 194
+  },
+  {
+   "id": 375,
+   "category": "Número do",
+   "name": "Carne, bovina, paleta, sem gordura, crua",
+   "kcal": 141
+  },
+  {
+   "id": 376,
+   "category": "Número do",
+   "name": "Carne, bovina, patinho, sem gordura, cru",
+   "kcal": 133
+  },
+  {
+   "id": 377,
+   "category": "Número do",
+   "name": "Carne, bovina, patinho, sem gordura, grelhado",
+   "kcal": 219
+  },
+  {
+   "id": 378,
+   "category": "Número do",
+   "name": "Carne, bovina, peito, sem gordura, cozido",
+   "kcal": 338
+  },
+  {
+   "id": 379,
+   "category": "Número do",
+   "name": "Carne, bovina, peito, sem gordura, cru",
+   "kcal": 259
+  },
+  {
+   "id": 380,
+   "category": "Número do",
+   "name": "Carne, bovina, picanha, com gordura, crua",
+   "kcal": 213
+  },
+  {
+   "id": 381,
+   "category": "Número do",
+   "name": "Carne, bovina, picanha, com gordura, grelhada",
+   "kcal": 289
+  },
+  {
+   "id": 382,
+   "category": "Número do",
+   "name": "Carne, bovina, picanha, sem gordura, crua",
+   "kcal": 134
+  },
+  {
+   "id": 383,
+   "category": "Número do",
+   "name": "Carne, bovina, picanha, sem gordura, grelhada",
+   "kcal": 238
+  },
+  {
+   "id": 384,
+   "category": "Número do",
+   "name": "Carne, bovina, seca, cozida",
+   "kcal": 313
+  },
+  {
+   "id": 385,
+   "category": "Número do",
+   "name": "Carne, bovina, seca, crua",
+   "kcal": 313
+  },
+  {
+   "id": 386,
+   "category": "Número do",
+   "name": "Coxinha de frango, frita",
+   "kcal": 283
+  },
+  {
+   "id": 387,
+   "category": "Número do",
+   "name": "Croquete, de carne, cru",
+   "kcal": 246
+  },
+  {
+   "id": 388,
+   "category": "Número do",
+   "name": "Croquete, de carne, frito",
+   "kcal": 347
+  },
+  {
+   "id": 389,
+   "category": "Número do",
+   "name": "Empada de frango, pré-cozida, assada",
+   "kcal": 358
+  },
+  {
+   "id": 390,
+   "category": "Número do",
+   "name": "Empada, de frango, pré-cozida",
+   "kcal": 377
+  },
+  {
+   "id": 391,
+   "category": "Número do",
+   "name": "Frango, asa, com pele, crua",
+   "kcal": 213
+  },
+  {
+   "id": 392,
+   "category": "Número do",
+   "name": "Frango, caipira, inteiro, com pele, cozido",
+   "kcal": 243
+  },
+  {
+   "id": 393,
+   "category": "Número do",
+   "name": "Frango, caipira, inteiro, sem pele, cozido",
+   "kcal": 196
+  },
+  {
+   "id": 394,
+   "category": "Número do",
+   "name": "Frango, coração, cru",
+   "kcal": 222
+  },
+  {
+   "id": 395,
+   "category": "Número do",
+   "name": "Frango, coração, grelhado",
+   "kcal": 207
+  },
+  {
+   "id": 396,
+   "category": "Número do",
+   "name": "Frango, coxa, com pele, assada",
+   "kcal": 215
+  },
+  {
+   "id": 397,
+   "category": "Número do",
+   "name": "Frango, coxa, com pele, crua",
+   "kcal": 161
+  },
+  {
+   "id": 398,
+   "category": "Número do",
+   "name": "Frango, coxa, sem pele, cozida",
+   "kcal": 167
+  },
+  {
+   "id": 399,
+   "category": "Número do",
+   "name": "Frango, coxa, sem pele, crua",
+   "kcal": 120
+  },
+  {
+   "id": 400,
+   "category": "Número do",
+   "name": "Frango, fígado, cru",
+   "kcal": 106
+  },
+  {
+   "id": 401,
+   "category": "Número do",
+   "name": "Frango, filé, à milanesa",
+   "kcal": 221
+  },
+  {
+   "id": 402,
+   "category": "Número do",
+   "name": "Frango, inteiro, com pele, cru",
+   "kcal": 226
+  },
+  {
+   "id": 403,
+   "category": "Número do",
+   "name": "Frango, inteiro, sem pele, assado",
+   "kcal": 187
+  },
+  {
+   "id": 404,
+   "category": "Número do",
+   "name": "Frango, inteiro, sem pele, cozido",
+   "kcal": 170
+  },
+  {
+   "id": 405,
+   "category": "Número do",
+   "name": "Frango, inteiro, sem pele, cru",
+   "kcal": 129
+  },
+  {
+   "id": 406,
+   "category": "Número do",
+   "name": "Frango, peito, com pele, assado",
+   "kcal": 212
+  },
+  {
+   "id": 407,
+   "category": "Número do",
+   "name": "Frango, peito, com pele, cru",
+   "kcal": 149
+  },
+  {
+   "id": 408,
+   "category": "Número do",
+   "name": "Frango, peito, sem pele, cozido",
+   "kcal": 163
+  },
+  {
+   "id": 409,
+   "category": "Número do",
+   "name": "Frango, peito, sem pele, cru",
+   "kcal": 119
+  },
+  {
+   "id": 410,
+   "category": "Número do",
+   "name": "Frango, peito, sem pele, grelhado",
+   "kcal": 159
+  },
+  {
+   "id": 411,
+   "category": "Número do",
+   "name": "Frango, sobrecoxa, com pele, assada",
+   "kcal": 260
+  },
+  {
+   "id": 412,
+   "category": "Número do",
+   "name": "Frango, sobrecoxa, com pele, crua",
+   "kcal": 255
+  },
+  {
+   "id": 413,
+   "category": "Número do",
+   "name": "Frango, sobrecoxa, sem pele, assada",
+   "kcal": 233
+  },
+  {
+   "id": 414,
+   "category": "Número do",
+   "name": "Frango, sobrecoxa, sem pele, crua",
+   "kcal": 162
+  },
+  {
+   "id": 415,
+   "category": "Número do",
+   "name": "Hambúrguer, bovino, cru",
+   "kcal": 215
+  },
+  {
+   "id": 416,
+   "category": "Número do",
+   "name": "Hambúrguer, bovino, frito",
+   "kcal": 258
+  },
+  {
+   "id": 417,
+   "category": "Número do",
+   "name": "Hambúrguer, bovino, grelhado",
+   "kcal": 210
+  },
+  {
+   "id": 418,
+   "category": "Número do",
+   "name": "Lingüiça, frango, crua",
+   "kcal": 218
+  },
+  {
+   "id": 419,
+   "category": "Número do",
+   "name": "Lingüiça, frango, frita",
+   "kcal": 245
+  },
+  {
+   "id": 420,
+   "category": "Número do",
+   "name": "Lingüiça, frango, grelhada",
+   "kcal": 244
+  },
+  {
+   "id": 421,
+   "category": "Número do",
+   "name": "Lingüiça, porco, crua",
+   "kcal": 227
+  },
+  {
+   "id": 422,
+   "category": "Número do",
+   "name": "Lingüiça, porco, frita",
+   "kcal": 280
+  },
+  {
+   "id": 423,
+   "category": "Número do",
+   "name": "Lingüiça, porco, grelhada",
+   "kcal": 296
+  },
+  {
+   "id": 424,
+   "category": "Número do",
+   "name": "Mortadela",
+   "kcal": 269
+  },
+  {
+   "id": 425,
+   "category": "Número do",
+   "name": "Peru, congelado, assado",
+   "kcal": 163
+  },
+  {
+   "id": 426,
+   "category": "Número do",
+   "name": "Peru, congelado, cru",
+   "kcal": 94
+  },
+  {
+   "id": 427,
+   "category": "Número do",
+   "name": "Porco, bisteca, crua",
+   "kcal": 164
+  },
+  {
+   "id": 428,
+   "category": "Número do",
+   "name": "Porco, bisteca, frita",
+   "kcal": 311
+  },
+  {
+   "id": 429,
+   "category": "Número do",
+   "name": "Porco, bisteca, grelhada",
+   "kcal": 280
+  },
+  {
+   "id": 430,
+   "category": "Número do",
+   "name": "Porco, costela, assada",
+   "kcal": 402
+  },
+  {
+   "id": 431,
+   "category": "Número do",
+   "name": "Porco, costela, crua",
+   "kcal": 256
+  },
+  {
+   "id": 432,
+   "category": "Número do",
+   "name": "Porco, lombo, assado",
+   "kcal": 210
+  },
+  {
+   "id": 433,
+   "category": "Número do",
+   "name": "Porco, lombo, cru",
+   "kcal": 176
+  },
+  {
+   "id": 434,
+   "category": "Número do",
+   "name": "Porco, orelha, salgada, crua",
+   "kcal": 258
+  },
+  {
+   "id": 435,
+   "category": "Número do",
+   "name": "Porco, pernil, assado",
+   "kcal": 262
+  },
+  {
+   "id": 436,
+   "category": "Número do",
+   "name": "Porco, pernil, cru",
+   "kcal": 186
+  },
+  {
+   "id": 437,
+   "category": "Número do",
+   "name": "Porco, rabo, salgado, cru",
+   "kcal": 377
+  },
+  {
+   "id": 438,
+   "category": "Número do",
+   "name": "Presunto, com capa de gordura",
+   "kcal": 128
+  },
+  {
+   "id": 439,
+   "category": "Número do",
+   "name": "Presunto, sem capa de gordura",
+   "kcal": 94
+  },
+  {
+   "id": 440,
+   "category": "Número do",
+   "name": "Quibe, assado",
+   "kcal": 136
+  },
+  {
+   "id": 441,
+   "category": "Número do",
+   "name": "Quibe, cru",
+   "kcal": 109
+  },
+  {
+   "id": 442,
+   "category": "Número do",
+   "name": "Quibe, frito",
+   "kcal": 254
+  },
+  {
+   "id": 443,
+   "category": "Número do",
+   "name": "Salame",
+   "kcal": 398
+  },
+  {
+   "id": 444,
+   "category": "Número do",
+   "name": "Toucinho, cru",
+   "kcal": 593
+  },
+  {
+   "id": 445,
+   "category": "Número do",
+   "name": "Toucinho, frito",
+   "kcal": 697
+  },
+  {
+   "id": 446,
+   "category": "Leite e derivados",
+   "name": "Bebida láctea, pêssego",
+   "kcal": 55
+  },
+  {
+   "id": 447,
+   "category": "Leite e derivados",
+   "name": "Creme de Leite",
+   "kcal": 221
+  },
+  {
+   "id": 448,
+   "category": "Leite e derivados",
+   "name": "Iogurte, natural",
+   "kcal": 51
+  },
+  {
+   "id": 449,
+   "category": "Leite e derivados",
+   "name": "Iogurte, natural, desnatado",
+   "kcal": 41
+  },
+  {
+   "id": 451,
+   "category": "Leite e derivados",
+   "name": "Iogurte, sabor morango",
+   "kcal": 70
+  },
+  {
+   "id": 452,
+   "category": "Leite e derivados",
+   "name": "Iogurte, sabor pêssego",
+   "kcal": 68
+  },
+  {
+   "id": 453,
+   "category": "Leite e derivados",
+   "name": "Leite, condensado",
+   "kcal": 313
+  },
+  {
+   "id": 454,
+   "category": "Leite e derivados",
+   "name": "Leite, de cabra",
+   "kcal": 66
+  },
+  {
+   "id": 455,
+   "category": "Leite e derivados",
+   "name": "Leite, de vaca, achocolatado",
+   "kcal": 83
+  },
+  {
+   "id": 456,
+   "category": "Leite e derivados",
+   "name": "Leite, de vaca, desnatado, pó",
+   "kcal": 362
+  },
+  {
+   "id": 459,
+   "category": "Leite e derivados",
+   "name": "Leite, de vaca, integral, pó",
+   "kcal": 497
+  },
+  {
+   "id": 460,
+   "category": "Leite e derivados",
+   "name": "Leite, fermentado",
+   "kcal": 70
+  },
+  {
+   "id": 461,
+   "category": "Leite e derivados",
+   "name": "Queijo, minas, frescal",
+   "kcal": 264
+  },
+  {
+   "id": 462,
+   "category": "Leite e derivados",
+   "name": "Queijo, minas, meia cura",
+   "kcal": 321
+  },
+  {
+   "id": 463,
+   "category": "Leite e derivados",
+   "name": "Queijo, mozarela",
+   "kcal": 330
+  },
+  {
+   "id": 464,
+   "category": "Leite e derivados",
+   "name": "Queijo, parmesão",
+   "kcal": 453
+  },
+  {
+   "id": 465,
+   "category": "Leite e derivados",
+   "name": "Queijo, pasteurizado",
+   "kcal": 303
+  },
+  {
+   "id": 466,
+   "category": "Número do",
+   "name": "Queijo, petit suisse, morango",
+   "kcal": 121
+  },
+  {
+   "id": 467,
+   "category": "Número do",
+   "name": "Queijo, prato",
+   "kcal": 360
+  },
+  {
+   "id": 468,
+   "category": "Número do",
+   "name": "Queijo, requeijão, cremoso",
+   "kcal": 257
+  },
+  {
+   "id": 469,
+   "category": "Número do",
+   "name": "Queijo, ricota",
+   "kcal": 140
+  },
+  {
+   "id": 470,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Bebida isotônica, sabores variados",
+   "kcal": 26
+  },
+  {
+   "id": 471,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Café, infusão 10%",
+   "kcal": 9
+  },
+  {
+   "id": 472,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Cana, aguardente 1",
+   "kcal": 216
+  },
+  {
+   "id": 473,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Cana, caldo de",
+   "kcal": 65
+  },
+  {
+   "id": 474,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Cerveja, pilsen 2",
+   "kcal": 41
+  },
+  {
+   "id": 475,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Chá, erva-doce, infusão 5%",
+   "kcal": 1
+  },
+  {
+   "id": 476,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Chá, mate, infusão 5%",
+   "kcal": 3
+  },
+  {
+   "id": 477,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Chá, preto, infusão 5%",
+   "kcal": 2
+  },
+  {
+   "id": 478,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Coco, água de",
+   "kcal": 22
+  },
+  {
+   "id": 479,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Refrigerante, tipo água tônica",
+   "kcal": 31
+  },
+  {
+   "id": 480,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Refrigerante, tipo cola",
+   "kcal": 34
+  },
+  {
+   "id": 481,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Refrigerante, tipo guaraná",
+   "kcal": 39
+  },
+  {
+   "id": 482,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Refrigerante, tipo laranja",
+   "kcal": 46
+  },
+  {
+   "id": 483,
+   "category": "Bebidas (alcoólicas e não alcoólicas)",
+   "name": "Refrigerante, tipo limão",
+   "kcal": 40
+  },
+  {
+   "id": 484,
+   "category": "Ovos e derivados",
+   "name": "Omelete, de queijo",
+   "kcal": 268
+  },
+  {
+   "id": 485,
+   "category": "Ovos e derivados",
+   "name": "Ovo, de codorna, inteiro, cru",
+   "kcal": 177
+  },
+  {
+   "id": 486,
+   "category": "Ovos e derivados",
+   "name": "Ovo, de galinha, clara, cozida/10minutos",
+   "kcal": 59
+  },
+  {
+   "id": 487,
+   "category": "Ovos e derivados",
+   "name": "Ovo, de galinha, gema, cozida/10minutos",
+   "kcal": 353
+  },
+  {
+   "id": 488,
+   "category": "Ovos e derivados",
+   "name": "Ovo, de galinha, inteiro, cozido/10minutos",
+   "kcal": 146
+  },
+  {
+   "id": 489,
+   "category": "Ovos e derivados",
+   "name": "Ovo, de galinha, inteiro, cru",
+   "kcal": 143
+  },
+  {
+   "id": 490,
+   "category": "Ovos e derivados",
+   "name": "Ovo, de galinha, inteiro, frito",
+   "kcal": 240
+  },
+  {
+   "id": 491,
+   "category": "Produtos açucarados",
+   "name": "Achocolatado, pó",
+   "kcal": 401
+  },
+  {
+   "id": 492,
+   "category": "Produtos açucarados",
+   "name": "Açúcar, cristal",
+   "kcal": 387
+  },
+  {
+   "id": 493,
+   "category": "Número do",
+   "name": "Açúcar, mascavo",
+   "kcal": 369
+  },
+  {
+   "id": 494,
+   "category": "Número do",
+   "name": "Açúcar, refinado",
+   "kcal": 387
+  },
+  {
+   "id": 495,
+   "category": "Número do",
+   "name": "Chocolate, ao leite",
+   "kcal": 540
+  },
+  {
+   "id": 496,
+   "category": "Número do",
+   "name": "Chocolate, ao leite, com castanha do Pará",
+   "kcal": 559
+  },
+  {
+   "id": 497,
+   "category": "Número do",
+   "name": "Chocolate, ao leite, dietético",
+   "kcal": 557
+  },
+  {
+   "id": 498,
+   "category": "Número do",
+   "name": "Chocolate, meio amargo",
+   "kcal": 475
+  },
+  {
+   "id": 499,
+   "category": "Número do",
+   "name": "Cocada branca",
+   "kcal": 449
+  },
+  {
+   "id": 500,
+   "category": "Número do",
+   "name": "Doce, de abóbora, cremoso",
+   "kcal": 199
+  },
+  {
+   "id": 501,
+   "category": "Número do",
+   "name": "Doce, de leite, cremoso",
+   "kcal": 306
+  },
+  {
+   "id": 502,
+   "category": "Número do",
+   "name": "Geléia, mocotó, natural",
+   "kcal": 106
+  },
+  {
+   "id": 503,
+   "category": "Número do",
+   "name": "Glicose de milho",
+   "kcal": 292
+  },
+  {
+   "id": 504,
+   "category": "Número do",
+   "name": "Maria mole",
+   "kcal": 301
+  },
+  {
+   "id": 505,
+   "category": "Número do",
+   "name": "Maria mole, coco queimado",
+   "kcal": 307
+  },
+  {
+   "id": 506,
+   "category": "Número do",
+   "name": "Marmelada",
+   "kcal": 257
+  },
+  {
+   "id": 507,
+   "category": "Número do",
+   "name": "Mel, de abelha",
+   "kcal": 309
+  },
+  {
+   "id": 508,
+   "category": "Número do",
+   "name": "Melado",
+   "kcal": 297
+  },
+  {
+   "id": 509,
+   "category": "Número do",
+   "name": "Quindim",
+   "kcal": 411
+  },
+  {
+   "id": 510,
+   "category": "Número do",
+   "name": "Rapadura",
+   "kcal": 352
+  },
+  {
+   "id": 511,
+   "category": "Miscelâneas",
+   "name": "Café, pó, torrado",
+   "kcal": 419
+  },
+  {
+   "id": 512,
+   "category": "Miscelâneas",
+   "name": "Capuccino, pó",
+   "kcal": 417
+  },
+  {
+   "id": 513,
+   "category": "Miscelâneas",
+   "name": "Fermento em pó, químico",
+   "kcal": 90
+  },
+  {
+   "id": 514,
+   "category": "Miscelâneas",
+   "name": "Fermento, biológico, levedura, tablete",
+   "kcal": 90
+  },
+  {
+   "id": 515,
+   "category": "Miscelâneas",
+   "name": "Gelatina, sabores variados, pó",
+   "kcal": 380
+  },
+  {
+   "id": 518,
+   "category": "Miscelâneas",
+   "name": "Shoyu",
+   "kcal": 61
+  },
+  {
+   "id": 519,
+   "category": "Miscelâneas",
+   "name": "Tempero a base de sal",
+   "kcal": 21
+  },
+  {
+   "id": 520,
+   "category": "Outros alimentos industrializados",
+   "name": "Azeitona, preta, conserva",
+   "kcal": 194
+  },
+  {
+   "id": 521,
+   "category": "Número do",
+   "name": "Azeitona, verde, conserva",
+   "kcal": 137
+  },
+  {
+   "id": 522,
+   "category": "Número do",
+   "name": "Chantilly, spray, com gordura vegetal",
+   "kcal": 315
+  },
+  {
+   "id": 523,
+   "category": "Número do",
+   "name": "Leite, de coco",
+   "kcal": 166
+  },
+  {
+   "id": 524,
+   "category": "Número do",
+   "name": "Maionese, tradicional com ovos",
+   "kcal": 302
+  },
+  {
+   "id": 525,
+   "category": "Alimentos preparados",
+   "name": "Acarajé",
+   "kcal": 289
+  },
+  {
+   "id": 526,
+   "category": "Alimentos preparados",
+   "name": "Arroz carreteiro",
+   "kcal": 154
+  },
+  {
+   "id": 527,
+   "category": "Alimentos preparados",
+   "name": "Baião de dois, arroz e feijão-de-corda",
+   "kcal": 136
+  },
+  {
+   "id": 528,
+   "category": "Alimentos preparados",
+   "name": "Barreado",
+   "kcal": 165
+  },
+  {
+   "id": 529,
+   "category": "Alimentos preparados",
+   "name": "Bife à cavalo, com contra filé",
+   "kcal": 291
+  },
+  {
+   "id": 530,
+   "category": "Alimentos preparados",
+   "name": "Bolinho de arroz",
+   "kcal": 274
+  },
+  {
+   "id": 531,
+   "category": "Alimentos preparados",
+   "name": "Camarão à baiana",
+   "kcal": 101
+  },
+  {
+   "id": 532,
+   "category": "Alimentos preparados",
+   "name": "Charuto, de repolho",
+   "kcal": 78
+  },
+  {
+   "id": 533,
+   "category": "Alimentos preparados",
+   "name": "Cuscuz, de milho, cozido com sal",
+   "kcal": 113
+  },
+  {
+   "id": 534,
+   "category": "Alimentos preparados",
+   "name": "Cuscuz, paulista",
+   "kcal": 142
+  },
+  {
+   "id": 535,
+   "category": "Alimentos preparados",
+   "name": "Cuxá, molho",
+   "kcal": 80
+  },
+  {
+   "id": 536,
+   "category": "Alimentos preparados",
+   "name": "Dobradinha",
+   "kcal": 125
+  },
+  {
+   "id": 537,
+   "category": "Alimentos preparados",
+   "name": "Estrogonofe de carne",
+   "kcal": 173
+  },
+  {
+   "id": 538,
+   "category": "Alimentos preparados",
+   "name": "Estrogonofe de frango",
+   "kcal": 157
+  },
+  {
+   "id": 539,
+   "category": "Alimentos preparados",
+   "name": "Feijão tropeiro mineiro",
+   "kcal": 152
+  },
+  {
+   "id": 540,
+   "category": "Alimentos preparados",
+   "name": "L",
+   "kcal": 117
+  },
+  {
+   "id": 541,
+   "category": "Alimentos preparados",
+   "name": "Frango, com açafrão",
+   "kcal": 113
+  },
+  {
+   "id": 542,
+   "category": "Alimentos preparados",
+   "name": "Macarrão, molho bolognesa",
+   "kcal": 120
+  },
+  {
+   "id": 543,
+   "category": "Alimentos preparados",
+   "name": "Maniçoba",
+   "kcal": 134
+  },
+  {
+   "id": 544,
+   "category": "Alimentos preparados",
+   "name": "Quibebe",
+   "kcal": 86
+  },
+  {
+   "id": 545,
+   "category": "Alimentos preparados",
+   "name": "Salada, de legumes, com maionese",
+   "kcal": 96
+  },
+  {
+   "id": 546,
+   "category": "Alimentos preparados",
+   "name": "Salada, de legumes, cozida no vapor",
+   "kcal": 35
+  },
+  {
+   "id": 547,
+   "category": "Alimentos preparados",
+   "name": "Salpicão, de frango",
+   "kcal": 148
+  },
+  {
+   "id": 548,
+   "category": "Alimentos preparados",
+   "name": "Sarapatel",
+   "kcal": 123
+  },
+  {
+   "id": 549,
+   "category": "Alimentos preparados",
+   "name": "Tabule",
+   "kcal": 57
+  },
+  {
+   "id": 550,
+   "category": "Número do",
+   "name": "Tacacá",
+   "kcal": 47
+  },
+  {
+   "id": 551,
+   "category": "Número do",
+   "name": "Tapioca, com manteiga",
+   "kcal": 348
+  },
+  {
+   "id": 552,
+   "category": "Número do",
+   "name": "Tucupi, com pimenta-de-cheiro",
+   "kcal": 27
+  },
+  {
+   "id": 553,
+   "category": "Número do",
+   "name": "Vaca atolada",
+   "kcal": 145
+  },
+  {
+   "id": 554,
+   "category": "Número do",
+   "name": "Vatapá",
+   "kcal": 255
+  },
+  {
+   "id": 555,
+   "category": "Número do",
+   "name": "Virado à paulista",
+   "kcal": 307
+  },
+  {
+   "id": 556,
+   "category": "Número do",
+   "name": "Yakisoba",
+   "kcal": 113
+  },
+  {
+   "id": 557,
+   "category": "Leguminosas e derivados",
+   "name": "Amendoim, grão, cru",
+   "kcal": 544
+  },
+  {
+   "id": 558,
+   "category": "Leguminosas e derivados",
+   "name": "Amendoim, torrado, salgado",
+   "kcal": 606
+  },
+  {
+   "id": 559,
+   "category": "Leguminosas e derivados",
+   "name": "Ervilha, em vagem",
+   "kcal": 88
+  },
+  {
+   "id": 560,
+   "category": "Leguminosas e derivados",
+   "name": "Ervilha, enlatada, drenada",
+   "kcal": 74
+  },
+  {
+   "id": 561,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, carioca, cozido",
+   "kcal": 76
+  },
+  {
+   "id": 562,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, carioca, cru",
+   "kcal": 329
+  },
+  {
+   "id": 563,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, fradinho, cozido",
+   "kcal": 78
+  },
+  {
+   "id": 564,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, fradinho, cru",
+   "kcal": 339
+  },
+  {
+   "id": 565,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, jalo, cozido",
+   "kcal": 93
+  },
+  {
+   "id": 566,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, jalo, cru",
+   "kcal": 328
+  },
+  {
+   "id": 567,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, preto, cozido",
+   "kcal": 77
+  },
+  {
+   "id": 568,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, preto, cru",
+   "kcal": 324
+  },
+  {
+   "id": 569,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, rajado, cozido",
+   "kcal": 85
+  },
+  {
+   "id": 570,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, rajado, cru",
+   "kcal": 326
+  },
+  {
+   "id": 571,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, rosinha, cozido",
+   "kcal": 68
+  },
+  {
+   "id": 572,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, rosinha, cru",
+   "kcal": 337
+  },
+  {
+   "id": 573,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, roxo, cozido",
+   "kcal": 77
+  },
+  {
+   "id": 574,
+   "category": "Leguminosas e derivados",
+   "name": "Feijão, roxo, cru",
+   "kcal": 331
+  },
+  {
+   "id": 575,
+   "category": "Leguminosas e derivados",
+   "name": "Grão-de-bico, cru",
+   "kcal": 355
+  },
+  {
+   "id": 576,
+   "category": "Leguminosas e derivados",
+   "name": "Guandu, cru",
+   "kcal": 344
+  },
+  {
+   "id": 577,
+   "category": "Leguminosas e derivados",
+   "name": "Lentilha, cozida",
+   "kcal": 93
+  },
+  {
+   "id": 578,
+   "category": "Número do",
+   "name": "Lentilha, crua",
+   "kcal": 339
+  },
+  {
+   "id": 579,
+   "category": "Número do",
+   "name": "Paçoca, amendoim",
+   "kcal": 487
+  },
+  {
+   "id": 580,
+   "category": "Número do",
+   "name": "Pé-de-moleque, amendoim",
+   "kcal": 503
+  },
+  {
+   "id": 581,
+   "category": "Número do",
+   "name": "Soja, farinha",
+   "kcal": 404
+  },
+  {
+   "id": 582,
+   "category": "Número do",
+   "name": "Soja, extrato solúvel, natural, fluido",
+   "kcal": 39
+  },
+  {
+   "id": 583,
+   "category": "Número do",
+   "name": "Soja, extrato solúvel, pó",
+   "kcal": 459
+  },
+  {
+   "id": 584,
+   "category": "Número do",
+   "name": "Soja, queijo (tofu)",
+   "kcal": 64
+  },
+  {
+   "id": 585,
+   "category": "Número do",
+   "name": "Tremoço, cru",
+   "kcal": 381
+  },
+  {
+   "id": 586,
+   "category": "Número do",
+   "name": "Tremoço, em conserva",
+   "kcal": 121
+  },
+  {
+   "id": 587,
+   "category": "Nozes e sementes",
+   "name": "Amêndoa, torrada, salgada",
+   "kcal": 581
+  },
+  {
+   "id": 588,
+   "category": "Nozes e sementes",
+   "name": "Castanha-de-caju, torrada, salgada",
+   "kcal": 570
+  },
+  {
+   "id": 589,
+   "category": "Nozes e sementes",
+   "name": "Castanha-do-Brasil, crua",
+   "kcal": 643
+  },
+  {
+   "id": 590,
+   "category": "Nozes e sementes",
+   "name": "Coco, cru",
+   "kcal": 406
+  },
+  {
+   "id": 592,
+   "category": "Nozes e sementes",
+   "name": "Farinha, de mesocarpo de babaçu, crua",
+   "kcal": 329
+  },
+  {
+   "id": 593,
+   "category": "Nozes e sementes",
+   "name": "Gergelim, semente",
+   "kcal": 584
+  },
+  {
+   "id": 594,
+   "category": "Nozes e sementes",
+   "name": "Linhaça, semente",
+   "kcal": 495
+  },
+  {
+   "id": 595,
+   "category": "Nozes e sementes",
+   "name": "Pinhão, cozido",
+   "kcal": 174
+  },
+  {
+   "id": 596,
+   "category": "Nozes e sementes",
+   "name": "Pupunha, cozida",
+   "kcal": 219
+  },
+  {
+   "id": 597,
+   "category": "Nozes e sementes",
+   "name": "Noz, crua",
+   "kcal": 620
+  }
+ ]
+}

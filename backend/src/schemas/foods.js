@@ -1,0 +1,10 @@
+import { z } from 'zod';
+
+export const searchFoodsQuerySchema = z.object({
+  q: z.string().trim().min(2, 'Type at least 2 characters').max(100),
+  limit: z.coerce.number().int().min(1).max(25).default(10),
+});
+
+export const foodIdParamsSchema = z.object({
+  id: z.uuid(),
+});

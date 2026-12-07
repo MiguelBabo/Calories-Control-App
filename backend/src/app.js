@@ -4,7 +4,11 @@ import helmet from 'helmet';
 import { createHealthRouter } from './routes/health.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createUsersRouter } from './routes/users.js';
+import { createFoodsRouter } from './routes/foods.js';
 import { createUserRepository } from './repositories/userRepository.js';
+import { createFoodRepository } from './repositories/foodRepository.js';
+import { createFoodService } from './services/foodService.js';
+import { createFoodController } from './controllers/foodController.js';
 import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
 import { createUserController } from './controllers/userController.js';
@@ -49,6 +53,12 @@ export function createApp({
       controller: createUserController({ authService, userRepository }),
       requireAuth,
     }),
+  );
+
+  const foodService = createFoodService({ foodRepository: createFoodRepository(db) });
+  app.use(
+    '/foods',
+    createFoodsRouter({ controller: createFoodController(foodService), requireAuth }),
   );
 
   app.use(notFoundHandler);
