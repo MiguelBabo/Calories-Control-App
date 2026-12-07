@@ -33,6 +33,13 @@ export function createAuthService({ userRepository, jwtSecret, jwtExpiresIn, bcr
 
       if (!user || !passwordMatches) throw invalidCredentials();
 
+      // Transparent upgrade: if the stored hash is weaker than the configured cost (e.g. created
+      // with a lower BCRYPT_ROUNDS), re-hash now, while we have the plaintext password.
+      if (bcrypt.getRounds(user.password_hash) < bcryptRounds) {
+        const upgradedHash = await bcrypt.hash(password, bcryptRounds);
+        await userRepository.updatePasswordHash(user.id, upgradedHash);
+      }
+
       return { token: signToken(user), user: toPublic(user) };
     },
 

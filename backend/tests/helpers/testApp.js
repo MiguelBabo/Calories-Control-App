@@ -3,6 +3,7 @@ import request from 'supertest';
 import { createApp } from '../../src/app.js';
 import { db } from '../../src/db.js';
 import { env } from '../../src/config/env.js';
+import { assertLocalDatabase } from './assertLocalDatabase.js';
 
 export { db, env };
 
@@ -22,6 +23,7 @@ export function buildTestApp(overrides = {}) {
 }
 
 export async function resetDatabase() {
+  assertLocalDatabase(env.DATABASE_URL);
   await db.raw('truncate table users restart identity cascade');
 }
 

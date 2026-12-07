@@ -25,6 +25,26 @@ describe('POST /auth/login', () => {
     expect(res.body.user).not.toHaveProperty('password_hash');
   });
 
+  it('upgrades a weaker bcrypt hash to the configured cost on login', async () => {
+    const user = await insertUser({ email: 'ana@example.com' }); // stored with test cost (4)
+    const stronger = buildTestApp({
+      auth: { jwtSecret: env.JWT_SECRET, jwtExpiresIn: '1h', bcryptRounds: 6 },
+    });
+
+    const res = await request(stronger)
+      .post('/auth/login')
+      .send({ email: 'ana@example.com', password: user.password });
+    expect(res.status).toBe(200);
+
+    const row = await db('users').where({ id: user.id }).first();
+    expect(row.password_hash).toMatch(/^\$2[aby]\$06\$/);
+
+    const again = await request(stronger)
+      .post('/auth/login')
+      .send({ email: 'ana@example.com', password: user.password });
+    expect(again.status).toBe(200);
+  });
+
   it('is case-insensitive and trims the e-mail', async () => {
     const user = await insertUser({ email: 'ana@example.com' });
 

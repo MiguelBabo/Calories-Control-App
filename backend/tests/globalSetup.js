@@ -1,6 +1,11 @@
 // Runs once before the whole suite: brings the docker test database to the latest schema.
+import { assertLocalDatabase } from './helpers/assertLocalDatabase.js';
+
 export default async function setup() {
   process.env.NODE_ENV = 'test';
+
+  const { env } = await import('../src/config/env.js');
+  assertLocalDatabase(env.DATABASE_URL);
 
   const { default: knex } = await import('knex');
   const { default: knexConfig } = await import('../knexfile.js');

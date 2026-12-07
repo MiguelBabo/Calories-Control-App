@@ -5,6 +5,16 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Safety guard for tests and transparent bcrypt hash upgrade
+**Data:** 2026-12-07 00:39
+
+Correções após a configuração do Supabase:
+- **Trava nos testes:** a suíte agora recusa rodar (`globalSetup` e `resetDatabase`) se o host de `DATABASE_URL` não for localhost/127.0.0.1. Motivo: os testes fazem `TRUNCATE` em `users`, e uma URL real do Supabase colocada no `.env.test` apagaria dados reais. Isso quase aconteceu: o `.env.test` tinha sido renomeado para `.env` e a versão com a URL real chegou a ficar no stage do Git (não foi commitada nem enviada). Arquivo restaurado a partir do commit e objeto removido do `.git`. Testes em `tests/safety.test.js`.
+- **`.env` local corrigido** (chaves sem segredo): `NODE_ENV=development`, `PORT=3333`, `DATABASE_SSL=true`, `JWT_EXPIRES_IN=7d`, `BCRYPT_ROUNDS=12`. Haviam sido herdadas do `.env.test` (`PORT=0` faria o servidor subir em porta aleatória).
+- **Upgrade transparente do hash:** o admin foi criado com `BCRYPT_ROUNDS=4` (custo fraco). Agora, no login bem-sucedido, se o custo do hash guardado for menor que `BCRYPT_ROUNDS`, a senha é re-hasheada com o custo configurado. Teste adicionado. Total: 32 testes.
+
+---
+
 ## Phase 1: authentication (JWT + bcrypt, admin role, closed registration)
 **Data:** 2026-12-07 00:10
 
