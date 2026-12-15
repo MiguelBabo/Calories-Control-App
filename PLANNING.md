@@ -195,6 +195,7 @@ Resolver na mão: `PATCH /entries/:id` com `food_id` (por exemplo o alimento dig
 
 - Admin lista e edita alimentos (kcal, grupo, porção, aliases) e pode marcar como revisado.
 - Alterar um alimento **não reescreve o histórico** (`kcal_total` é snapshot).
+- **Implementado na Fase 7 (2026-12-15):** `/admin/foods` (só admin): fila de revisão com filtros e busca por nome/apelido, edição (corrigir calorias exige a fonte e vira `source = admin`), aprovar, trocar o padrão da base, excluir (histórico preservado) e gerir apelidos. Nome/apelido que seja combinação é recusado (422).
 - Usuário comum pode "reportar valor estranho" (fase posterior).
 
 ### 6.5 Segurança da integração com IA

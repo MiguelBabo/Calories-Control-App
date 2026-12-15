@@ -5,6 +5,23 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Phase 7: admin food curation (`/admin/foods`)
+**Data:** 2026-12-15 11:54
+
+- **Só admin** (`requireAuth` + `requireRole('admin')` no router inteiro). Sem migration: `reviewed_by`, `reviewed_at` e `source = admin` já existiam desde a Fase 2.
+- `GET /admin/foods`: fila de revisão (padrão `review=pending`, mais antigos primeiro), com `reviewed`/`all`, filtros `source`, `confidence`, `food_group`, busca `q` por nome **ou apelido** e paginação. Devolve `total` e `pending_total`. Busca que normaliza para vazio (`%%`) dá 400 em vez de listar tudo (bug achado pelo teste).
+- `GET /admin/foods/:id`: alimento com campos de revisão e apelidos com id.
+- `PATCH /admin/foods/:id`: nome, calorias, unidade, porção (rótulo e tamanho juntos ou os dois nulos), grupo, preparo, confiança, `is_common`. **Corrigir calorias exige `source_ref`** (a fonte do valor, regra 9); o valor passa a `source = admin` e o `source_ref` guarda a fonte, a data e o valor anterior. Qualquer edição fecha a revisão (`reviewed_by`/`reviewed_at`). Renomear um alimento avulso leva a base junto. Nome repetido dá 409; preparo repetido na base dá 409; **nome que é combinação dá 422** (regra 12, mesma trava dos outros caminhos).
+- `POST /admin/foods/:id/approve` (fecha a revisão sem mudar valores), `POST /admin/foods/:id/make-default` (troca o padrão da base, sempre um só).
+- `DELETE /admin/foods/:id`: o histórico sobrevive (`food_id` nulo + retrato); se era o padrão da base, outro preparo assume.
+- Apelidos: `POST /admin/foods/:id/aliases` (409 se já é nome/apelido de alguém, 422 se for combinação) e `DELETE /admin/foods/:id/aliases/:aliasId` (só remove se o apelido é daquele alimento). O dicionário em memória do parser é invalidado a cada mudança de nome, apelido ou exclusão.
+- Editar o alimento **não reescreve o histórico** (teste confere o retrato do lançamento).
+- Docker Desktop estava fechado de novo; reabri e subi o banco de teste local.
+- Testes: **516 passando** (25 novos: acesso, lista e filtros, edição, histórico, trava de combinação, conflitos, padrão, exclusão, apelidos). Não fiz teste de mutação desta vez.
+- Fora de escopo: renomear uma base inteira de uma vez, mesclar duplicados e o "reportar valor estranho" do usuário comum.
+
+---
+
 ## Migration `pending_entries_and_manual_foods` aplicada no Supabase
 **Data:** 2026-12-15 11:46
 

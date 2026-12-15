@@ -8,6 +8,10 @@ import { createFoodsRouter } from './routes/foods.js';
 import { createMealsRouter } from './routes/meals.js';
 import { createEntriesRouter } from './routes/entries.js';
 import { createAiRouter } from './routes/ai.js';
+import { createAdminFoodsRouter } from './routes/adminFoods.js';
+import { createAdminFoodRepository } from './repositories/adminFoodRepository.js';
+import { createAdminFoodService } from './services/adminFoodService.js';
+import { createAdminFoodController } from './controllers/adminFoodController.js';
 import { createPendingEntryService } from './services/pendingEntryService.js';
 import { createUserRepository } from './repositories/userRepository.js';
 import { createFoodRepository } from './repositories/foodRepository.js';
@@ -84,6 +88,20 @@ export function createApp({
   app.use(
     '/foods',
     createFoodsRouter({ controller: createFoodController(foodService), requireAuth }),
+  );
+
+  app.use(
+    '/admin/foods',
+    createAdminFoodsRouter({
+      controller: createAdminFoodController(
+        createAdminFoodService({
+          adminFoodRepository: createAdminFoodRepository(db),
+          foodDictionary,
+          now,
+        }),
+      ),
+      requireAuth,
+    }),
   );
 
   const mealParserService = createMealParserService({
