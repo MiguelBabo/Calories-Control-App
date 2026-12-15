@@ -5,6 +5,15 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Migration `pending_entries_and_manual_foods` aplicada no Supabase
+**Data:** 2026-12-15 11:46
+
+- Aplicada a pedido do usuário (batch 6, `knex migrate:latest`). Verificado em leitura: `meal_entries` tem as colunas novas (`status`, `pending_text`, `next_attempt_at`, `attempts`, `wait_kind`, `wait_estimated`, `last_error`); 0 lançamentos. Sem migrations pendentes.
+- O push da Fase 6 já estava feito (`origin/main` em `aecb9a1`); este registro vai em commit separado.
+- Próximo passo do planejamento: Fase 7 (Admin: curadoria de alimentos).
+
+---
+
 ## Phase 6: Gemini fallback (type the calories, or wait with a time estimate)
 **Data:** 2026-12-07 12:30
 
