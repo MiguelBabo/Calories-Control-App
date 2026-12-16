@@ -8,6 +8,7 @@ import { Register } from './pages/Register.jsx';
 import { Profile } from './pages/Profile.jsx';
 import { AdminList } from './pages/AdminList.jsx';
 import { AdminEdit } from './pages/AdminEdit.jsx';
+import { AdminUsers } from './pages/AdminUsers.jsx';
 
 function RequireAuth({ role, children }) {
   const { user, loading } = useAuth();
@@ -36,6 +37,14 @@ export function App() {
           element={
             <RequireAuth role="admin">
               <AdminList />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="admin/usuarios"
+          element={
+            <RequireAuth role="admin">
+              <AdminUsers />
             </RequireAuth>
           }
         />

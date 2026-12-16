@@ -14,12 +14,20 @@ export function Profile() {
           {user.role === 'admin' && <Chip className="mt-2">administrador</Chip>}
         </Card>
         {user.role === 'admin' && (
-          <Link
-            to="/admin"
-            className="block rounded-xl border border-line bg-white px-5 py-3.5 text-center text-[15px] font-semibold"
-          >
-            Curadoria de alimentos
-          </Link>
+          <>
+            <Link
+              to="/admin"
+              className="block rounded-xl border border-line bg-white px-5 py-3.5 text-center text-[15px] font-semibold"
+            >
+              Curadoria de alimentos
+            </Link>
+            <Link
+              to="/admin/usuarios"
+              className="block rounded-xl border border-line bg-white px-5 py-3.5 text-center text-[15px] font-semibold"
+            >
+              Usuários
+            </Link>
+          </>
         )}
         <Button variant="outline" className="w-full" onClick={logout}>
           Sair

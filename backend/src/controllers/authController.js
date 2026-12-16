@@ -5,11 +5,6 @@ export function createAuthController(authService) {
       res.json(await authService.login(email, password));
     },
 
-    async register(req, res) {
-      const { name, email, password } = req.body;
-      res.status(201).json(await authService.register({ name, email, password }));
-    },
-
     me(req, res) {
       res.json({ user: req.user });
     },

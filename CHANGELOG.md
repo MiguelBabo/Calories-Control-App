@@ -5,6 +5,15 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Cadastro volta a ser só por admin, com tela de usuários
+**Data:** 2026-12-16 00:51
+
+- **Decisão do usuário:** o cadastro aberto (entrada anterior) foi desfeito por causa do risco de qualquer pessoa com a URL criar conta e gastar a cota do Gemini. `POST /auth/register` e o modo "Criar conta" do login foram removidos (revert do commit `7874fe5`). Só admin cria contas.
+- **Nova tela `/admin/usuarios`** (só admin; link em Perfil): formulário com nome, e-mail, senha e papel, botão **Gerar** (senha de 12 caracteres sem caracteres ambíguos, via `crypto.getRandomValues`) e lista dos usuários cadastrados. Depois de criar, mostra e-mail e senha para o admin repassar. Usa os endpoints que já existiam (`POST /users`, `GET /users`); nenhuma mudança no backend.
+- **Testes:** +4 no front (bloqueia usuário comum, lista e cria, gera senha, e-mail repetido). Backend inalterado em relação ao commit anterior à abertura do cadastro.
+
+---
+
 ## Cadastro aberto na tela de login
 **Data:** 2026-12-16 00:47
 

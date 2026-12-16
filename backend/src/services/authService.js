@@ -70,12 +70,6 @@ export function createAuthService({ userRepository, jwtSecret, jwtExpiresIn, bcr
       }
     },
 
-    // Public sign-up: always a regular user, then logs in right away.
-    async register({ name, email, password }) {
-      const user = await this.createUser({ name, email, password, role: 'user' });
-      return { token: signToken(user), user: toPublic(user) };
-    },
-
     async changePassword(userId, currentPassword, newPassword) {
       const user = await userRepository.findByIdWithHash(userId);
       const matches = user && (await bcrypt.compare(currentPassword, user.password_hash));

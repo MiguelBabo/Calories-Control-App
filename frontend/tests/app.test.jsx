@@ -38,39 +38,6 @@ describe('login and routes', () => {
     expect(localStorage.getItem('calories.token')).toBeNull();
   });
 
-  it('creates an account from the login screen and enters the app', async () => {
-    const calls = mockApi({
-      'POST /auth/register': { token: 'tok-new', user: { ...USER, name: 'Bia' } },
-      'GET /entries': emptyDay,
-      'GET /ai/status': { configured: true, available: true },
-    });
-    renderApp('/login');
-    await userEvent.click(await screen.findByRole('button', { name: 'Criar conta' }));
-    await userEvent.type(screen.getByLabelText('Nome'), 'Bia');
-    await userEvent.type(screen.getByLabelText('E-mail'), 'bia@example.com');
-    await userEvent.type(screen.getByLabelText('Senha'), 'senha-segura-1');
-    await userEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
-
-    expect(await screen.findByText('Nada registrado neste dia.')).toBeInTheDocument();
-    expect(calls.find((c) => c.key === 'POST /auth/register').body).toEqual({
-      name: 'Bia',
-      email: 'bia@example.com',
-      password: 'senha-segura-1',
-    });
-    expect(localStorage.getItem('calories.token')).toBe('tok-new');
-  });
-
-  it('tells the person when the e-mail is already registered', async () => {
-    mockApi({ 'POST /auth/register': fail(409, 'EMAIL_TAKEN', 'E-mail already registered') });
-    renderApp('/login');
-    await userEvent.click(await screen.findByRole('button', { name: 'Criar conta' }));
-    await userEvent.type(screen.getByLabelText('Nome'), 'Bia');
-    await userEvent.type(screen.getByLabelText('E-mail'), 'bia@example.com');
-    await userEvent.type(screen.getByLabelText('Senha'), 'senha-segura-1');
-    await userEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('tem cadastro');
-  });
-
   it('hides the admin area from regular users and shows it to admins', async () => {
     localStorage.setItem('calories.token', 't');
     mockApi({
@@ -338,5 +305,77 @@ describe('admin curation', () => {
         source_ref: 'Rótulo do fabricante',
       }),
     );
+  });
+});
+
+describe('admin users screen', () => {
+  const people = {
+    users: [
+      { id: '1', name: 'Admin', email: 'admin@example.com', role: 'admin' },
+      { id: '2', name: 'Ana', email: 'ana@example.com', role: 'user' },
+    ],
+  };
+
+  it('is closed to regular users', async () => {
+    localStorage.setItem('calories.token', 't');
+    mockApi({
+      'GET /auth/me': { user: USER },
+      'GET /entries': emptyDay,
+      'GET /ai/status': { configured: true, available: true },
+    });
+    renderApp('/admin/usuarios');
+    expect(await screen.findByText('Nada registrado neste dia.')).toBeInTheDocument();
+  });
+
+  it('lists users, creates one and shows the credentials to hand over', async () => {
+    localStorage.setItem('calories.token', 't');
+    let list = people;
+    const calls = mockApi({
+      'GET /auth/me': { user: ADMIN },
+      'GET /users': () => list,
+      'POST /users': ({ body }) => {
+        list = { users: [...people.users, { id: '3', ...body }] };
+        return { __status: true, status: 201, body: { user: { id: '3', ...body } } };
+      },
+    });
+    renderApp('/admin/usuarios');
+    expect(await screen.findByText('ana@example.com')).toBeInTheDocument();
+
+    await userEvent.type(screen.getByLabelText('Nome'), 'Bia');
+    await userEvent.type(screen.getByLabelText('E-mail'), 'bia@example.com');
+    await userEvent.type(screen.getByLabelText(/Senha/), 'senha-segura-1');
+    await userEvent.click(screen.getByRole('button', { name: 'Criar usuário' }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent('senha-segura-1');
+    expect(calls.find((c) => c.key === 'POST /users').body).toEqual({
+      name: 'Bia',
+      email: 'bia@example.com',
+      password: 'senha-segura-1',
+      role: 'user',
+    });
+    expect(await screen.findAllByText('bia@example.com')).not.toHaveLength(0);
+  });
+
+  it('generates a password of at least 8 characters', async () => {
+    localStorage.setItem('calories.token', 't');
+    mockApi({ 'GET /auth/me': { user: ADMIN }, 'GET /users': people });
+    renderApp('/admin/usuarios');
+    await userEvent.click(await screen.findByRole('button', { name: 'Gerar' }));
+    expect(screen.getByLabelText(/Senha/).value).toHaveLength(12);
+  });
+
+  it('warns about a repeated e-mail', async () => {
+    localStorage.setItem('calories.token', 't');
+    mockApi({
+      'GET /auth/me': { user: ADMIN },
+      'GET /users': people,
+      'POST /users': fail(409, 'EMAIL_TAKEN', 'E-mail already registered'),
+    });
+    renderApp('/admin/usuarios');
+    await userEvent.type(await screen.findByLabelText('Nome'), 'Ana');
+    await userEvent.type(screen.getByLabelText('E-mail'), 'ana@example.com');
+    await userEvent.type(screen.getByLabelText(/Senha/), 'senha-segura-1');
+    await userEvent.click(screen.getByRole('button', { name: 'Criar usuário' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Já existe um usuário');
   });
 });

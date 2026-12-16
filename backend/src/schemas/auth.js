@@ -20,9 +20,6 @@ export const createUserSchema = z.object({
   role: z.enum(['user', 'admin']).default('user'),
 });
 
-// Public sign-up: no `role` field. Zod strips unknown keys, so a client cannot ask for admin.
-export const registerSchema = createUserSchema.omit({ role: true });
-
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1).max(128),
   newPassword,
