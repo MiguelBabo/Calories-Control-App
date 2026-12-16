@@ -5,6 +5,23 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Cadastro aberto na tela de login
+**Data:** 2026-12-16 00:47
+
+- **Decisão do usuário:** qualquer pessoa pode criar a própria conta; não precisa ser admin. Antes o cadastro era fechado (só `POST /users` de admin).
+- **Backend:** novo `POST /auth/register` (`name`, `email`, `password`; Zod; senha ≥ 8 e ≤ 72 bytes). O papel é **sempre `user`** (o schema não tem `role`, então um `role: admin` enviado é ignorado). Devolve `201` com token + usuário (entra direto). E-mail repetido → `409 EMAIL_TAKEN`. Rate limit por IP igual ao do login. `POST /users` (admin) continua existindo para criar admins.
+- **Front:** a tela de login ganhou o modo "Criar conta" (nome, e-mail, senha) alternando com "Já tenho conta".
+- **Risco aceito:** quem tiver a URL do app consegue criar conta e usar a cota do Gemini. Mitigações possíveis se precisar: código de convite, ou desligar o cadastro por variável de ambiente.
+- **Testes:** +5 no backend (cria usuário e token funciona, role não escolhível, 409, validação, rate limit) e +2 no front (cadastro entra no app, e-mail repetido).
+
+---
+
+## Primeiro admin criado no Supabase
+**Data:** 2026-12-16 00:41
+
+- Rodado `npm run create-admin -w backend` (modo não interativo) contra o banco do `.env` (Supabase): usuário `admin@calories.app`, role `admin`. A senha foi gerada aleatoriamente, entregue só ao usuário e **não** registrada em lugar nenhum; fica apenas o hash bcrypt no banco.
+- Não houve migration: é dado, não schema (regra 6). O hash é gerado pelo `authService.createUser`, o mesmo caminho do `POST /users`.
+
 ## Phase 8: mobile front (login, day, register a meal, admin curation)
 **Data:** 2026-12-15 23:34
 

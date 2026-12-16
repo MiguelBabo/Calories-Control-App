@@ -91,6 +91,69 @@ describe('POST /auth/login', () => {
   });
 });
 
+describe('POST /auth/register', () => {
+  const body = { name: 'Bia', email: 'Bia@Example.com ', password: 'senha-segura-1' };
+
+  it('creates a regular user and returns a working token', async () => {
+    const res = await request(app).post('/auth/register').send(body);
+
+    expect(res.status).toBe(201);
+    expect(res.body.user).toMatchObject({ name: 'Bia', email: 'bia@example.com', role: 'user' });
+    expect(res.body.user.password_hash).toBeUndefined();
+
+    const me = await request(app).get('/auth/me').set('Authorization', `Bearer ${res.body.token}`);
+    expect(me.status).toBe(200);
+    expect(me.body.user.email).toBe('bia@example.com');
+    await request(app)
+      .post('/auth/login')
+      .send({ email: 'bia@example.com', password: body.password })
+      .expect(200);
+  });
+
+  it('never lets the client choose the role', async () => {
+    const res = await request(app)
+      .post('/auth/register')
+      .send({ ...body, role: 'admin' });
+
+    expect(res.status).toBe(201);
+    expect(res.body.user.role).toBe('user');
+    const row = await db('users').where({ email: 'bia@example.com' }).first();
+    expect(row.role).toBe('user');
+  });
+
+  it('rejects a repeated e-mail with 409', async () => {
+    await request(app).post('/auth/register').send(body).expect(201);
+    const res = await request(app).post('/auth/register').send(body);
+
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('EMAIL_TAKEN');
+  });
+
+  it('validates the body (weak password, bad e-mail, empty name)', async () => {
+    for (const bad of [
+      { ...body, password: '123' },
+      { ...body, email: 'x' },
+      { ...body, name: ' ' },
+    ]) {
+      const res = await request(app).post('/auth/register').send(bad);
+      expect(res.status).toBe(400);
+      expect(res.body.error.code).toBe('VALIDATION_ERROR');
+    }
+  });
+
+  it('is rate limited per IP', async () => {
+    const limited = buildTestApp({ loginRateLimit: { windowMs: 60_000, limit: 2 } });
+    const attempt = (i) =>
+      request(limited)
+        .post('/auth/register')
+        .send({ ...body, email: `u${i}@example.com` });
+
+    expect((await attempt(1)).status).toBe(201);
+    expect((await attempt(2)).status).toBe(201);
+    expect((await attempt(3)).status).toBe(429);
+  });
+});
+
 describe('GET /auth/me', () => {
   it('returns the logged user', async () => {
     const user = await insertUser({ role: 'admin' });
