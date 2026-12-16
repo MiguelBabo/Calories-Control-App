@@ -238,7 +238,7 @@ Conexão com o Supabase: usar a connection string do **pooler** (Supavisor) no b
 | **5. Entries + dia** | CRUD de consumo, total diário, por refeição |
 | **6. Fallback** | Entrada manual + fila `pending` com previsão de espera (6.3) |
 | **7. Admin** | Rotas e tela de curadoria de alimentos |
-| **8. Front** | Login, tela do dia, busca com autocomplete (debounce), quantidade, tela admin |
+| **8. Front** *(feita, só mobile; histórico e busca avulsa com autocomplete ficam para depois)* | Login, tela do dia, registrar refeição com confirmação em cards, tela admin |
 | **9. Deploy** | Front na Vercel, back no Render/Railway, variáveis de ambiente, CORS, smoke tests |
 | **Futuro** | Meta diária, histórico semanal/mensal, gráficos, macros, i18n no app, reporte de valor estranho |
 

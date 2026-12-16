@@ -1,0 +1,32 @@
+// Same slugs as backend/src/domain/foodGroups.js (the API validates them)
+export const FOOD_GROUPS = [
+  'cereais_massas',
+  'paes_biscoitos',
+  'leguminosas',
+  'oleaginosas_sementes',
+  'verduras_legumes',
+  'tuberculos_raizes',
+  'frutas',
+  'gorduras_oleos',
+  'acucares_doces',
+  'bebidas',
+  'laticinios',
+  'ovos',
+  'carne_bovina',
+  'carne_suina',
+  'aves',
+  'embutidos',
+  'peixes_frutos_do_mar',
+  'pratos_preparados',
+  'molhos_condimentos',
+  'lanches_fast_food',
+];
+export const PREPARATIONS = [
+  'cru',
+  'cozido',
+  'grelhado',
+  'assado',
+  'frito',
+  'refogado',
+  'à milanesa',
+];

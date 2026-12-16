@@ -4,7 +4,8 @@
   "private": true,
   "description": "Family calorie tracking app (Node.js + React + Supabase + Gemini)",
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "scripts": {
     "dev:back": "npm run dev -w backend",
@@ -13,7 +14,11 @@
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
     "db:migrate": "npm run migrate -w backend",
-    "db:migrate:test": "npm run migrate:test -w backend"
+    "db:migrate:test": "npm run migrate:test -w backend",
+    "dev:front": "npm run dev -w frontend",
+    "build:front": "npm run build -w frontend",
+    "test:front": "npm run test -w frontend",
+    "lint:front": "npm run lint -w frontend"
   },
   "engines": {
     "node": ">=20"

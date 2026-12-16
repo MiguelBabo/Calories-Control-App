@@ -5,6 +5,21 @@ Formato: título, descrição, data e hora (America/Sao_Paulo).
 
 ---
 
+## Phase 8: mobile front (login, day, register a meal, admin curation)
+**Data:** 2026-12-15 23:34
+
+- **Protótipo no Figma aprovado** antes do código (6 telas mobile + paleta como variáveis). Decisões do usuário: só **mobile**, cards na confirmação, **histórico fica para o futuro**, simplificar ao máximo.
+- **Stack** (`frontend/`, novo workspace): Vite + React 19, Tailwind 4 (paleta do protótipo como tokens), React Router, TanStack Query. O front fala **só com o backend** (`VITE_API_URL`, padrão `http://localhost:3333`); nenhum segredo no front. Token JWT em `localStorage` (simples; sessão expirada devolve ao login).
+- **Telas:** Login; **Tela do dia** (navegação de data limitada a amanhã, total, refeições com subtotal, editar quantidade/remover, itens em espera com contagem regressiva ao vivo, "Tentar agora" e "Digitar calorias", aviso quando a IA está fora); **Registrar** (texto livre → `POST /meals/parse` → cards de confirmação: escolher o que você quis dizer, trocar o preparo, quantidade editável, selos de "aproximada"/"valor da IA", esperar a IA ou digitar calorias; total no rodapé; `POST /entries` envia **só ids e quantidades**, nunca calorias); **Perfil**; **Curadoria (admin)**: fila com abas, busca por nome/apelido, aprovar com um toque, editar (fonte do valor obrigatória ao mudar calorias, só os campos alterados são enviados), apelidos, tornar padrão, excluir com confirmação. A aba Curadoria só aparece para admin e a rota é protegida.
+- **Lógica testável** separada das telas: `lib/draft.js` (rascunhos da confirmação, `canSave`, corpo do `POST /entries`, refeição sugerida pelo horário em São Paulo) e `lib/format.js` ("hoje" no fuso da família, datas, tempos de espera).
+- Contrato conferido contra o backend real (banco de teste local, sem IA): formatos de `parse` (`food`, `preparations`, `quantity.value`, `warnings`) batem com o que o front usa.
+- Testes do front: **26 passando** (Vitest + Testing Library, `fetch` simulado; a IA nunca é chamada): login, rotas protegidas, sessão expirada, dia, retry, edição de quantidade, fluxo parse → confirmar → salvar, bloqueio enquanto há item a confirmar, curadoria. Backend segue com 516. Lint e `vite build` passam.
+- **Bugs achados pelos testes:** contagem regressiva podia mostrar 1 s a mais (relógio do cliente antes do `dataUpdatedAt`); refeição sugerida à meia-noite era "café da manhã" (agora "ceia" até as 5h).
+- `npm install` do workspace falhou uma vez ("Cannot read properties of null"); resolvido declarando as dependências no `package.json` e rodando `npm install` na raiz. `npm audit` acusa 2 moderadas no `nodemon`/`minimatch` do backend (já existiam, só desenvolvimento).
+- **Não verificado em navegador real** (só testes automatizados e build). Fora de escopo por decisão: histórico, desktop, trocar senha, "nenhum desses → perguntar à IA" (hoje vai para digitar calorias).
+
+---
+
 ## Phase 7: admin food curation (`/admin/foods`)
 **Data:** 2026-12-15 11:54
 
